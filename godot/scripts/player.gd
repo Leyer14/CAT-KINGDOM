@@ -92,7 +92,7 @@ func _physics_process(delta: float) -> void:
 		facing = direction.normalized()
 		walk_phase += delta * 11.0
 	move_and_slide()
-	position.x = clampf(position.x, 20, 3180)
+	position.x = clampf(position.x, 20, 6380)
 	position.y = clampf(position.y, 20, 3180)
 	attack_timer = maxf(0.0, attack_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
