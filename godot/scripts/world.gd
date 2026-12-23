@@ -26,14 +26,14 @@ func _generate_world() -> void:
 		var p := Vector2(rng.randf_range(24, WORLD_SIZE.x - 24), rng.randf_range(24, WORLD_SIZE.y - 24))
 		if _inside_clearing(p):
 			continue
-		var kind := ["grass", "flower", "rock", "tree", "mushroom"][rng.randi_range(0, 4)]
+		var kind: String = ["grass", "flower", "rock", "tree", "mushroom"][rng.randi_range(0, 4)]
 		props.append({"position": p, "kind": kind, "scale": rng.randf_range(0.8, 1.25)})
 	for i in range(28):
 		var angle := TAU * float(i) / 28.0
 		var p := Vector2(1600, 1190) + Vector2(cos(angle) * rng.randf_range(240, 900), sin(angle) * rng.randf_range(210, 760))
 		if _inside_clearing(p):
 			continue
-		var kind := ["tree", "rock", "berry"][rng.randi_range(0, 2)]
+		var kind: String = ["tree", "rock", "berry"][rng.randi_range(0, 2)]
 		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true})
 	for i in range(12):
 		var p := Vector2(rng.randf_range(500, 2800), rng.randf_range(300, 2100))
