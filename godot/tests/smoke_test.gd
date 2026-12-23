@@ -155,8 +155,10 @@ func _run_tests() -> void:
 		return
 	game.kills = 5
 	game.wood_gathered_total = 10
+	game.crystals_gathered_total = 3
+	game.herbs_gathered_total = 5
 	game._claim_quests()
-	if not _expect(game.hunt_claimed and game.gather_claimed, "completed quests can be claimed"):
+	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "hunt, gathering and rare collection quests can be claimed"):
 		return
 	game.wood = 17
 	game.sound_enabled = false
@@ -166,6 +168,7 @@ func _run_tests() -> void:
 	game.world.structures.clear()
 	game.hunt_claimed = false
 	game.gather_claimed = false
+	game.rare_quest_claimed = false
 	game.sound_enabled = true
 	game.story_stage = 0
 	game.boss_defeated = false
@@ -176,7 +179,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.structures.size() == 1, "built campfire persists"):
 		return
-	if not _expect(game.hunt_claimed and game.gather_claimed, "quest claims persist"):
+	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "all quest claims persist"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
 	game.queue_free()
