@@ -15,6 +15,7 @@ func _ready() -> void:
 	_build_button("GATHER", Vector2(1, 1), Vector2(-88, -142), "gather")
 	_build_button("CAMP", Vector2(1, 1), Vector2(-174, -70), "camp")
 	_build_button("UPGRADE", Vector2(1, 1), Vector2(-88, -70), "upgrade")
+	_build_button("DODGE", Vector2(1, 1), Vector2(-88, -214), "dodge")
 func _build_button(label_text: String, anchor: Vector2, offset: Vector2, action: String) -> void:
 	var button := Button.new()
 	button.text = label_text
@@ -70,6 +71,8 @@ func _on_action(action: String) -> void:
 		game.build_campfire()
 	elif action == "upgrade" and game:
 		game.upgrade_weapon()
+	elif action == "dodge" and player:
+		player.do_dodge()
 func _draw() -> void:
 	if not DisplayServer.is_touchscreen_available():
 		return
