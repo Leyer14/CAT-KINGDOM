@@ -11,6 +11,9 @@ var health := MAX_HEALTH
 var stamina := MAX_STAMINA
 var facing := Vector2.DOWN
 var attack_timer := 0.0
+var dodge_timer := 0.0
+var dodge_cooldown := 0.0
+var invulnerable_timer := 0.0
 var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
@@ -82,16 +85,24 @@ func _direction_index(direction: Vector2) -> int:
 	var octant := int(round(atan2(direction.y, direction.x) / (PI / 4.0)))
 	return posmod(octant + 2, 8) + 1
 func _physics_process(delta: float) -> void:
+	dodge_cooldown = maxf(0.0, dodge_cooldown - delta)
+	invulnerable_timer = maxf(0.0, invulnerable_timer - delta)
+	if Input.is_action_just_pressed("dodge"):
+		do_dodge()
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var controls := get_tree().get_first_node_in_group("virtual_controls")
 	if controls and controls.has_method("get_move_vector"):
 		var touch: Vector2 = controls.get_move_vector()
 		if touch.length() > 0.12:
 			direction = touch
-	velocity = direction.normalized() * SPEED
 	if direction.length() > 0.12:
 		facing = direction.normalized()
-		walk_phase += delta * 11.0
+		walk_phase += delta * (18.0 if dodge_timer > 0.0 else 11.0)
+	if dodge_timer > 0.0:
+		velocity = facing * 460.0
+		dodge_timer = maxf(0.0, dodge_timer - delta)
+	else:
+		velocity = direction.normalized() * SPEED
 	move_and_slide()
 	if in_dungeon:
 		position.x = clampf(position.x, 3420, 4100)
@@ -118,6 +129,17 @@ func _update_cat_animation(direction: Vector2) -> void:
 	else:
 		if hero_sprite.animation != "idle":
 			hero_sprite.play("idle")
+func do_dodge() -> void:
+	if dodge_cooldown > 0.0 or stamina < 18.0:
+		return
+	if velocity.length() > 1.0:
+		facing = velocity.normalized()
+	stamina -= 18.0
+	dodge_timer = 0.2
+	dodge_cooldown = 1.0
+	invulnerable_timer = 0.34
+	stamina_changed.emit(stamina)
+	queue_redraw()
 func do_attack() -> void:
 	if attack_timer > 0.0 or stamina < 12.0:
 		return
