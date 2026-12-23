@@ -137,4 +137,11 @@ assert.equal(cookingReward.daily.cookedClaimed, true);
 assert.equal(cookingReward.player.coins, cookingCoins + 55);
 assert.equal(cookingReward.inv.berry, cookingBerries + 3);
 assert.match(elements.get('body').innerHTML, /Кулинарный заказ/);
+for (let tick = 0; tick < 12; tick++) { const next = frames.shift(); if (next) next(stamp += 16); }
+sandbox.Math.random = () => 0.1;
+sandbox.fish();
+const goldenCatch = JSON.parse(localStorage.getItem('catKingdomSave'));
+assert.equal(goldenCatch.inv.goldenFish, 1);
+assert.equal(goldenCatch.daily.fish, 6);
+assert.equal(typeof sandbox.useItem, 'function');
 console.log('CAT KINGDOM runtime smoke test passed: boot, frames, save/backup, UI controls, fishing and daily fishing contract.');
