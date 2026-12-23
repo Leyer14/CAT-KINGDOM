@@ -23,6 +23,16 @@ jobs:
           version: 4.4.1
           use-dotnet: false
           include-templates: false
+      - name: Fetch official CC0 Kenney asset archive
+        run: |
+          mkdir -p /tmp/kenney-assets
+          curl --fail --location --retry 3 "https://kenney.nl/media/pages/assets/roguelike-rpg-pack/12c03cd78b-1677697420/kenney_roguelike-rpg-pack.zip" -o /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          unzip -l /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kenney-roguelike-rpg-source
+          path: /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          retention-days: 7
       - name: Import project resources
         run: godot --headless --editor --path godot --import
       - name: Parse every GDScript
