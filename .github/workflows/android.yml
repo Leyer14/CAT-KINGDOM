@@ -30,6 +30,7 @@ jobs:
               raise SystemExit('Game script block is missing or malformed')
           script = parts[1].split('</script>', 1)[0]
           Path('/tmp/cat-kingdom-game.js').write_text(script, encoding='utf-8')
+          subprocess.run(['node', '--check', '/tmp/cat-kingdom-game.js'], check=True)
           ET.parse('app/src/main/assets/sprites.svg')
           print('Game JavaScript syntax and SVG atlas: OK')
           PY
