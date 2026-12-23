@@ -123,14 +123,18 @@ func _process(delta: float) -> void:
 		player.do_attack()
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
-	if Input.is_action_just_pressed("build_camp"):
-		build_campfire()
-	if Input.is_action_just_pressed("upgrade_weapon"):
-		upgrade_weapon()
-	if Input.is_action_just_pressed("claim_quests"):
-		_claim_quests()
 	_update_enemies(delta)
 	_update_clock()
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.physical_keycode:
+		KEY_B:
+			build_campfire()
+		KEY_U:
+			upgrade_weapon()
+		KEY_Q:
+			_claim_quests()
 func _update_clock() -> void:
 	if not is_instance_valid(clock_label):
 		return
