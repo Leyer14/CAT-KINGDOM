@@ -3,9 +3,22 @@ class_name KingdomWorld
 const WORLD_SIZE := Vector2(3200, 2400)
 const TILE := 32
 var props: Array[Dictionary] = []
+var resources: Array[Dictionary] = []
+var enemies: Array[Dictionary] = []
 func _ready() -> void:
 	_generate_world()
 	queue_redraw()
+func _process(delta: float) -> void:
+	var changed := false
+	for enemy in enemies:
+		if not enemy.alive:
+			enemy.respawn -= delta
+			if enemy.respawn <= 0.0:
+				enemy.alive = true
+				enemy.hp = enemy.max_hp
+				changed = true
+	if changed:
+		queue_redraw()
 func _generate_world() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
@@ -15,6 +28,18 @@ func _generate_world() -> void:
 			continue
 		var kind := ["grass", "flower", "rock", "tree", "mushroom"][rng.randi_range(0, 4)]
 		props.append({"position": p, "kind": kind, "scale": rng.randf_range(0.8, 1.25)})
+	for i in range(28):
+		var angle := TAU * float(i) / 28.0
+		var p := Vector2(1600, 1190) + Vector2(cos(angle) * rng.randf_range(240, 900), sin(angle) * rng.randf_range(210, 760))
+		if _inside_clearing(p):
+			continue
+		var kind := ["tree", "rock", "berry"][rng.randi_range(0, 2)]
+		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true})
+	for i in range(12):
+		var p := Vector2(rng.randf_range(500, 2800), rng.randf_range(300, 2100))
+		if _inside_clearing(p):
+			p += Vector2(360, 260)
+		enemies.append({"position": p, "kind": ["slime", "boar", "wolf"][i % 3], "hp": 42 if i % 3 == 0 else 65, "max_hp": 42 if i % 3 == 0 else 65, "alive": true, "respawn": 0.0})
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(1260, 900, 680, 520).has_point(p) or Rect2(0, 1120, WORLD_SIZE.x, 120).has_point(p)
 func _draw() -> void:
@@ -36,6 +61,12 @@ func _draw() -> void:
 	for prop in props:
 		_draw_prop(prop)
 	_draw_village()
+	for node in resources:
+		if node.alive:
+			_draw_resource(node)
+	for enemy in enemies:
+		if enemy.alive:
+			_draw_enemy(enemy)
 func _draw_prop(prop: Dictionary) -> void:
 	var p: Vector2 = prop.position
 	var s: float = prop.scale
@@ -54,6 +85,29 @@ func _draw_prop(prop: Dictionary) -> void:
 		"mushroom":
 			draw_rect(Rect2(p.x - 2, p.y, 4, 7), Color("#e9d8b8"))
 			draw_circle(p + Vector2(0, -1), 6 * s, Color("#c96d55"))
+func _draw_resource(node: Dictionary) -> void:
+	var p: Vector2 = node.position
+	match node.kind:
+		"tree":
+			draw_rect(Rect2(p.x - 5, p.y - 2, 10, 25), Color("#755039"))
+			draw_circle(p + Vector2(0, -9), 20, Color("#31583b"))
+			draw_circle(p + Vector2(-10, -5), 13, Color("#4c854c"))
+		"rock":
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-15, 8), p + Vector2(-10, -9), p + Vector2(4, -15), p + Vector2(17, -2), p + Vector2(12, 10)]), Color("#a0aaa0"))
+		"berry":
+			draw_circle(p, 12, Color("#316b3c"))
+			draw_circle(p + Vector2(-6, -7), 5, Color("#c85d78"))
+			draw_circle(p + Vector2(5, -5), 5, Color("#d96c86"))
+func _draw_enemy(enemy: Dictionary) -> void:
+	var p: Vector2 = enemy.position
+	var c := Color("#8bd66d") if enemy.kind == "slime" else (Color("#9a6948") if enemy.kind == "boar" else Color("#8796a8"))
+	draw_circle(p + Vector2(0, 5), 15, Color("#263b2b88"))
+	draw_circle(p, 14, c)
+	draw_rect(Rect2(p.x - 8, p.y - 4, 4, 4), Color("#22252a"))
+	draw_rect(Rect2(p.x + 4, p.y - 4, 4, 4), Color("#22252a"))
+	if enemy.hp < enemy.max_hp:
+		draw_rect(Rect2(p.x - 15, p.y - 23, 30, 4), Color("#2a302b"))
+		draw_rect(Rect2(p.x - 15, p.y - 23, 30.0 * float(enemy.hp) / float(enemy.max_hp), 4), Color("#e45d5d"))
 func _draw_village() -> void:
 	_draw_house(Vector2(1370, 1000), Color("#a65f45"))
 	_draw_house(Vector2(1770, 1000), Color("#527b82"))
