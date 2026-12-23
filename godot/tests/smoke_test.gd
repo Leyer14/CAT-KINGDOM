@@ -10,7 +10,15 @@ func _run_tests() -> void:
 	root.add_child(game)
 	await process_frame
 	assert(game.world.map_loaded, "Kenney Tiled sample map must be loaded")
+	assert(game.world.original_atlas != null, "Original enemy and prop atlas must load")
 	assert(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "Procedural Kenney forest layer must exist")
+	assert(load("res://assets/audio/kenney/chop.ogg") != null, "CC0 harvesting sound must load")
+	assert(load("res://assets/audio/kenney/footstep_grass_000.ogg") != null, "CC0 grass footsteps must load")
+	var boss_found := false
+	for enemy in game.world.enemies:
+		if enemy.kind == "boss":
+			boss_found = true
+	assert(boss_found, "Forest guardian boss must be present in the world")
 	assert(game.player.hero_sprite != null, "Animated cat hero must load")
 	assert(game.player.hero_sprite.sprite_frames.has_animation("walk_1"), "Cat walk animation must be registered")
 	assert(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "Cat attack animation must be registered")
@@ -63,5 +71,5 @@ func _run_tests() -> void:
 	assert(game.weapon_level == 2, "Weapon upgrades must persist across save/load")
 	assert(game.world.structures.size() == 1, "Built campfires must persist across save/load")
 	assert(game.hunt_claimed and game.gather_claimed, "Quest claims must persist across save/load")
-	print("CAT KINGDOM: map, forest, animated cat, gathering, combat, crafting, quests and persistence OK")
+	print("CAT KINGDOM: map, forest, animated cat, enemy atlas, audio, gathering, combat, crafting, quests and persistence OK")
 	quit(0)
