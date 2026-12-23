@@ -10,8 +10,8 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 - Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
 - Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
-- Touch joystick and four mobile action buttons; keyboard controls for desktop.
-- Combat, enemy pursuit/respawn, boss encounter, resource gathering, berry healing, village trader, campfire building/healing, weapon upgrades, hunt and gathering quests, day/night tint and persistent saves.
+- Touch joystick, five mobile action buttons (including dodge), keyboard controls, forest/dungeon minimap and pause/save/exit menu.
+- Combat, dodge invulnerability, enemy pursuit/respawn and hit flashes, forest guardian boss, resource gathering/regeneration, berry healing, village trader, campfire building/healing, weapon upgrades, hunt/gathering quests, a short story finale, day/night tint, sound toggle and persistent saves.
 - In-game credits dialog and asset/license ledger at assets/ASSET_SOURCES.md.
 
 ## Open in Godot
@@ -26,8 +26,8 @@ The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI
 
 ## Current limitations — not release-ready yet
 
-- The imported sample map is one starting region; a larger hand-authored world, additional biomes and dungeon areas remain to be built.
-- Collision against map walls, buildings and water needs a proper pass.
-- Enemy AI, hit reactions, boss attack patterns, NPC dialogue and the full story questline need expansion.
+- Current world has a forest village and one small indoor ruin chamber. More hand-authored regions, biomes and dungeon rooms remain to be built.
+- Basic collisions block the lake, major village buildings and dungeon room boundaries; fine-grained collision for every tree, fence, prop and tile still needs work.
+- Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
 - No physical Android device compatibility/performance test has been completed.
 - The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
