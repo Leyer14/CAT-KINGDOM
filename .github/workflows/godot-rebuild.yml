@@ -26,7 +26,8 @@ jobs:
       - name: Fetch official CC0 Kenney asset archive
         run: |
           mkdir -p /tmp/kenney-assets
-          curl --fail --location --retry 3 "https://kenney.nl/media/pages/assets/roguelike-rpg-pack/12c03cd78b-1677697420/kenney_roguelike-rpg-pack.zip" -o /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/roguelike-rpg-pack.zip" -o /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          echo "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b  /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip" | sha256sum --check
           unzip -l /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip | head -60
       - uses: actions/upload-artifact@v4
         with:
