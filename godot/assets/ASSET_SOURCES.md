@@ -29,3 +29,11 @@ The sources and license claims below were checked against their author pages. Th
 3. Use nearest-neighbour filtering and integer scaling for pixel art.
 4. Verify transparency, frame dimensions, pivots and animation metadata for every imported PNG.
 5. Produce THIRD_PARTY_ASSETS.md with exact versions and license notices before release.
+
+## Kenney Roguelike/RPG Pack
+- Official page: https://kenney.nl/assets/roguelike-rpg-pack
+- Direct archive: https://kenney.nl/media/pages/assets/roguelike-rpg-pack/12c03cd78b-1677697420/kenney_roguelike-rpg-pack.zip
+- License: Creative Commons CC0 (confirmed on Kenney's official asset page).
+- Contents: 1700 assets on a 16x16 grid, including RPG terrain, town/buildings, interiors, furniture, items, UI panels and buttons.
+- CI fetch: the Godot validation workflow downloads the archive and exposes it as a short-retention artifact for inspection before deciding which pieces fit the game's art direction.
+- Compatibility note: this pack has a 3/4/isometric-like perspective in the catalog; use only matching elements after visual inspection, not as a blind replacement for the top-down world.
