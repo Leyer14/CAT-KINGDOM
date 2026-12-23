@@ -59,12 +59,14 @@ jobs:
           python3 godot/tools/import_kenney_assets.py /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip --output godot/assets/vendor/kenney
           mkdir -p godot/assets/audio/kenney
           cp /tmp/kenney-audio/* godot/assets/audio/kenney/
-          mkdir -p godot/assets/vendor/skristi
+          mkdir -p godot/assets/vendor/skristi godot/assets/vendor/original
           unzip -o /tmp/skristi-assets/catgray.zip -d godot/assets/vendor/skristi
           printf '%s\\n' 'Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0. Files integrated into CAT KINGDOM; modifications, if any, are documented here.' > godot/assets/vendor/skristi/ATTRIBUTION.txt
+          cp app/src/main/assets/sprites.svg godot/assets/vendor/original/cat-kingdom-atlas.svg
+          printf '%s\\n' 'Original CAT KINGDOM sprite atlas, created for this project.' > godot/assets/vendor/original/ATTRIBUTION.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add godot/assets/vendor/kenney godot/assets/vendor/skristi godot/assets/audio/kenney
+          git add godot/assets/vendor/kenney godot/assets/vendor/skristi godot/assets/vendor/original godot/assets/audio/kenney
           if ! git diff --cached --quiet; then
             git commit -m "Import verified Kenney CC0 RPG art assets"
             git fetch origin godot-rebuild
