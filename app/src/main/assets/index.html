@@ -221,7 +221,7 @@ function drawGround(){
  // river banks, water layers and stepping highlights
  ctx.strokeStyle='#315f59';ctx.lineWidth=52;ctx.beginPath();ctx.moveTo(2100,0);ctx.bezierCurveTo(1950,400,2250,500,2100,950);ctx.stroke();
  ctx.strokeStyle='#559ba0';ctx.lineWidth=42;ctx.stroke();ctx.strokeStyle='#8cc6bc';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(2093,0);ctx.bezierCurveTo(1945,400,2245,500,2093,950);ctx.stroke();
- for(let i=0;i<20;i++){let y=i*48;rect(2065+(i%3)*8,y,15,4,'#b3d5bd');rect(2084+(i%2)*6,y+12,7,3,'#77b6b0')}
+ for(let i=0;i<20;i++){let y=i*48;let drift=Math.sin(artClock/360+i*.8)*5;rect(2065+(i%3)*8+drift,y,15,4,'#b3d5bd');rect(2084+(i%2)*6-drift*.6,y+12,7,3,'#77b6b0');if(i%3===0){rect(2110+Math.sin(artClock/520+i)*7,y+24,12,2,'#d0e7ce88')}}
  // village green with a real stone plaza and radial paving
  circ(1480,1200,270,'#527c48');circ(1480,1200,249,'#91ae68');circ(1480,1200,225,'#a6bd79');
  circ(1480,1200,145,'#b5ad88');circ(1480,1200,137,'#c8c09a');circ(1480,1200,128,'#b4ad87');
@@ -279,7 +279,8 @@ function drawCave(){
  text('СТАРАЯ ПЕЩЕРА',2795,1940,15,'#f0d9a2');text('ВЫХОД',2800,2332,11,'#e7d7ad');
 }function drawChestsAndCaves(){for(let c of caves){ellipse(c.x,c.y+12,24,7,'#20352b88');rect(c.x-24,c.y-8,48,22,'#273b36');rect(c.x-18,c.y-5,36,18,'#101d1c');rect(c.x-26,c.y-12,52,7,'#6f7861');text(c.name,c.x,c.y-24,9,'#f4dfaa')}for(let c of chests){if((c.loot==='cave')!==inCave)continue;if(c.open){rect(c.x-13,c.y-2,26,12,'#765236');rect(c.x-13,c.y-6,26,6,'#a17a4d')}else{rect(c.x-14,c.y-8,28,20,'#80552f');rect(c.x-14,c.y-8,28,6,'#c4934c');rect(c.x-2,c.y-4,5,10,'#f0d27c');}if(dist(player,c)<95)text(c.open?'Сундук открыт':'СУНДУК',c.x,c.y-17,9,'#fff0b7')}}
 function drawAmbient(){
- // Screen-space drifting pollen and fireflies; deterministic, inexpensive on mobile.
+ // Weather follows a five-day cycle: clear, rain, mist, clear, rain.
+ const weather=day%5===1||day%5===4?'rain':day%5===2?'mist':'clear';
  const dusk=worldTime>1020||worldTime<420;
  for(let i=0;i<24;i++){
   const px=((i*173+Math.sin(artClock/170+i*2.1)*18-camera.x*.13)%sw+sw)%sw;
@@ -289,12 +290,26 @@ function drawAmbient(){
   circ(px,py,dusk&&i%3===0?2:1,dusk?'#f5d98b':'#e5efb1');
  }
  ctx.globalAlpha=1;
+ if(weather==='rain'){
+  ctx.strokeStyle='#b9d8d5';ctx.lineWidth=1;
+  for(let i=0;i<68;i++){
+   const x=(i*137+artClock*.23)%sw,y=(i*83+artClock*.72)%sh;
+   ctx.globalAlpha=.12+(i%4)*.035;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+11);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  rect(0,0,sw,sh,'rgba(30,53,65,.055)');
+ }else if(weather==='mist'){
+  const drift=Math.sin(artClock/1300)*sw*.035;
+  ctx.globalAlpha=.12;ctx.fillStyle='#d5e0c6';
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(sw*(.15+i*.26)+drift,sh*(.25+(i%2)*.48),sw*.22,sh*.075,0,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;
+ }
  // Soft edge vignette gives the playfield depth without obscuring controls.
  const vg=ctx.createRadialGradient(sw*.5,sh*.48,Math.min(sw,sh)*.22,sw*.5,sh*.48,Math.max(sw,sh)*.72);
  vg.addColorStop(0,'rgba(9,24,17,0)');vg.addColorStop(1,'rgba(7,18,14,.22)');
  ctx.fillStyle=vg;ctx.fillRect(0,0,sw,sh);
 }
-function draw(){ctx.clearRect(0,0,sw,sh);ctx.save();ctx.translate(-camera.x,-camera.y);drawGround();if(inCave)drawCave();drawChestsAndCaves();for(let d of decor){if(d.type==='flower'){circ(d.x,d.y,2,'#e7d28d');circ(d.x+3,d.y-2,2,'#d68cb0')}else if(d.type==='grass'){line(d.x,d.y,d.x-3,d.y-9,'#8dbd65',2);line(d.x,d.y,d.x+4,d.y-7,'#8dbd65',2)}else if(d.type==='mushroom'){ellipse(d.x,d.y,5,3,'#d27a6c');rect(d.x-2,d.y,4,5,'#e2d4b2')}else if(d.type==='stump'){circ(d.x,d.y,7,'#79543a');circ(d.x,d.y,4,'#b18b5c')}else{line(d.x-9,d.y,d.x+9,d.y+4,'#76513a',5)}}
+function draw(){ctx.clearRect(0,0,sw,sh);ctx.save();ctx.translate(-camera.x,-camera.y);drawGround();if(inCave)drawCave();drawChestsAndCaves();for(let d of decor){if(d.type==='flower'){circ(d.x,d.y+2,3,'#31583a');let sway=Math.sin(artClock/520+d.seed)*1.8;circ(d.x+sway,d.y,2,'#e7d28d');circ(d.x+3+sway,d.y-2,2,'#d68cb0');circ(d.x-3+sway,d.y-1,2,'#f1e4a6')}else if(d.type==='grass'){let sway=Math.sin(artClock/330+d.seed)*2.5;line(d.x,d.y,d.x-3+sway,d.y-9,'#8dbd65',2);line(d.x,d.y,d.x+4+sway,d.y-7,'#8dbd65',2);line(d.x,d.y,d.x+1+sway,d.y-11,'#b2d17b',1)}else if(d.type==='mushroom'){ellipse(d.x,d.y+4,7,3,'#594735');ellipse(d.x,d.y,5,3,'#d27a6c');rect(d.x-2,d.y,4,5,'#e2d4b2');rect(d.x-3,d.y-1,2,2,'#f2c6a4')}else if(d.type==='stump'){circ(d.x,d.y+2,8,'#493a2b');circ(d.x,d.y,7,'#79543a');circ(d.x,d.y,4,'#b18b5c');line(d.x-3,d.y-2,d.x+3,d.y+2,'#79543a',1)}else{line(d.x-9,d.y,d.x+9,d.y+4,'#76513a',5);line(d.x-5,d.y-2,d.x+6,d.y+2,'#a0784e',2)}}
 for(let n of nodes){if(n.type==='rock')drawRock(n);else if(n.type==='berry'){circ(n.x,n.y,9,'#367347');circ(n.x-4,n.y-6,4,'#d05d8a');circ(n.x+4,n.y-7,4,'#e47b9d')}else{line(n.x,n.y+8,n.x-3,n.y-8,'#4d8c51',3);line(n.x,n.y+8,n.x+5,n.y-7,'#7fbd68',3);circ(n.x-3,n.y-8,3,'#c8d98b')}}
 for(let o of obstacles)if(o.type==='tree'||o.type==='pine')drawTree(o);
 drawBuildings();for(let f of farmPlots){rounded(f.x-14,f.y-9,28,18,3,'#78553a');if(f.grow<=0){for(let k=0;k<3;k++)circ(f.x-7+k*7,f.y,3,'#d76f83')}else for(let k=0;k<3;k++)line(f.x-7+k*7,f.y+6,f.x-7+k*7,f.y-3,'#79b85b',2)}
@@ -305,7 +320,7 @@ for(let q of particles){ctx.globalAlpha=clamp(q.life/25,0,1);circ(q.x,q.y,q.size
 let night=(worldTime<360||worldTime>1120)?0.38:worldTime>1020?((worldTime-1020)/100)*.38:worldTime<420?((420-worldTime)/60)*.38:0; if(night>0){rect(camera.x,camera.y,sw,sh,'rgba(9,18,48,'+night+')')}
 ctx.restore();drawAmbient();drawMini();updateHud()}
 function drawMini(){mg.clearRect(0,0,252,180);mg.fillStyle='#315d43';mg.fillRect(0,0,252,180);mg.fillStyle='#657663';mg.fillRect(126,98,126,82);mg.fillStyle='#244e43';mg.fillRect(193,0,59,98);mg.fillStyle='#b39a70';mg.fillRect(0,88,252,9);mg.fillStyle='#9abf78';mg.fillRect(112,78,32,28);for(let c of caves){mg.fillStyle='#d5c18b';mg.fillRect(c.x/WORLD.w*252-2,c.y/WORLD.h*180-2,4,4)}for(let c of chests)if(!c.open){mg.fillStyle='#f0bd62';mg.fillRect(c.x/WORLD.w*252-2,c.y/WORLD.h*180-2,4,4)}for(let m of mobs)if(m.alive&&(!m.caveOnly||inCave)){mg.fillStyle=m.boss?'#e7d56f':'#d66c61';mg.fillRect(m.x/WORLD.w*252-1,m.y/WORLD.h*180-1,m.boss?5:3,m.boss?5:3)}mg.fillStyle='#ffe8a6';mg.beginPath();mg.arc(player.x/WORLD.w*252,player.y/WORLD.h*180,4,0,7);mg.fill();mg.strokeStyle='#ffffff55';mg.strokeRect(camera.x/WORLD.w*252,camera.y/WORLD.h*180,sw/WORLD.w*252,sh/WORLD.h*180)}
-function updateHud(){document.getElementById('hpv').textContent=Math.ceil(player.hp)+'/'+player.maxHp;document.getElementById('hpbar').style.width=100*player.hp/player.maxHp+'%';document.getElementById('lvl').textContent=player.level;document.getElementById('xpnum').textContent=player.xp+'/'+player.level*55+' XP';document.getElementById('xpbar').style.width=100*player.xp/(player.level*55)+'%';document.getElementById('coins').textContent='🪙 '+player.coins;document.getElementById('status').textContent=zones[zoneAt(player.x,player.y)].name+' · '+(player.stamina>25?'Силы '+Math.floor(player.stamina)+'%':'Усталость');let h=Math.floor(worldTime/60),m=Math.floor(worldTime%60);document.getElementById('clock').textContent=(h>=6&&h<19?'☀️':'🌙')+' День '+day+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function updateHud(){document.getElementById('hpv').textContent=Math.ceil(player.hp)+'/'+player.maxHp;document.getElementById('hpbar').style.width=100*player.hp/player.maxHp+'%';document.getElementById('lvl').textContent=player.level;document.getElementById('xpnum').textContent=player.xp+'/'+player.level*55+' XP';document.getElementById('xpbar').style.width=100*player.xp/(player.level*55)+'%';document.getElementById('coins').textContent='🪙 '+player.coins;let weather=day%5===1||day%5===4?'🌧 Дождь':day%5===2?'🌫 Туман':'☀️ Ясно';document.getElementById('status').textContent=zones[zoneAt(player.x,player.y)].name+' · '+weather;let h=Math.floor(worldTime/60),m=Math.floor(worldTime%60);document.getElementById('clock').textContent=(h>=6&&h<19?'☀️':'🌙')+' День '+day+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
 function openUI(tab){modal=true;document.getElementById('modal').style.display='flex';renderUI(tab)}
 function closeUI(){modal=false;document.getElementById('modal').style.display='none';save()}
 function setUI(title,sub,html){document.getElementById('heading').textContent=title;document.getElementById('sub').textContent=sub;document.getElementById('body').innerHTML=html}
