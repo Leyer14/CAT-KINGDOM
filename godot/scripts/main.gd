@@ -8,6 +8,8 @@ var world: KingdomWorld
 var hp_label: Label
 var stamina_label: Label
 var resource_label: Label
+var quest_label: Label
+var clock_label: Label
 var toast_label: Label
 var wood := 0
 var stone := 0
@@ -15,9 +17,15 @@ var berries := 0
 var coins := 0
 var kills := 0
 var xp := 0
+var weapon_level := 1
+var hunt_claimed := false
+var gather_claimed := false
+var game_day := 1
+var game_minutes := 480.0
 var toast_time := 0.0
 var enemy_hit_cooldown := 0.0
 func _ready() -> void:
+	add_to_group("game_root")
 	world = WorldScript.new()
 	world.name = "World"
 	add_child(world)
@@ -39,44 +47,100 @@ func _build_hud() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(270, 120)
+	panel.custom_minimum_size = Vector2(290, 190)
+	panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(panel)
 	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 3)
 	panel.add_child(stack)
 	var title := Label.new()
 	title.text = "CAT KINGDOM  ·  WILDWOOD"
 	title.add_theme_color_override("font_color", Color("#f3d69a"))
+	title.add_theme_font_size_override("font_size", 15)
 	stack.add_child(title)
+	clock_label = Label.new()
+	stack.add_child(clock_label)
 	hp_label = Label.new()
 	stack.add_child(hp_label)
 	stamina_label = Label.new()
 	stack.add_child(stamina_label)
 	resource_label = Label.new()
+	resource_label.add_theme_font_size_override("font_size", 11)
 	stack.add_child(resource_label)
+	quest_label = Label.new()
+	quest_label.add_theme_font_size_override("font_size", 11)
+	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
+	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(quest_label)
+	var quest_button := Button.new()
+	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
+	quest_button.custom_minimum_size = Vector2(0, 30)
+	quest_button.add_theme_font_size_override("font_size", 11)
+	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	quest_button.pressed.connect(_claim_quests)
+	stack.add_child(quest_button)
 	var help := Label.new()
-	help.text = "WASD / джойстик · F атака · E сбор"
-	help.add_theme_font_size_override("font_size", 11)
+	help.text = "WASD / джойстик · F атака · E сбор · B костёр · U меч"
+	help.add_theme_font_size_override("font_size", 9)
+	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
 	toast_label = Label.new()
-	toast_label.position = Vector2(330, 24)
+	toast_label.position = Vector2(320, 24)
 	toast_label.add_theme_font_size_override("font_size", 20)
 	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
 	layer.add_child(toast_label)
 	var controls := ControlsScript.new()
 	layer.add_child(controls)
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#18372fe8")
+	style.border_color = Color("#d9c18c")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(7)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
+func _button_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = Color("#e3c88e")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	return style
 func _process(delta: float) -> void:
 	toast_time = maxf(0.0, toast_time - delta)
 	if toast_time == 0.0:
 		toast_label.text = ""
 	enemy_hit_cooldown = maxf(0.0, enemy_hit_cooldown - delta)
+	game_minutes += delta * 2.0
+	if game_minutes >= 1440.0:
+		game_minutes -= 1440.0
+		game_day += 1
 	if Input.is_action_just_pressed("attack"):
 		player.do_attack()
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
+	if Input.is_action_just_pressed("build_camp"):
+		build_campfire()
+	if Input.is_action_just_pressed("upgrade_weapon"):
+		upgrade_weapon()
+	if Input.is_action_just_pressed("claim_quests"):
+		_claim_quests()
 	_update_enemies(delta)
+	_update_clock()
+func _update_clock() -> void:
+	if not is_instance_valid(clock_label):
+		return
+	var total_minutes := int(game_minutes)
+	var hour := int(total_minutes / 60) % 24
+	var minute := total_minutes % 60
+	var sun := "☀" if hour >= 6 and hour < 19 else "☾"
+	clock_label.text = "%s День %d  ·  %02d:%02d" % [sun, game_day, hour, minute]
 func _on_attack() -> void:
 	var target_index := -1
-	var best_distance := 72.0
+	var best_distance := 76.0
 	for i in range(world.enemies.size()):
 		var enemy: Dictionary = world.enemies[i]
 		if not enemy.alive:
@@ -88,14 +152,14 @@ func _on_attack() -> void:
 			best_distance = distance
 	if target_index >= 0:
 		var enemy: Dictionary = world.enemies[target_index]
-		enemy.hp -= 28
+		enemy.hp -= 28 + (weapon_level - 1) * 8
 		if enemy.hp <= 0:
 			enemy.alive = false
 			enemy.respawn = 24.0
 			kills += 1
 			xp += 18
 			coins += 4 if enemy.kind == "slime" else 7
-			_show_toast("Победа! +XP и монеты")
+			_show_toast("Победа! +18 опыта и монеты")
 		else:
 			_show_toast("Попадание!")
 		world.queue_redraw()
@@ -104,6 +168,14 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
+			player.heal(30)
+			player.stamina = player.MAX_STAMINA
+			player.stamina_changed.emit(player.stamina)
+			_show_toast("У костра ты восстановил силы")
+			_save_game()
+			return
 	var target_index := -1
 	var best_distance := 64.0
 	for i in range(world.resources.size()):
@@ -134,6 +206,48 @@ func _on_gather_requested() -> void:
 	world.queue_redraw()
 	_update_hud()
 	_save_game()
+func build_campfire() -> void:
+	if wood < 5 or stone < 3:
+		_show_toast("Для костра нужно 5 дерева и 3 камня")
+		return
+	wood -= 5
+	stone -= 3
+	world.structures.append({"kind": "campfire", "position": player.position + Vector2(48, 0)})
+	world.queue_redraw()
+	_show_toast("Костёр построен! Подойди к нему и нажми E")
+	_update_hud()
+	_save_game()
+func upgrade_weapon() -> void:
+	if weapon_level >= 3:
+		_show_toast("Меч уже улучшен до максимума")
+		return
+	if wood < 8 or stone < 6:
+		_show_toast("Улучшение требует 8 дерева и 6 камня")
+		return
+	wood -= 8
+	stone -= 6
+	weapon_level += 1
+	_show_toast("Меч улучшен до уровня %d" % weapon_level)
+	_update_hud()
+	_save_game()
+func _claim_quests() -> void:
+	var reward_count := 0
+	if kills >= 5 and not hunt_claimed:
+		hunt_claimed = true
+		coins += 35
+		xp += 40
+		reward_count += 1
+	if wood >= 10 and not gather_claimed:
+		gather_claimed = true
+		coins += 25
+		xp += 30
+		reward_count += 1
+	if reward_count > 0:
+		_show_toast("Награды получены! +%d монет" % (35 if reward_count == 1 and hunt_claimed else 60))
+	else:
+		_show_toast("Задания: 5 побед и 10 древесины")
+	_update_hud()
+	_save_game()
 func _update_enemies(delta: float) -> void:
 	for enemy in world.enemies:
 		if not enemy.alive:
@@ -161,7 +275,10 @@ func _update_hud(_value = null) -> void:
 		return
 	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
 	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
-	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Убийства %d" % [wood, stone, berries, coins, kills]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
+	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
+	var wood_status := "✓" if gather_claimed else "%d/10" % wood
+	quest_label.text = "ЗАДАНИЯ  ·  Охота %s  ·  Древесина %s" % [hunt_status, wood_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
@@ -172,6 +289,14 @@ func _save_game() -> void:
 	cfg.set_value("progress", "coins", coins)
 	cfg.set_value("progress", "kills", kills)
 	cfg.set_value("progress", "xp", xp)
+	cfg.set_value("progress", "weapon_level", weapon_level)
+	cfg.set_value("progress", "hunt_claimed", hunt_claimed)
+	cfg.set_value("progress", "gather_claimed", gather_claimed)
+	cfg.set_value("progress", "game_day", game_day)
+	cfg.set_value("progress", "game_minutes", game_minutes)
+	cfg.set_value("world", "structures", world.structures)
+	cfg.set_value("world", "resources", world.resources)
+	cfg.set_value("world", "enemies", world.enemies)
 	cfg.save(SAVE_PATH)
 func _load_game() -> void:
 	var cfg := ConfigFile.new()
@@ -185,3 +310,16 @@ func _load_game() -> void:
 	coins = int(cfg.get_value("progress", "coins", 0))
 	kills = int(cfg.get_value("progress", "kills", 0))
 	xp = int(cfg.get_value("progress", "xp", 0))
+	weapon_level = int(cfg.get_value("progress", "weapon_level", 1))
+	hunt_claimed = bool(cfg.get_value("progress", "hunt_claimed", false))
+	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
+	game_day = int(cfg.get_value("progress", "game_day", 1))
+	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
+	for key in ["structures", "resources", "enemies"]:
+		var saved: Array = cfg.get_value("world", key, [])
+		var target: Array = world.structures if key == "structures" else (world.resources if key == "resources" else world.enemies)
+		target.clear()
+		for entry in saved:
+			if entry is Dictionary:
+				target.append(entry)
+	world.queue_redraw()
