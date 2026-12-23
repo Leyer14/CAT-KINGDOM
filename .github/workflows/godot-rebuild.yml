@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: cat-kingdom-godot-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -64,6 +67,8 @@ jobs:
           git add godot/assets/vendor/kenney godot/assets/vendor/skristi godot/assets/audio/kenney
           if ! git diff --cached --quiet; then
             git commit -m "Import verified Kenney CC0 RPG art assets"
+            git fetch origin godot-rebuild
+            git rebase FETCH_HEAD
             git push origin HEAD:godot-rebuild
           fi
       - name: Import project resources
