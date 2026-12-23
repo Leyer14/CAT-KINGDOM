@@ -10,6 +10,14 @@ func _ready() -> void:
 	offset_right = -14
 	offset_top = 14
 	offset_bottom = 136
+	if DisplayServer.is_touchscreen_available():
+		custom_minimum_size = Vector2(140, 96)
+		anchor_left = 0.0
+		anchor_right = 0.0
+		offset_left = 8
+		offset_right = 148
+		offset_top = 250
+		offset_bottom = 346
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _process(_delta: float) -> void:
 	queue_redraw()
