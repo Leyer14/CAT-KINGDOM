@@ -5,6 +5,7 @@ const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 var resources: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
+var structures: Array[Dictionary] = []
 var map_loaded := false
 var atlas_tile_set: TileSet
 func _ready() -> void:
@@ -114,12 +115,23 @@ func _process(delta: float) -> void:
 	if changed:
 		queue_redraw()
 func _draw() -> void:
+	for structure in structures:
+		_draw_structure(structure)
 	for node in resources:
 		if node.alive:
 			_draw_resource(node)
 	for enemy in enemies:
 		if enemy.alive:
 			_draw_enemy(enemy)
+func _draw_structure(structure: Dictionary) -> void:
+	if structure.kind != "campfire":
+		return
+	var p: Vector2 = structure.position
+	draw_circle(p, 26, Color(1.0, 0.48, 0.16, 0.13))
+	draw_rect(Rect2(p.x - 15, p.y - 3, 30, 7), Color("#70472f"))
+	draw_rect(Rect2(p.x - 12, p.y + 2, 24, 6), Color("#4b3428"))
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-3, 0), p + Vector2(0, -11), p + Vector2(4, 0)]), Color("#ffda79"))
 func _draw_resource(node: Dictionary) -> void:
 	var p: Vector2 = node.position
 	match node.kind:
