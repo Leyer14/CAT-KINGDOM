@@ -18,6 +18,7 @@ var toast_label: Label
 var wood := 0
 var wood_gathered_total := 0
 var stone := 0
+var stone_gathered_total := 0
 var berries := 0
 var coins := 0
 var kills := 0
@@ -25,6 +26,8 @@ var xp := 0
 var weapon_level := 1
 var hunt_claimed := false
 var gather_claimed := false
+var story_stage := 0
+var boss_defeated := false
 var game_day := 1
 var game_minutes := 480.0
 var toast_time := 0.0
@@ -237,6 +240,8 @@ func _on_attack() -> void:
 			kills += 1
 			var xp_reward := 100 if enemy.kind == "boss" else 18
 			var coin_reward := 25 if enemy.kind == "boss" else (4 if enemy.kind == "slime" else 7)
+			if enemy.kind == "boss":
+				boss_defeated = true
 			xp += xp_reward
 			coins += coin_reward
 			_show_toast("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты")
@@ -257,6 +262,27 @@ func _on_gather_requested() -> void:
 			_save_game()
 			return
 	if trader != null and player.position.distance_to(trader.position) < 76.0:
+		if story_stage == 0:
+			story_stage = 1
+			_show_toast("Марс: лесу грозит беда. Собери 10 дерева и 5 камня!")
+			_update_hud()
+			_save_game()
+			return
+		if story_stage == 1:
+			if wood_gathered_total >= 10 and stone_gathered_total >= 5:
+				story_stage = 2
+				_show_toast("Марс: отлично! Найди Лесного стража на востоке.")
+			else:
+				_show_toast("Марс: нужно ещё дерево и камень. Не сдавайся!")
+			_update_hud()
+			_save_game()
+			return
+		if story_stage == 2 and boss_defeated:
+			story_stage = 3
+			_show_toast("Марс: ты спас лес! Теперь это королевство котов.")
+			_update_hud()
+			_save_game()
+			return
 		if berries > 0:
 			var sold := berries
 			coins += sold * 4
@@ -266,7 +292,7 @@ func _on_gather_requested() -> void:
 			_update_hud()
 			_save_game()
 		else:
-			_show_toast("Марс: принеси ягоды из леса — куплю по 4 монеты!")
+			_show_toast("Марс: ягоды куплю по 4 монеты. Лесной страж ждёт на востоке!")
 		return
 	var target_index := -1
 	var best_distance := 64.0
@@ -291,6 +317,7 @@ func _on_gather_requested() -> void:
 			_show_toast("Получено: древесина")
 		"rock":
 			stone += 1
+			stone_gathered_total += 1
 			_play_sfx("metalClick.ogg")
 			_show_toast("Получен: камень")
 		"berry":
@@ -394,7 +421,8 @@ func _update_hud(_value = null) -> void:
 	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
-	quest_label.text = "ЗАДАНИЯ  ·  Охота %s  ·  Древесина %s" % [hunt_status, wood_status]
+	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража на востоке" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
+	quest_label.text = "СЮЖЕТ: %s\\nОхота %s  ·  Древесина %s" % [story_text, hunt_status, wood_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
@@ -402,6 +430,7 @@ func _save_game() -> void:
 	cfg.set_value("inventory", "wood", wood)
 	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
 	cfg.set_value("inventory", "stone", stone)
+	cfg.set_value("inventory", "stone_gathered_total", stone_gathered_total)
 	cfg.set_value("inventory", "berries", berries)
 	cfg.set_value("progress", "coins", coins)
 	cfg.set_value("progress", "kills", kills)
@@ -409,6 +438,8 @@ func _save_game() -> void:
 	cfg.set_value("progress", "weapon_level", weapon_level)
 	cfg.set_value("progress", "hunt_claimed", hunt_claimed)
 	cfg.set_value("progress", "gather_claimed", gather_claimed)
+	cfg.set_value("progress", "story_stage", story_stage)
+	cfg.set_value("progress", "boss_defeated", boss_defeated)
 	cfg.set_value("progress", "game_day", game_day)
 	cfg.set_value("progress", "game_minutes", game_minutes)
 	cfg.set_value("world", "structures", world.structures)
@@ -424,6 +455,7 @@ func _load_game() -> void:
 	wood = int(cfg.get_value("inventory", "wood", 0))
 	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
 	stone = int(cfg.get_value("inventory", "stone", 0))
+	stone_gathered_total = int(cfg.get_value("inventory", "stone_gathered_total", stone))
 	berries = int(cfg.get_value("inventory", "berries", 0))
 	coins = int(cfg.get_value("progress", "coins", 0))
 	kills = int(cfg.get_value("progress", "kills", 0))
@@ -431,6 +463,8 @@ func _load_game() -> void:
 	weapon_level = int(cfg.get_value("progress", "weapon_level", 1))
 	hunt_claimed = bool(cfg.get_value("progress", "hunt_claimed", false))
 	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
+	story_stage = int(cfg.get_value("progress", "story_stage", 0))
+	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
 	for key in ["structures", "resources", "enemies"]:
