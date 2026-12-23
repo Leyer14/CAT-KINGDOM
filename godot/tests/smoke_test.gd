@@ -61,6 +61,23 @@ func _run_tests() -> void:
 		return
 	game.player.position = game.trader.position
 	game.berries = 2
+	game.player.gather()
+	if not _expect(game.story_stage == 1, "trader starts the story quest"):
+		return
+	game.wood_gathered_total = 10
+	game.stone_gathered_total = 5
+	game.player.gather()
+	if not _expect(game.story_stage == 2, "gathering unlocks the forest guardian objective"):
+		return
+	game.player.facing = Vector2.DOWN
+	game.player.attack_timer = 0.0
+	game.world.enemies.append({"position": game.player.position + Vector2(0, 40), "kind": "boss", "hp": 28, "max_hp": 28, "alive": true, "respawn": 0.0})
+	game.player.do_attack()
+	if not _expect(game.boss_defeated, "forest guardian can be defeated"):
+		return
+	game.player.gather()
+	if not _expect(game.story_stage == 3, "returning to the trader completes the story"):
+		return
 	var coins_before_trade: int = game.coins
 	game.player.gather()
 	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 8, "trader buys berries"):
@@ -92,6 +109,8 @@ func _run_tests() -> void:
 	game.world.structures.clear()
 	game.hunt_claimed = false
 	game.gather_claimed = false
+	game.story_stage = 0
+	game.boss_defeated = false
 	game._load_game()
 	if not _expect(game.wood == 17, "inventory persists across save/load"):
 		return
