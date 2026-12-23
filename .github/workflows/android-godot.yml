@@ -44,11 +44,11 @@ jobs:
       - name: Import Godot resources
         run: godot --headless --editor --path godot --import
       - name: Export ARM64 APK
-        env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.home }}/.android/debug.keystore
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
-        run: godot --headless --path godot --export-debug "Android ARM64 Debug" /tmp/CAT-KINGDOM-godot-debug.apk
+        run: |
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey"
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android"
+          godot --headless --path godot --export-debug "Android ARM64 Debug" /tmp/CAT-KINGDOM-godot-debug.apk
       - name: Verify APK package
         run: |
           test -s /tmp/CAT-KINGDOM-godot-debug.apk
