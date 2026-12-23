@@ -12,6 +12,7 @@ var map_loaded := false
 var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
+var animation_time := 0.0
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
 	_build_kenney_map()
@@ -208,10 +209,13 @@ func _draw_resource(node: Dictionary) -> void:
 				draw_circle(p + Vector2(5, -5), 5, Color("#d96c86"))
 func _draw_enemy(enemy: Dictionary) -> void:
 	var p: Vector2 = enemy.position
+	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
+	draw_circle(p + Vector2(0, 12), 22 if enemy.kind == "boss" else 16, Color("#1b2b2588"))
 	var regions := {"slime": Vector2(0, 128), "wolf": Vector2(64, 128), "boar": Vector2(128, 128), "wraith": Vector2(192, 128), "boss": Vector2(256, 128)}
 	if original_atlas != null and regions.has(enemy.kind):
 		var sprite_size := Vector2(76, 76) if enemy.kind == "boss" else Vector2(64, 64)
-		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(sprite_size.x * 0.5, sprite_size.y * 0.72), sprite_size), Rect2(regions[enemy.kind], Vector2(64, 64)))
+		var tint := Color("#ffb2a1") if float(enemy.get("hit_flash", 0.0)) > 0.0 else Color.WHITE
+		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(sprite_size.x * 0.5, sprite_size.y * 0.72), sprite_size), Rect2(regions[enemy.kind], Vector2(64, 64)), tint)
 	else:
 		var c := Color("#8bd66d") if enemy.kind == "slime" else (Color("#9a6948") if enemy.kind == "boar" else Color("#8796a8"))
 		draw_circle(p + Vector2(0, 5), 15, Color("#263b2b88"))
