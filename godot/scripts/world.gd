@@ -178,7 +178,7 @@ func _generate_world_entities() -> void:
 		if _inside_clearing(p):
 			continue
 		var kind: String = ["tree", "rock", "berry"][rng.randi_range(0, 2)]
-		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true})
+		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true, "respawn": 0.0})
 	for i in range(12):
 		var p := Vector2(rng.randf_range(1000, 3000), rng.randf_range(500, 3000))
 		if _inside_clearing(p):
@@ -191,6 +191,13 @@ func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
 	var changed := false
+	for node in resources:
+		if not node.alive:
+			node.respawn = maxf(0.0, float(node.get("respawn", 0.0)) - delta)
+			if node.respawn <= 0.0:
+				node.alive = true
+				node.amount = 3 if node.kind == "tree" else 2
+				changed = true
 	for enemy in enemies:
 		if not enemy.alive:
 			enemy.respawn -= delta
