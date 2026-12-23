@@ -18,6 +18,8 @@ var clock_label: Label
 var toast_label: Label
 var pause_panel: PanelContainer
 var virtual_controls: Control
+var sound_button: Button
+var sound_enabled := true
 var wood := 0
 var wood_gathered_total := 0
 var stone := 0
@@ -143,6 +145,8 @@ func _setup_audio() -> void:
 	impact_player.volume_db = -7.0
 	add_child(impact_player)
 func _play_sfx(file_name: String, impact: bool = false) -> void:
+	if not sound_enabled:
+		return
 	var stream := load("res://assets/audio/kenney/" + file_name) as AudioStream
 	if stream == null:
 		return
@@ -208,6 +212,11 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	save_button.custom_minimum_size = Vector2(260, 42)
 	save_button.pressed.connect(_save_from_pause)
 	stack.add_child(save_button)
+	sound_button = Button.new()
+	sound_button.text = "ЗВУК: ВКЛ"
+	sound_button.custom_minimum_size = Vector2(260, 42)
+	sound_button.pressed.connect(_toggle_sound)
+	stack.add_child(sound_button)
 	var exit_button := Button.new()
 	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
 	exit_button.custom_minimum_size = Vector2(260, 42)
@@ -219,6 +228,10 @@ func _toggle_pause() -> void:
 	if virtual_controls != null:
 		virtual_controls.visible = not should_pause
 	get_tree().paused = should_pause
+func _toggle_sound() -> void:
+	sound_enabled = not sound_enabled
+	sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
+	_save_game()
 func _save_from_pause() -> void:
 	_save_game()
 	_show_toast("Игра сохранена")
@@ -526,6 +539,7 @@ func _save_game() -> void:
 	cfg.set_value("progress", "gather_claimed", gather_claimed)
 	cfg.set_value("progress", "story_stage", story_stage)
 	cfg.set_value("progress", "boss_defeated", boss_defeated)
+	cfg.set_value("progress", "sound_enabled", sound_enabled)
 	cfg.set_value("progress", "game_day", game_day)
 	cfg.set_value("progress", "game_minutes", game_minutes)
 	cfg.set_value("world", "structures", world.structures)
@@ -552,6 +566,9 @@ func _load_game() -> void:
 	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
 	story_stage = int(cfg.get_value("progress", "story_stage", 0))
 	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
+	sound_enabled = bool(cfg.get_value("progress", "sound_enabled", true))
+	if sound_button != null:
+		sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
 	for key in ["structures", "resources", "enemies"]:
