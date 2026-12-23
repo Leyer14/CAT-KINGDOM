@@ -89,6 +89,7 @@ assert.equal(sandbox.getOptions().sound, false);
 assert.equal(JSON.parse(localStorage.getItem('catKingdomOptions')).sound, false);
 sandbox.setOption('vibration', false);
 assert.equal(sandbox.getOptions().vibration, false);
+sandbox.closeUI();
 sandbox.Math.random = () => 0.5;
 sandbox.fish();
 const afterFishing = JSON.parse(localStorage.getItem('catKingdomSave'));
