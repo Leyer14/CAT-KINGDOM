@@ -1,23 +1,87 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256" shape-rendering="crispEdges">
 <defs>
- <g id="cat"><path d="M12 27L8 16 19 21 25 14 35 14 43 21 54 16 50 30 54 39 48 48 18 48 10 39Z" fill="#302b28"/><path d="M13 28L11 19 19 24 25 17 35 17 43 24 51 19 48 31 51 39 46 45 19 45 13 39Z" fill="#e58d3f"/><path d="M19 18L15 10 24 16M38 16L48 10 44 20" fill="#e58d3f" stroke="#302b28" stroke-width="3"/><path d="M17 33H23V38H17ZM40 33H46V38H40Z" fill="#25221f"/><path d="M19 33H21V35H19ZM42 33H44V35H42Z" fill="#fff1ce"/><path d="M28 39L33 39 31 42Z" fill="#a94f60"/><path d="M25 42Q31 46 37 42" fill="none" stroke="#58382d" stroke-width="1.5"/><path d="M14 30L8 35 14 39M49 30L56 35 49 39" fill="#f3c38c"/><path d="M18 45L17 54 25 54 27 47M38 47L40 54 48 54 46 45" fill="#e9d8bd" stroke="#302b28" stroke-width="2"/><path d="M15 50L8 55 5 52 11 44" fill="none" stroke="#302b28" stroke-width="4"/><path d="M17 45Q30 49 44 45L42 52 20 52Z" fill="#315d42"/><path d="M31 48L37 49 36 58 31 55Z" fill="#4a8750"/><path d="M21 25L24 28M37 24L40 27" stroke="#b75e30" stroke-width="2"/></g>
- <g id="villager"><path d="M13 28L10 17 21 22 26 15 37 15 44 22 54 17 51 31 54 41 47 49 17 49 10 40Z" fill="#302b28"/><path d="M14 29L13 20 21 25 27 18 36 18 44 25 51 20 48 32 51 40 45 46 19 46 13 40Z" fill="#d9b48c"/><path d="M18 33H24V38H18ZM40 33H46V38H40Z" fill="#25221f"/><path d="M29 40L34 40 31 43Z" fill="#b86c78"/><path d="M17 48H47L50 57H15Z" fill="#477b4b"/><path d="M18 55H26V61H17ZM39 55H47V61H38Z" fill="#59412f"/></g>
- <g id="slime"><path d="M7 51Q6 29 18 22Q27 12 38 22Q54 26 57 51Q56 58 7 58Z" fill="#28533c" stroke="#1b342a" stroke-width="3"/><path d="M10 50Q11 30 24 25Q36 17 46 29Q54 37 54 51Z" fill="#83c65e"/><path d="M20 39H25V45H20ZM39 39H44V45H39Z" fill="#20362b"/><path d="M25 50Q32 54 39 50" fill="none" stroke="#e9f5d2" stroke-width="2"/></g>
- <g id="wolf"><path d="M7 34L14 17 25 26 39 21 54 14 52 31 59 39 51 51 18 52 8 44Z" fill="#343a43" stroke="#20252b" stroke-width="3"/><path d="M17 29L21 18 28 28M43 26L54 18 50 32" fill="#8b9aa5"/><path d="M23 35H28V40H23ZM42 34H47V39H42Z" fill="#f5d477"/><path d="M31 42L38 42 35 47Z" fill="#d6b7a4"/><path d="M16 48L12 58 22 58 26 50M43 49L45 58 54 58 51 47" fill="#343a43"/></g>
- <g id="boar"><path d="M6 35L14 24 24 24 31 18 43 24 54 24 59 39 50 52 16 52 7 44Z" fill="#815238" stroke="#3b2b24" stroke-width="3"/><path d="M18 25L13 14 26 22M42 23L52 14 51 29" fill="#a8754d"/><path d="M20 35H25V40H20ZM42 35H47V40H42Z" fill="#201e1b"/><path d="M29 42L36 42 34 49 29 48Z" fill="#e9d3b3"/><path d="M31 43L35 43 33 49Z" fill="#d8a9a0"/></g>
- <g id="wraith"><path d="M10 53Q5 40 15 30L16 17 27 22 35 12 43 24 54 20 51 39 58 54 47 50 39 58 29 52 19 59Z" fill="#43365f" stroke="#211c35" stroke-width="3"/><path d="M23 36H28V42H23ZM39 36H44V42H39Z" fill="#d6a5ff"/><path d="M23 37H26V40H23ZM40 37H43V40H40Z" fill="#fff"/></g>
- <g id="boss"><path d="M7 54L5 38 15 29 13 14 24 22 31 8 38 21 51 12 49 31 59 41 54 57 43 61 19 61Z" fill="#3c583b" stroke="#203b2c" stroke-width="4"/><path d="M14 40L19 27 29 24 37 24 48 31 53 45 45 55 18 55Z" fill="#78965a"/><path d="M16 29L8 13 20 20 27 8 32 24M38 23L49 7 48 24 59 16 50 35" fill="#547d45" stroke="#29452f" stroke-width="3"/><path d="M21 38H27V44H21ZM39 38H45V44H39Z" fill="#f4c65f"/><path d="M28 49H39" stroke="#293b2b" stroke-width="3"/><path d="M11 45L3 57 17 58M51 45L61 57 47 58" fill="#607b48"/></g>
- <g id="chest"><path d="M8 28Q8 10 32 10Q56 10 56 28V55H8Z" fill="#85552f" stroke="#3c2a22" stroke-width="4"/><path d="M12 27Q12 15 32 15Q52 15 52 27Z" fill="#c18a42"/><path d="M9 31H55V54H9Z" fill="#9a612f"/><path d="M27 29H37V43H27Z" fill="#edc65e"/><path d="M30 33H34V39H30Z" fill="#5a3b2a"/></g>
- <g id="tree"><path d="M27 38H39V61H27Z" fill="#765037"/><path d="M8 37L5 23 16 19 17 7 31 12 40 5 52 16 60 25 53 40 39 45 20 45Z" fill="#23563c" stroke="#173c2c" stroke-width="3"/><path d="M12 24L20 13 29 19 40 10 52 23 43 31 29 29 18 36Z" fill="#3d8150"/><path d="M18 20L25 14 30 18M40 17L47 20" stroke="#78aa62" stroke-width="4"/></g>
- <g id="crystal"><path d="M32 5L48 25 42 56 22 56 14 28Z" fill="#317fbd" stroke="#174a7b" stroke-width="3"/><path d="M32 5L31 50 22 56 14 28Z" fill="#80d9ed"/><path d="M32 5L48 25 31 50Z" fill="#3ca8e1"/><path d="M21 29L29 20" stroke="#d7f8ff" stroke-width="4"/></g>
- <g id="herb"><path d="M31 58Q23 37 32 8" fill="none" stroke="#356d3b" stroke-width="4"/><path d="M30 32Q8 31 11 13Q30 12 30 32M32 44Q53 41 53 24Q35 23 32 44" fill="#78b956" stroke="#2d653a" stroke-width="2"/><path d="M28 23L17 17M36 37L47 29" stroke="#c3e58a" stroke-width="2"/></g>
+ <g id="hero">
+  <path d="M7 39L3 31 8 24 7 11 19 18 26 12 38 12 46 19 57 13 54 28 59 39 52 51 15 53Z" fill="#211e20"/>
+  <path d="M11 37L8 29 12 19 20 24 27 16 37 16 45 24 53 19 50 31 55 39 48 47 17 49Z" fill="#d9873d"/>
+  <path d="M13 21L10 13 19 18 24 15M41 16L51 11 47 22" fill="#eaa45f" stroke="#38251f" stroke-width="2"/>
+  <path d="M17 33H24V39H17ZM40 33H47V39H40Z" fill="#242126"/><path d="M19 33H21V35H19ZM42 33H44V35H42Z" fill="#fff3d4"/>
+  <path d="M28 40H36L32 44Z" fill="#bd6672"/><path d="M26 45Q32 49 38 45" fill="none" stroke="#633b31" stroke-width="2"/>
+  <path d="M16 40L8 44M17 44L10 49M48 40L56 44M47 44L54 49" stroke="#f4d6b3" stroke-width="1.5"/>
+  <path d="M15 47L13 57 24 57 27 49M38 49L41 57 51 57 48 46" fill="#f1dfc2" stroke="#332722" stroke-width="2"/>
+  <path d="M15 47Q31 53 49 46L46 53 18 54Z" fill="#315f45"/><path d="M34 49L41 50 39 59 34 56Z" fill="#4d8c58"/>
+  <path d="M13 44Q4 45 5 54L1 56" fill="none" stroke="#b96e36" stroke-width="5"/><path d="M3 53L1 56" stroke="#f0bd83" stroke-width="2"/>
+  <path d="M20 24L24 27M40 23L44 26" stroke="#a9572d" stroke-width="2"/>
+ </g>
+ <g id="villager">
+  <path d="M7 39L5 29 10 22 9 12 20 18 27 13 38 13 46 20 56 15 53 31 58 41 50 52 14 53Z" fill="#282326"/>
+  <path d="M11 38L10 29 14 21 21 24 27 17 37 17 45 25 52 21 49 33 53 41 47 48 17 49Z" fill="#dfc5a0"/>
+  <path d="M17 34H24V39H17ZM40 34H47V39H40Z" fill="#29252a"/><path d="M19 34H21V36H19ZM42 34H44V36H42Z" fill="#fff4d8"/>
+  <path d="M28 41H36L32 44Z" fill="#bd7880"/><path d="M26 45Q32 48 38 45" fill="none" stroke="#75504a" stroke-width="2"/>
+  <path d="M15 48H49L53 60H11Z" fill="#497c52" stroke="#292923" stroke-width="2"/>
+  <path d="M17 57H26V63H15ZM39 57H48V63H38Z" fill="#634832"/>
+ </g>
+ <g id="slime">
+  <path d="M5 53Q5 32 17 24Q30 12 43 23Q58 29 60 53Q59 61 5 61Z" fill="#214c37" stroke="#183727" stroke-width="3"/>
+  <path d="M10 51Q11 32 24 27Q37 19 47 30Q55 38 55 53Z" fill="#8bd66d"/>
+  <path d="M15 36L24 30 28 33 20 41ZM38 29L47 34 43 39 37 34Z" fill="#b9ef91"/>
+  <path d="M20 40H26V47H20ZM39 40H45V47H39Z" fill="#20362b"/><path d="M25 52Q32 56 40 51" fill="none" stroke="#efffd7" stroke-width="2"/>
+ </g>
+ <g id="wolf">
+  <path d="M5 35L12 12 24 23 37 19 54 10 52 29 61 40 52 54 16 55 6 45Z" fill="#313b49" stroke="#1e2730" stroke-width="3"/>
+  <path d="M14 28L19 17 27 28M42 25L54 16 50 33" fill="#91a2ae"/>
+  <path d="M17 34L29 29 44 31 54 41 47 49 18 49Z" fill="#7e8d9b"/>
+  <path d="M22 36H28V42H22ZM41 35H47V41H41Z" fill="#f4d16e"/><path d="M28 45L38 44 34 50Z" fill="#d8b8a6"/>
+  <path d="M15 49L11 60 22 60 26 51M43 50L46 60 56 60 52 48" fill="#313b49"/>
+ </g>
+ <g id="boar">
+  <path d="M5 37L12 24 23 23 31 17 44 23 55 25 61 40 52 55 15 55 5 46Z" fill="#805035" stroke="#3b2a23" stroke-width="3"/>
+  <path d="M16 27L12 13 27 22M42 23L53 13 52 30" fill="#b47b50"/>
+  <path d="M18 33L29 29 45 32 55 41 48 49 17 49Z" fill="#a96e46"/>
+  <path d="M20 36H26V41H20ZM43 36H49V41H43Z" fill="#241f1c"/>
+  <path d="M28 44L37 43 35 51 29 51Z" fill="#e8d5b6"/><path d="M31 45H35L33 51Z" fill="#c67b77"/>
+  <path d="M16 50L13 60H24L27 52M43 51L46 60H56L52 49" fill="#57392d"/>
+ </g>
+ <g id="wraith">
+  <path d="M9 55Q4 42 13 30L15 15 27 22 35 9 43 24 56 18 52 39 61 55 48 52 39 61 29 54 18 61Z" fill="#44355f" stroke="#211b35" stroke-width="3"/>
+  <path d="M16 30L27 24 36 27 47 24 54 39 49 50 17 51Z" fill="#705b9b"/>
+  <path d="M22 36H29V44H22ZM40 35H47V43H40Z" fill="#e5b4ff"/><path d="M24 37H27V41H24ZM42 36H45V40H42Z" fill="#fff"/>
+  <path d="M18 50L10 58 22 55M48 49L57 59 44 55" fill="#a38bd0"/>
+ </g>
+ <g id="boss">
+  <path d="M5 56L3 39 14 28 12 11 24 21 31 5 39 21 53 10 50 31 62 43 56 59 43 63 18 63Z" fill="#344c35" stroke="#1d3528" stroke-width="4"/>
+  <path d="M12 43L18 29 29 24 38 24 49 31 56 46 46 56 18 56Z" fill="#78965a"/>
+  <path d="M15 29L7 9 21 19 28 6 33 26M40 24L53 5 51 26 63 14 53 36" fill="#5c8449" stroke="#2b472f" stroke-width="3"/>
+  <path d="M18 39H27V47H18ZM40 38H49V46H40Z" fill="#f7d56d"/><path d="M28 51H40" stroke="#293b2b" stroke-width="3"/>
+  <path d="M12 47L3 59 18 60M54 46L63 59 47 60" fill="#607b48"/>
+  <path d="M22 29L26 33M43 28L47 32" stroke="#b8ce79" stroke-width="3"/>
+ </g>
+ <g id="chest">
+  <path d="M6 28Q6 8 32 8Q58 8 58 28V58H6Z" fill="#563722" stroke="#30231d" stroke-width="4"/>
+  <path d="M11 27Q12 14 32 14Q52 14 53 27Z" fill="#d3a153"/>
+  <path d="M9 31H55V56H9Z" fill="#98602f"/><path d="M12 34H52V39H12ZM12 51H52V54H12Z" fill="#bd8440"/>
+  <path d="M27 29H38V45H27Z" fill="#f2d16d"/><path d="M30 33H35V41H30Z" fill="#61442a"/>
+  <path d="M13 22L20 16M44 16L51 22" stroke="#f0c67b" stroke-width="2"/>
+ </g>
+ <g id="crystal"><path d="M32 3L51 24 43 59 19 59 11 27Z" fill="#277cb6" stroke="#17466e" stroke-width="3"/><path d="M32 3L31 52 19 59 11 27Z" fill="#a4ebf3"/><path d="M32 3L51 24 31 52Z" fill="#43b4e2"/><path d="M18 28L29 15" stroke="#e0ffff" stroke-width="4"/></g>
+ <g id="herb"><path d="M31 61Q23 39 32 7" fill="none" stroke="#356d3b" stroke-width="4"/><path d="M30 34Q7 32 10 11Q30 10 30 34M32 47Q56 42 54 22Q35 21 32 47" fill="#7fbd59" stroke="#2d653a" stroke-width="2"/><path d="M28 23L16 15M37 39L49 28" stroke="#d4f09a" stroke-width="3"/><path d="M26 54L18 59M36 55L45 60" stroke="#b3d87c" stroke-width="2"/></g>
+ <g id="tree"><path d="M25 39H40V63H25Z" fill="#69452f"/><path d="M7 39L4 24 15 18 16 7 31 13 41 5 54 16 61 27 54 43 39 48 18 47Z" fill="#1e5439" stroke="#173b2a" stroke-width="3"/><path d="M10 24L20 12 30 19 42 10 55 24 45 33 29 30 17 38Z" fill="#397f4c"/><path d="M17 21L25 14 31 19M41 18L49 22M15 33L23 29" stroke="#83b96a" stroke-width="3"/><path d="M37 36L46 31 53 35" stroke="#2b6842" stroke-width="4"/></g>
+ <g id="rock"><path d="M5 52L10 30 21 21 31 9 46 20 57 33 59 54Z" fill="#586b65" stroke="#344840" stroke-width="3"/><path d="M13 33L29 14 43 23 31 30 19 43Z" fill="#9eaaa0"/><path d="M34 35L53 34 55 51 27 51Z" fill="#6e8178"/><path d="M17 46L25 40" stroke="#d2d7c8" stroke-width="3"/></g>
 </defs>
-<!-- row 0: hero walk frames -->
-<use href="#cat" x="0" y="0"/><use href="#cat" x="64" y="0"/><use href="#cat" x="128" y="0"/><use href="#cat" x="192" y="0"/>
-<!-- row 1: four profession cats -->
-<use href="#villager" x="0" y="64"/><use href="#villager" x="64" y="64"/><use href="#villager" x="128" y="64"/><use href="#villager" x="192" y="64"/>
-<!-- row 2: enemies -->
-<use href="#slime" x="0" y="128"/><use href="#wolf" x="64" y="128"/><use href="#boar" x="128" y="128"/><use href="#wraith" x="192" y="128"/><use href="#boss" x="256" y="128"/><use href="#slime" x="320" y="128" opacity=".8"/><use href="#wolf" x="384" y="128" opacity=".8"/><use href="#boar" x="448" y="128" opacity=".8"/>
-<!-- row 3: world props -->
+<!-- HERO: four deliberately different walk poses, 64x64 cells -->
+<g transform="translate(0 0)"><use href="#hero"/><path d="M13 51L9 59 19 59M43 51L47 58 55 57" stroke="#5d392b" stroke-width="3"/></g>
+<g transform="translate(64 0)"><use href="#hero"/><path d="M14 50L13 59 23 59M39 50L36 56 44 60" stroke="#5d392b" stroke-width="3"/><path d="M3 49L1 45" stroke="#d9873d" stroke-width="3"/></g>
+<g transform="translate(128 0)"><use href="#hero"/><path d="M12 50L7 56 16 60M41 50L46 57 55 58" stroke="#5d392b" stroke-width="3"/><path d="M53 48L59 44" stroke="#d9873d" stroke-width="3"/></g>
+<g transform="translate(192 0)"><use href="#hero"/><path d="M14 50L17 58 26 57M40 50L45 59 54 56" stroke="#5d392b" stroke-width="3"/><path d="M2 50L1 55" stroke="#d9873d" stroke-width="3"/></g>
+<!-- VILLAGERS: role variants -->
+<g transform="translate(0 64)"><use href="#villager"/><path d="M12 20L19 11 45 11 52 20Z" fill="#70528d" stroke="#342642" stroke-width="2"/><path d="M27 10L32 3 37 10" fill="#b9a2d8"/></g>
+<g transform="translate(64 64)"><use href="#villager"/><path d="M11 19H52V25H11Z" fill="#3d4851"/><path d="M17 17H46V21H17Z" fill="#aeb6b7"/></g>
+<g transform="translate(128 64)"><use href="#villager"/><path d="M9 20L32 7 56 20Z" fill="#8d5e35" stroke="#51371f" stroke-width="2"/><path d="M27 9H37V13H27Z" fill="#e0bd78"/></g>
+<g transform="translate(192 64)"><use href="#villager"/><path d="M12 20L18 12H46L52 20Z" fill="#4c8048"/><path d="M25 10L32 4 39 10Z" fill="#b9d47b"/></g>
+<!-- ENEMIES -->
+<use href="#slime" x="0" y="128"/><use href="#wolf" x="64" y="128"/><use href="#boar" x="128" y="128"/><use href="#wraith" x="192" y="128"/><use href="#boss" x="256" y="128"/>
+<g transform="translate(320 128)"><use href="#slime"/><path d="M15 31L22 25M42 27L49 32" stroke="#efffbe" stroke-width="3"/></g>
+<g transform="translate(384 128)"><use href="#wolf"/><path d="M18 19L25 24M42 24L51 16" stroke="#d6e0e5" stroke-width="3"/></g>
+<g transform="translate(448 128)"><use href="#boar"/><path d="M14 28L8 20M50 29L58 21" stroke="#d8b18a" stroke-width="3"/></g>
+<!-- WORLD OBJECTS -->
 <use href="#chest" x="0" y="192"/><use href="#crystal" x="64" y="192"/><use href="#herb" x="128" y="192"/><use href="#tree" x="192" y="192"/><use href="#tree" x="256" y="192"/><use href="#crystal" x="320" y="192"/><use href="#herb" x="384" y="192"/><use href="#chest" x="448" y="192"/>
 </svg>
