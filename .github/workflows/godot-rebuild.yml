@@ -63,6 +63,8 @@ jobs:
             echo "Checking $rel"
             godot --headless --path godot --check-only --script "$rel"
           done
+      - name: Run gameplay smoke tests
+        run: godot --headless --path godot --script res://tests/smoke_test.gd
       - name: Launch scene and fail on engine errors
         shell: bash
         run: |
