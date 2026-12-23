@@ -236,6 +236,7 @@ func _on_attack() -> void:
 			best_distance = distance
 	if target_index >= 0:
 		var enemy: Dictionary = world.enemies[target_index]
+		enemy.hit_flash = 0.18
 		enemy.hp -= 28 + (weapon_level - 1) * 8
 		_play_sfx("impactPunch_medium_000.ogg", true)
 		if enemy.hp <= 0:
