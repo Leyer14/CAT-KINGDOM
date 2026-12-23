@@ -22,6 +22,14 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
+	if not _expect(game.world.biome_regions.size() == 2, "frost grove and ember marsh regions are registered"):
+		return
+	var rare_resources := 0
+	for resource in game.world.resources:
+		if resource.kind == "crystal" or resource.kind == "herb":
+			rare_resources += 1
+	if not _expect(rare_resources >= 8, "new biomes contain crystal and medicinal herb nodes"):
+		return
 	if not _expect(game.get_node_or_null("HUD/MiniMap") != null, "forest and dungeon minimap is attached to HUD"):
 		return
 	if not _expect(game.pause_panel != null, "pause menu is available"):
