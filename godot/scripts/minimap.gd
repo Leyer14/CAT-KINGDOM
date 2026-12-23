@@ -39,7 +39,7 @@ func _draw() -> void:
 		draw_circle(portal_point, 4, Color("#bd9aff"))
 		draw_circle(boss_point, 4, Color("#e35b55"))
 		var p: Vector2 = game.player.position
-		var player_point := Vector2(room.position.x + (p.x - 3420.0) / 680.0 * room.size.x, room.position.y + (p.y - 240.0) / 540.0 * room.size.y)
+		var player_point := Vector2(room.position.x + (p.x - 3450.0) / 620.0 * room.size.x, room.position.y + (p.y - 280.0) / 464.0 * room.size.y)
 		draw_circle(player_point, 4, Color("#83e4db"))
 	else:
 		draw_string(get_theme_default_font(), Vector2(8, 14), "ДИКИЙ ЛЕС", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
