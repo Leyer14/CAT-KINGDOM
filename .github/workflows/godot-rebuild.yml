@@ -29,22 +29,22 @@ jobs:
           name: kenney-roguelike-rpg-source
           path: /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
           retention-days: 7
-      - name: Download top-down animated cat hero
+      - name: Download pixel-art top-down cat combat pack
         run: |
-          mkdir -p /tmp/vinish-assets
-          curl --fail --location --retry 3 "https://vinish-sprites.pages.dev/p/top-down-animals/orange-tabby.png" -o /tmp/vinish-assets/orange-tabby.png
-          file /tmp/vinish-assets/orange-tabby.png
+          mkdir -p /tmp/skristi-assets
+          curl --fail --location --retry 3 "https://opengameart.org/sites/default/files/catgray_0.zip" -o /tmp/skristi-assets/catgray.zip
+          unzip -l /tmp/skristi-assets/catgray.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: vinish-orange-tabby-hero
-          path: /tmp/vinish-assets/orange-tabby.png
+          name: skristi-gray-cat-source
+          path: /tmp/skristi-assets/catgray.zip
           retention-days: 7
       - name: Import and commit verified assets
         run: |
           python3 godot/tools/import_kenney_assets.py /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip --output godot/assets/vendor/kenney
-          mkdir -p godot/assets/vendor/vinish
-          cp /tmp/vinish-assets/orange-tabby.png godot/assets/vendor/vinish/orange-tabby.png
-          printf '%s\\n' 'Orange Tabby by vinish.dev (https://vinish.dev/free-2d-game-assets), CC BY 4.0. Modified only by integration into CAT KINGDOM.' > godot/assets/vendor/vinish/ATTRIBUTION.txt
+          mkdir -p godot/assets/vendor/skristi
+          unzip -o /tmp/skristi-assets/catgray.zip -d godot/assets/vendor/skristi
+          printf '%s\\n' 'Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0. Files integrated into CAT KINGDOM; modifications, if any, are documented here.' > godot/assets/vendor/skristi/ATTRIBUTION.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add godot/assets/vendor/kenney
