@@ -16,8 +16,8 @@ func _ready() -> void:
 		anchor_right = 0.0
 		offset_left = 8
 		offset_right = 148
-		offset_top = 250
-		offset_bottom = 346
+		offset_top = 270
+		offset_bottom = 366
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _process(_delta: float) -> void:
 	queue_redraw()
