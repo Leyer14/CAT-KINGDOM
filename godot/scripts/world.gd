@@ -13,11 +13,13 @@ var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 var animation_time := 0.0
+var biome_regions: Array[Dictionary] = []
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
 	_build_kenney_map()
 	_build_dungeon_map()
 	_generate_world_entities()
+	_build_biome_regions()
 	queue_redraw()
 func _build_kenney_map() -> void:
 	var atlas_texture := load("res://assets/vendor/kenney/roguelikeSheet_transparent.png") as Texture2D
@@ -186,7 +188,27 @@ func _generate_world_entities() -> void:
 		var kind: String = ["slime", "boar", "wolf", "wraith"][i % 4]
 		var hp := 42 if kind == "slime" else 65
 		enemies.append({"position": p, "kind": kind, "hp": hp, "max_hp": hp, "alive": true, "respawn": 0.0})
+	# New resource pockets and guarded landmarks in the frost grove and ember marsh.
+	for i in range(8):
+		var frost_pos := Vector2(rng.randf_range(2180, 2920), rng.randf_range(380, 1120))
+		var frost_kind: String = "crystal" if i % 3 == 0 else ("rock" if i % 3 == 1 else "herb")
+		resources.append({"position": frost_pos, "kind": frost_kind, "amount": 2, "alive": true, "respawn": 0.0})
+		var marsh_pos := Vector2(rng.randf_range(2150, 2920), rng.randf_range(2050, 2860))
+		var marsh_kind: String = "herb" if i % 2 == 0 else "berry"
+		resources.append({"position": marsh_pos, "kind": marsh_kind, "amount": 2, "alive": true, "respawn": 0.0})
+	for i in range(6):
+		var frost_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(420, 1080))
+		var frost_hp := 82 if i % 2 == 0 else 65
+		enemies.append({"position": frost_enemy_pos, "kind": "wraith" if i % 2 == 0 else "wolf", "hp": frost_hp, "max_hp": frost_hp, "alive": true, "respawn": 0.0})
+		var marsh_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(2100, 2880))
+		enemies.append({"position": marsh_enemy_pos, "kind": "boar" if i % 2 == 0 else "slime", "hp": 72 if i % 2 == 0 else 52, "max_hp": 72 if i % 2 == 0 else 52, "alive": true, "respawn": 0.0})
 	enemies.append({"position": Vector2(4000, 500), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
+
+func _build_biome_regions() -> void:
+	biome_regions = [
+		{"name": "FROST GROVE", "polygon": PackedVector2Array([Vector2(2050, 300), Vector2(3050, 360), Vector2(3000, 1220), Vector2(2180, 1180), Vector2(1980, 760)]), "color": Color(0.52, 0.76, 0.88, 0.23), "accent": Color("#a8e7f2")},
+		{"name": "EMBER MARSH", "polygon": PackedVector2Array([Vector2(2020, 1940), Vector2(3000, 1880), Vector2(3090, 2780), Vector2(2250, 2920), Vector2(1960, 2440)]), "color": Color(0.72, 0.35, 0.22, 0.22), "accent": Color("#f0a16c")}
+	]
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
@@ -207,7 +229,15 @@ func _process(delta: float) -> void:
 				changed = true
 	if changed:
 		queue_redraw()
+
 func _draw() -> void:
+	for biome in biome_regions:
+		draw_colored_polygon(biome.polygon, biome.color)
+		var center := Vector2.ZERO
+		for point in biome.polygon:
+			center += point
+		center /= float(biome.polygon.size())
+		draw_string(ThemeDB.fallback_font, center + Vector2(-72, 0), biome.name, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, biome.accent)
 	_draw_portal(FOREST_PORTAL)
 	_draw_portal(DUNGEON_PORTAL)
 	for structure in structures:
@@ -245,13 +275,17 @@ func _draw_resource(node: Dictionary) -> void:
 				draw_circle(p + Vector2(0, -9), 20, Color("#31583b"))
 		"rock":
 			draw_colored_polygon(PackedVector2Array([p + Vector2(-15, 8), p + Vector2(-10, -9), p + Vector2(4, -15), p + Vector2(17, -2), p + Vector2(12, 10)]), Color("#a0aaa0"))
-		"berry":
-			if original_atlas != null:
+		"berry", "herb":
+			if original_atlas != null and node.kind == "berry":
 				draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 42), Vector2(64, 64)), Rect2(128, 192, 64, 64))
 			else:
-				draw_circle(p, 12, Color("#316b3c"))
+				var herb_color := Color("#a7d47b") if node.kind == "herb" else Color("#316b3c")
+				draw_circle(p, 12, herb_color)
 				draw_circle(p + Vector2(-6, -7), 5, Color("#c85d78"))
 				draw_circle(p + Vector2(5, -5), 5, Color("#d96c86"))
+		"crystal":
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(12, -3), p + Vector2(7, 14), p + Vector2(-7, 14), p + Vector2(-12, -3)]), Color("#8fe6f2"))
+			draw_line(p + Vector2(0, -15), p + Vector2(0, 8), Color("#e1fbff"), 2.0)
 func _draw_enemy(enemy: Dictionary) -> void:
 	var p: Vector2 = enemy.position
 	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
