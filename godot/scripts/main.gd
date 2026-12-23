@@ -237,6 +237,14 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
+			player.heal(30)
+			player.stamina = player.MAX_STAMINA
+			player.stamina_changed.emit(player.stamina)
+			_show_toast("У костра ты восстановил силы")
+			_save_game()
+			return
 	if trader != null and player.position.distance_to(trader.position) < 76.0:
 		if berries > 0:
 			var sold := berries
@@ -249,14 +257,6 @@ func _on_gather_requested() -> void:
 		else:
 			_show_toast("Марс: принеси ягоды из леса — куплю по 4 монеты!")
 		return
-	for structure in world.structures:
-		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
-			player.heal(30)
-			player.stamina = player.MAX_STAMINA
-			player.stamina_changed.emit(player.stamina)
-			_show_toast("У костра ты восстановил силы")
-			_save_game()
-			return
 	var target_index := -1
 	var best_distance := 64.0
 	for i in range(world.resources.size()):
