@@ -366,7 +366,7 @@ func build_campfire() -> void:
 	wood -= 5
 	stone -= 3
 	_play_sfx("chop.ogg")
-	world.structures.append({"kind": "campfire", "position": player.position + Vector2(48, 0)})
+	world.structures.append({"kind": "campfire", "position": player.position - player.facing * 48.0})
 	world.queue_redraw()
 	_show_toast("Костёр построен! Подойди к нему и нажми E")
 	_update_hud()
