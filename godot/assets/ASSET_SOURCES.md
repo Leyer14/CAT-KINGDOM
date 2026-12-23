@@ -45,3 +45,11 @@ The sources and license claims below were checked against their author pages. Th
 - Contents: top-down 3/4 cat with 8 directions, idle and walk animations; PNG sprite sheet. The author also provides a frame map and Godot SpriteFrames file on the asset page.
 - Required credit in game: "Orange Tabby" by vinish.dev (https://vinish.dev/free-2d-game-assets), CC BY 4.0.
 - CI downloads the transparent PNG and stores the attribution notice beside it.
+
+## Gray Cat Asset Pack — skristi
+- OpenGameArt source: https://opengameart.org/content/gray-cat-asset-pack
+- Direct archive: https://opengameart.org/sites/default/files/catgray_0.zip
+- License: CC BY 4.0; commercial use, editing and redistribution allowed with attribution.
+- Contents described by author: 32×32 and 64×64 cat animation sets (idle, walk, run, jump, attack) plus top-down walk and attack.
+- Required credit: Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0.
+- CI downloads the archive and keeps the attribution notice beside the unpacked files.
