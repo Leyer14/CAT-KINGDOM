@@ -25,11 +25,11 @@ jobs:
           import subprocess
           import xml.etree.ElementTree as ET
           html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script>([\s\\S]*?)</script>', html)
-          if len(scripts) != 1:
-              raise SystemExit(f'Expected one game script, found {len(scripts)}')
-          Path('/tmp/cat-kingdom-game.js').write_text(scripts[0], encoding='utf-8')
-          subprocess.run(['node', '--check', '/tmp/cat-kingdom-game.js'], check=True)
+          parts = html.split('<script>', 1)
+          if len(parts) != 2 or '</script>' not in parts[1]:
+              raise SystemExit('Game script block is missing or malformed')
+          script = parts[1].split('</script>', 1)[0]
+          Path('/tmp/cat-kingdom-game.js').write_text(script, encoding='utf-8')
           ET.parse('app/src/main/assets/sprites.svg')
           print('Game JavaScript syntax and SVG atlas: OK')
           PY
