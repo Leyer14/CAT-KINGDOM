@@ -25,7 +25,7 @@ jobs:
           import re, subprocess
           import xml.etree.ElementTree as ET
           html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          scripts = re.findall(r'<script>([\s\\S]*?)</script>', html)
           if len(scripts) != 1:
               raise SystemExit(f'Expected one game script, found {len(scripts)}')
           Path('/tmp/cat-kingdom-game.js').write_text(scripts[0], encoding='utf-8')
