@@ -109,7 +109,7 @@ func _build_hud() -> void:
 	credits_button.pressed.connect(credits_dialog.popup_centered)
 	stack.add_child(credits_button)
 	var help := Label.new()
-	help.text = "WASD / джойстик · F атака · E сбор · B костёр · U меч"
+	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · B костёр · U меч"
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
@@ -415,6 +415,8 @@ func _update_enemies(delta: float) -> void:
 			enemy.position += offset.normalized() * 38.0 * delta
 			world.queue_redraw()
 		elif distance <= 34.0 and enemy_hit_cooldown <= 0.0:
+			if player.invulnerable_timer > 0.0:
+				continue
 			enemy_hit_cooldown = 1.1
 			var damage := 15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7)
 			player.take_damage(damage)
