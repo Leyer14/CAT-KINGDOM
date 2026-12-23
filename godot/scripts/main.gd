@@ -253,6 +253,16 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	var portal_position: Vector2 = world.FOREST_PORTAL if player.position.x < 3200.0 else world.DUNGEON_PORTAL
+	if player.position.distance_to(portal_position) < 110.0:
+		if player.position.x < 3200.0:
+			player.position = world.DUNGEON_PORTAL + Vector2(90, 0)
+			_show_toast("Ты вошёл в древние руины. Лесной страж где-то здесь!")
+		else:
+			player.position = world.FOREST_PORTAL + Vector2(-70, 0)
+			_show_toast("Ты вернулся в лесную деревню")
+		_save_game()
+		return
 	for structure in world.structures:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
 			player.heal(30)
@@ -271,7 +281,7 @@ func _on_gather_requested() -> void:
 		if story_stage == 1:
 			if wood_gathered_total >= 10 and stone_gathered_total >= 5:
 				story_stage = 2
-				_show_toast("Марс: отлично! Найди Лесного стража на востоке.")
+				_show_toast("Марс: отлично! Найди Лесного стража в древних руинах.")
 			else:
 				_show_toast("Марс: нужно ещё дерево и камень. Не сдавайся!")
 			_update_hud()
@@ -421,7 +431,7 @@ func _update_hud(_value = null) -> void:
 	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
-	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража на востоке" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
+	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
 	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s" % [story_text, hunt_status, wood_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
