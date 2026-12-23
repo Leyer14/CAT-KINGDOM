@@ -14,6 +14,11 @@ const scriptEnd = html.indexOf('</script>', scriptStart);
 assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'game script must exist');
 const script = html.slice(scriptStart + 8, scriptEnd);
 assert.match(script, /function drawBiomeProps\(\)/);
+assert.match(script, /function drawAmbient\(\)/);
+assert.match(script, /Fireflies gather in the wetlands/);
+assert.match(script, /function drawMini\(\)/);
+assert.match(script, /Current camera frame/);
+
 assert.match(script, /drawSprite\(col,4,x,y,w,hh\)/);
 assert.match(script, /drawSprite\(5,4,cx-34,cy\+10,38,38\)/);
 
