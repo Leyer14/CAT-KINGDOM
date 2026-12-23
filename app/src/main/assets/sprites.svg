@@ -13,11 +13,11 @@
  <g id="herb"><path d="M31 58Q23 37 32 8" fill="none" stroke="#356d3b" stroke-width="4"/><path d="M30 32Q8 31 11 13Q30 12 30 32M32 44Q53 41 53 24Q35 23 32 44" fill="#78b956" stroke="#2d653a" stroke-width="2"/><path d="M28 23L17 17M36 37L47 29" stroke="#c3e58a" stroke-width="2"/></g>
 </defs>
 <!-- row 0: hero walk frames -->
-<use href="#cat" x="0" y="0"/><use href="#cat" x="64" y="0" transform="translate(64 0) scale(1 1)"/><use href="#cat" x="128" y="0" transform="translate(128 0) scale(1 1)"/><use href="#cat" x="192" y="0" transform="translate(192 0) scale(1 1)"/>
+<use href="#cat" x="0" y="0"/><use href="#cat" x="64" y="0"/><use href="#cat" x="128" y="0"/><use href="#cat" x="192" y="0"/>
 <!-- row 1: four profession cats -->
 <use href="#villager" x="0" y="64"/><use href="#villager" x="64" y="64"/><use href="#villager" x="128" y="64"/><use href="#villager" x="192" y="64"/>
 <!-- row 2: enemies -->
 <use href="#slime" x="0" y="128"/><use href="#wolf" x="64" y="128"/><use href="#boar" x="128" y="128"/><use href="#wraith" x="192" y="128"/><use href="#boss" x="256" y="128"/><use href="#slime" x="320" y="128" opacity=".8"/><use href="#wolf" x="384" y="128" opacity=".8"/><use href="#boar" x="448" y="128" opacity=".8"/>
 <!-- row 3: world props -->
-<use href="#chest" x="0" y="192"/><use href="#crystal" x="64" y="192"/><use href="#herb" x="128" y="192"/><use href="#tree" x="192" y="192"/><use href="#tree" x="256" y="192" transform="translate(256 192) scale(1 1)"/><use href="#crystal" x="320" y="192"/><use href="#herb" x="384" y="192"/><use href="#chest" x="448" y="192"/>
+<use href="#chest" x="0" y="192"/><use href="#crystal" x="64" y="192"/><use href="#herb" x="128" y="192"/><use href="#tree" x="192" y="192"/><use href="#tree" x="256" y="192"/><use href="#crystal" x="320" y="192"/><use href="#herb" x="384" y="192"/><use href="#chest" x="448" y="192"/>
 </svg>
