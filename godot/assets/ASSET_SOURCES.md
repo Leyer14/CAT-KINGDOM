@@ -60,3 +60,9 @@ The sources and license claims below were checked against their author pages. Th
 - Selected clips: chop, knifeSlice, handleCoins, metalClick, grass footsteps, wood impact, metal impact and punch impact.
 - Files are downloaded from the public mirror https://github.com/GeorgeQLe/assets-sfx-combat; original Kenney license notices are copied beside the audio files.
 - Planned use: movement, harvesting, combat, crafting and trading feedback.
+
+## Original CAT KINGDOM sprite atlas
+- Source: existing project asset app/src/main/assets/sprites.svg.
+- Ownership: original project artwork already maintained in this repository; not a third-party pack.
+- Contents: hero, villager variants, slime, wolf, boar, wraith, boss, chest, crystal, herb, tree, rock, flowers, mushroom, log, lantern, crate, sign and campfire.
+- Use in Godot: enemy and world-object atlas regions, complementing the imported CC0 environment and skristi player animations.
