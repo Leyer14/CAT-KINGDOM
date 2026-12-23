@@ -3,10 +3,18 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+const atlas = fs.readFileSync('app/src/main/assets/sprites.svg', 'utf8');
+assert.match(atlas, /width="512" height="320"/);
+for (const sprite of ['fern','flowers','mushroom','log','lantern','crate','sign','campfire']) assert.match(atlas, new RegExp('id="' + sprite + '"'));
+
 const scriptStart = html.indexOf('<script>');
 const scriptEnd = html.indexOf('</script>', scriptStart);
 assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'game script must exist');
 const script = html.slice(scriptStart + 8, scriptEnd);
+assert.match(script, /function drawBiomeProps\(\)/);
+assert.match(script, /drawSprite\(col,4,x,y,w,hh\)/);
+assert.match(script, /drawSprite\(5,4,cx-34,cy\+10,38,38\)/);
+
 
 const noop = () => {};
 const context2d = new Proxy({}, {
