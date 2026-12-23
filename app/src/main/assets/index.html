@@ -439,35 +439,36 @@ function drawCave(){
  text('СТАРАЯ ПЕЩЕРА',2795,1940,15,'#f0d9a2');text('ВЫХОД',2800,2332,11,'#e7d7ad');
 }function drawChestsAndCaves(){for(let c of caves){ellipse(c.x,c.y+12,24,7,'#20352b88');rect(c.x-24,c.y-8,48,22,'#273b36');rect(c.x-18,c.y-5,36,18,'#101d1c');rect(c.x-26,c.y-12,52,7,'#6f7861');text(c.name,c.x,c.y-24,9,'#f4dfaa')}for(let c of chests){if((c.loot==='cave')!==inCave)continue;if(c.open){rect(c.x-13,c.y-2,26,12,'#765236');rect(c.x-13,c.y-6,26,6,'#a17a4d')}else{rect(c.x-14,c.y-8,28,20,'#80552f');rect(c.x-14,c.y-8,28,6,'#c4934c');rect(c.x-2,c.y-4,5,10,'#f0d27c');}if(dist(player,c)<95)text(c.open?'Сундук открыт':'СУНДУК',c.x,c.y-17,9,'#fff0b7')}}
 function drawAmbient(){
- // Weather follows a five-day cycle: clear, rain, mist, clear, rain.
  const weather=day%5===1||day%5===4?'rain':day%5===2?'mist':'clear';
- const dusk=worldTime>1020||worldTime<420;
- for(let i=0;i<24;i++){
-  const px=((i*173+Math.sin(artClock/170+i*2.1)*18-camera.x*.13)%sw+sw)%sw;
-  const py=((i*97+artClock*(.006+(i%4)*.002)-camera.y*.09)%sh+sh)%sh;
-  const pulse=.35+.35*Math.sin(artClock/260+i*1.7);
-  ctx.globalAlpha=dusk?pulse:.18+pulse*.22;
-  circ(px,py,dusk&&i%3===0?2:1,dusk?'#f5d98b':'#e5efb1');
+ const hour=worldTime/60,dusk=hour>18||hour<6,swamp=zoneAt(player.x,player.y)===3;
+ // Twilight and midnight color grading; the world itself remains readable.
+ let tint=null,alpha=0;
+ if(hour>=5&&hour<7){tint=['#e58c69','#e58c69'];alpha=(7-hour)*.075}
+ else if(hour>=17&&hour<20){tint=['#e17d61','#e17d61'];alpha=(hour-17)*.085}
+ else if(dusk){tint=['#17264d','#17264d'];alpha=.24}
+ if(tint){const g=ctx.createLinearGradient(0,0,0,sh);g.addColorStop(0,tint[0]);g.addColorStop(1,'#243b54');ctx.globalAlpha=clamp(alpha,0,.32);ctx.fillStyle=g;ctx.fillRect(0,0,sw,sh);ctx.globalAlpha=1}
+ // Stars emerge gradually after sunset, with a soft twinkle and fixed positions.
+ if(dusk){
+  for(let i=0;i<42;i++){const x=(i*197+31)%sw,y=(i*113+17)%Math.max(1,sh*.62),tw=.25+.55*(.5+.5*Math.sin(artClock/370+i*2.7));ctx.globalAlpha=tw*.72;circ(x,y,i%7===0?1.5:1,'#f6e8b9')}
+  ctx.globalAlpha=1;
  }
- ctx.globalAlpha=1;
+ // Fireflies gather in the wetlands and around the camp after dark.
+ if(dusk&&(swamp||dist(player,{x:590,y:1510})<520)){
+  for(let i=0;i<20;i++){const wx=swamp?player.x:590,wy=swamp?player.y:1510;const x=((wx-camera.x)+(i*83+Math.sin(artClock/360+i*2)*28)%420+sw)%sw;const y=((wy-camera.y)+(i*59+Math.cos(artClock/430+i)*22)%300+sh)%sh;const pulse=.25+.75*(.5+.5*Math.sin(artClock/190+i*2.3));ctx.globalAlpha=pulse*.72;circ(x,y,2,'#d7f58a');const glow=ctx.createRadialGradient(x,y,1,x,y,10);glow.addColorStop(0,'rgba(221,255,140,.25)');glow.addColorStop(1,'rgba(221,255,140,0)');ctx.fillStyle=glow;ctx.fillRect(x-10,y-10,20,20)}
+  ctx.globalAlpha=1;
+ }
  if(weather==='rain'){
-  ctx.strokeStyle='#b9d8d5';ctx.lineWidth=1;
-  for(let i=0;i<68;i++){
-   const x=(i*137+artClock*.23)%sw,y=(i*83+artClock*.72)%sh;
-   ctx.globalAlpha=.12+(i%4)*.035;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+11);ctx.stroke();
-  }
-  ctx.globalAlpha=1;
-  rect(0,0,sw,sh,'rgba(30,53,65,.055)');
+  for(let i=0;i<82;i++){const x=(i*137+artClock*.23)%sw,y=(i*83+artClock*.72)%sh;ctx.globalAlpha=.13+(i%4)*.035;line(x,y,x-4,y+12,'#c7e4e0',1)}
+  for(let i=0;i<16;i++){const x=(i*211+artClock*.31)%sw,y=(i*127+artClock*.19)%sh;ctx.globalAlpha=.1+.08*Math.sin(artClock/90+i);ellipse(x,y,3,1,'#d8ece0')}
+  ctx.globalAlpha=1;rect(0,0,sw,sh,'rgba(30,53,65,.045)');
  }else if(weather==='mist'){
-  const drift=Math.sin(artClock/1300)*sw*.035;
-  ctx.globalAlpha=.12;ctx.fillStyle='#d5e0c6';
-  for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(sw*(.15+i*.26)+drift,sh*(.25+(i%2)*.48),sw*.22,sh*.075,0,0,Math.PI*2);ctx.fill()}
+  const drift=Math.sin(artClock/1300)*sw*.035;ctx.globalAlpha=.13;ctx.fillStyle='#d5e0c6';
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(sw*(.08+i*.22)+drift,sh*(.2+(i%3)*.28),sw*.2,sh*.065,0,0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=1;
  }
- // Soft edge vignette gives the playfield depth without obscuring controls.
+ // Soft atmospheric depth, stronger at the edges but never over the HUD.
  const vg=ctx.createRadialGradient(sw*.5,sh*.48,Math.min(sw,sh)*.22,sw*.5,sh*.48,Math.max(sw,sh)*.72);
- vg.addColorStop(0,'rgba(9,24,17,0)');vg.addColorStop(1,'rgba(7,18,14,.22)');
- ctx.fillStyle=vg;ctx.fillRect(0,0,sw,sh);
+ vg.addColorStop(0,'rgba(9,24,17,0)');vg.addColorStop(1,'rgba(7,18,14,.2)');ctx.fillStyle=vg;ctx.fillRect(0,0,sw,sh);
 }
 function drawBiomeProps(){
  // Original atlas props are scattered with stable world-space seeds, so they never shimmer or move between saves.
