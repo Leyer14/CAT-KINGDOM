@@ -104,7 +104,7 @@ func _update_cat_animation(direction: Vector2) -> void:
 	var index := _direction_index(facing)
 	if attack_timer > 0.0:
 		var attack_name := "attack_%d" % index
-		if hero_sprite.sprite_frames.has_animation(attack_name) and not hero_sprite.animation.begins_with("attack_"):
+		if hero_sprite.sprite_frames.has_animation(attack_name) and not String(hero_sprite.animation).begins_with("attack_"):
 			hero_sprite.play(attack_name)
 	elif direction.length() > 0.12:
 		var walk_name := "walk_%d" % index
