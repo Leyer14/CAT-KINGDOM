@@ -14,6 +14,11 @@ func _run_tests() -> void:
 	assert(game.player.hero_sprite != null, "Animated cat hero must load")
 	assert(game.player.hero_sprite.sprite_frames.has_animation("walk_1"), "Cat walk animation must be registered")
 	assert(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "Cat attack animation must be registered")
+	assert(game.trader != null and game.trader.sprite_frames != null, "Village trader NPC must be present")
+	game.berries = 2
+	game.player.health = 50
+	game.eat_berry()
+	assert(game.player.health == 75 and game.berries == 1, "Berries must heal the player")
 	var initial_stamina: float = game.player.stamina
 	game.world.resources.append({"position": game.player.position + Vector2(24, 0), "kind": "tree", "amount": 1, "alive": true})
 	game.player.gather()
@@ -25,6 +30,11 @@ func _run_tests() -> void:
 	game.player.do_attack()
 	assert(game.kills == 1, "Attack must defeat a nearby enemy")
 	assert(game.coins >= 4, "Enemy defeat must award coins")
+	game.player.position = game.trader.position
+	game.berries = 2
+	var coins_before_trade: int = game.coins
+	game.player.gather()
+	assert(game.berries == 0 and game.coins == coins_before_trade + 8, "Trader must buy gathered berries")
 	game.wood = 5
 	game.stone = 3
 	game.build_campfire()
