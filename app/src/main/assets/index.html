@@ -22,6 +22,8 @@ button.gold{background:linear-gradient(180deg,#b38a50,#795b35)}
 <script>
 (()=>{'use strict';
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),mini=document.getElementById('mini'),mg=mini.getContext('2d');
+const spriteAtlas=new Image();spriteAtlas.src='sprites.svg';
+function drawSprite(col,row,x,y,w,h){if(!spriteAtlas.complete||!spriteAtlas.naturalWidth)return false;ctx.imageSmoothingEnabled=false;ctx.drawImage(spriteAtlas,col*64,row*64,64,64,Math.round(x-w/2),Math.round(y-h+7),w,h);return true;}
 let sw=innerWidth,sh=innerHeight,dpr=Math.min(devicePixelRatio||1,2);function resize(){sw=innerWidth;sh=innerHeight;cv.width=sw*dpr;cv.height=sh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
 let rngSeed=0xC47A91;Math.random=()=>{rngSeed=(rngSeed*1664525+1013904223)>>>0;return rngSeed/4294967296};
 const WORLD={w:3000,h:2400},T=48,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -98,6 +100,13 @@ function drawRock(o){
  rect(x-8,y-7,5,3,'#b6c1b2');rect(x+5,y-1,7,3,'#53645b');rect(x-14,y+3,6,4,'#59665f');
  }
 function drawCat(x,y,skin,dir,hero=false){
+ if(hero&&spriteAtlas.complete&&spriteAtlas.naturalWidth){
+  ellipse(x,y+18,19,6,'#17271e88');
+  if(player.invuln<=0||Math.floor(player.invuln/4)%2!==0){
+   ctx.save();if(skin===1)ctx.filter='grayscale(1) brightness(.65)';else if(skin===2)ctx.filter='brightness(1.35) saturate(.35)';else if(skin===3)ctx.filter='grayscale(.7)';else if(skin===4)ctx.filter='hue-rotate(285deg) saturate(.8)';
+   drawSprite(Math.floor(artClock/180)%4,0,x,y,58,66);ctx.restore();
+  }return;
+ }
  const fur=['#d9873d','#30313a','#eee9dc','#9299a3','#d78cbd'][skin]||'#d9873d';
  const dark=['#713e27','#171a21','#aaa9a1','#515b68','#824f79'][skin]||'#713e27';
  const cream=skin===1?'#a7a9b5':'#f3dfc0', step=Math.sin(artClock/105+(hero?0:1))*2.2;
@@ -134,6 +143,7 @@ function drawCat(x,y,skin,dir,hero=false){
  ctx.restore()
  }
 function drawNPC(n){
+ if(drawSprite(({elder:0,smith:1,trader:2,farmer:3}[n.kind]??0),1,n.x,n.y,52,58)){text(n.name,n.x,n.y-56,11,'#fff0c4');return}
  const skin=n.kind==='elder'?4:n.kind==='smith'?3:n.kind==='trader'?2:0;
  const clothes=n.kind==='elder'?'#76559a':n.kind==='smith'?'#5c6872':n.kind==='trader'?'#a76d3e':'#477b4b';
  ellipse(n.x,n.y+19,19,6,'#1b2b2188');
@@ -153,6 +163,12 @@ function drawNPC(n){
  }
 function drawMob(m){
  const x=Math.round(m.x),y=Math.round(m.y),c=m.hit>0?'#fff':m.color;
+ if(spriteAtlas.complete&&spriteAtlas.naturalWidth){
+  const col=m.type==='mossking'?4:m.type==='slime'?0:m.type==='wolf'?1:m.type==='boar'?2:3;
+  ellipse(x,y+17,m.boss?30:18,7,'#17271e88');drawSprite(col,2,x,y,m.boss?88:48,m.boss?84:48);
+  rounded(x-(m.boss?34:18),y-(m.boss?51:29),m.boss?68:36,5,2,'#211d1a');rounded(x-(m.boss?34:18),y-(m.boss?51:29),(m.boss?68:36)*m.hp/m.max,5,2,m.boss?'#b7d76d':'#e76b61');
+  if(m.boss)text('ХРАНИТЕЛЬ ТОПЕЙ',x,y-60,11,'#f1e8a9');return;
+ }
  ellipse(x,y+17,m.boss?30:18,7,'#17271e88');
  if(m.type==='mossking'){
   // ancient swamp guardian with branch antlers, layered moss armor
