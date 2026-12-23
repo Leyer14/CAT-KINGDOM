@@ -3,9 +3,10 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
-const parts = html.split('<script>', 1);
-assert.equal(parts.length, 2, 'game script must exist');
-const script = parts[1].split('</script>', 1)[0];
+const scriptStart = html.indexOf('<script>');
+const scriptEnd = html.indexOf('</script>', scriptStart);
+assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'game script must exist');
+const script = html.slice(scriptStart + 8, scriptEnd);
 
 const noop = () => {};
 const context2d = new Proxy({}, {
