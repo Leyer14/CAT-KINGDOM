@@ -6,6 +6,9 @@ const SAVE_PATH := "user://cat_kingdom.save"
 var player: KingdomPlayer
 var world: KingdomWorld
 var trader: AnimatedSprite2D
+var sfx_player: AudioStreamPlayer
+var impact_player: AudioStreamPlayer
+var footstep_timer := 0.0
 var hp_label: Label
 var stamina_label: Label
 var resource_label: Label
@@ -41,6 +44,7 @@ func _ready() -> void:
 	player.gather_requested.connect(_on_gather_requested)
 	add_child(player)
 	_create_trader()
+	_setup_audio()
 	_build_hud()
 	_load_game()
 	_update_hud()
@@ -101,6 +105,29 @@ func _build_hud() -> void:
 	layer.add_child(toast_label)
 	var controls := ControlsScript.new()
 	layer.add_child(controls)
+func _setup_audio() -> void:
+	sfx_player = AudioStreamPlayer.new()
+	sfx_player.volume_db = -9.0
+	add_child(sfx_player)
+	impact_player = AudioStreamPlayer.new()
+	impact_player.volume_db = -7.0
+	add_child(impact_player)
+func _play_sfx(file_name: String, impact: bool = false) -> void:
+	var stream := load("res://assets/audio/kenney/" + file_name) as AudioStream
+	if stream == null:
+		return
+	var channel := impact_player if impact else sfx_player
+	channel.stream = stream
+	channel.play()
+func _update_footsteps(delta: float) -> void:
+	if player.velocity.length() < 12.0:
+		footstep_timer = 0.0
+		return
+	footstep_timer -= delta
+	if footstep_timer <= 0.0:
+		footstep_timer = 0.34
+		if not sfx_player.playing:
+			_play_sfx("footstep_grass_00%d.ogg" % randi_range(0, 1))
 func _create_trader() -> void:
 	trader = AnimatedSprite2D.new()
 	trader.name = "TraderMars"
@@ -150,6 +177,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
 	_update_enemies(delta)
+	_update_footsteps(delta)
 	_update_clock()
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -176,6 +204,7 @@ func _update_clock() -> void:
 		tint = Color("#e9b18a")
 	world.modulate = tint
 func _on_attack() -> void:
+	_play_sfx("knifeSlice.ogg")
 	var target_index := -1
 	var best_distance := 76.0
 	for i in range(world.enemies.size()):
@@ -190,6 +219,7 @@ func _on_attack() -> void:
 	if target_index >= 0:
 		var enemy: Dictionary = world.enemies[target_index]
 		enemy.hp -= 28 + (weapon_level - 1) * 8
+		_play_sfx("impactPunch_medium_000.ogg", true)
 		if enemy.hp <= 0:
 			enemy.alive = false
 			enemy.respawn = 24.0
@@ -211,6 +241,7 @@ func _on_gather_requested() -> void:
 			coins += sold * 4
 			berries = 0
 			_show_toast("Марс купил ягоды: +%d монет" % (sold * 4))
+			_play_sfx("handleCoins.ogg")
 			_update_hud()
 			_save_game()
 		else:
@@ -242,13 +273,16 @@ func _on_gather_requested() -> void:
 	match node.kind:
 		"tree":
 			wood += 1
+			_play_sfx("chop.ogg")
 			wood_gathered_total += 1
 			_show_toast("Получено: древесина")
 		"rock":
 			stone += 1
+			_play_sfx("metalClick.ogg")
 			_show_toast("Получен: камень")
 		"berry":
 			berries += 1
+			_play_sfx("handleCoins.ogg")
 			_show_toast("Получены: ягоды")
 	if node.amount <= 0:
 		node.alive = false
@@ -263,6 +297,7 @@ func eat_berry() -> void:
 		_show_toast("Здоровье уже полное")
 		return
 	berries -= 1
+	_play_sfx("handleCoins.ogg")
 	player.heal(25)
 	_show_toast("Съедена ягода: +25 здоровья")
 	_update_hud()
@@ -273,6 +308,7 @@ func build_campfire() -> void:
 		return
 	wood -= 5
 	stone -= 3
+	_play_sfx("chop.ogg")
 	world.structures.append({"kind": "campfire", "position": player.position + Vector2(48, 0)})
 	world.queue_redraw()
 	_show_toast("Костёр построен! Подойди к нему и нажми E")
@@ -287,6 +323,7 @@ func upgrade_weapon() -> void:
 		return
 	wood -= 8
 	stone -= 6
+	_play_sfx("metalClick.ogg")
 	weapon_level += 1
 	_show_toast("Меч улучшен до уровня %d" % weapon_level)
 	_update_hud()
