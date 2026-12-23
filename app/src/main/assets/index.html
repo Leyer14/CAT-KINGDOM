@@ -405,7 +405,7 @@ function drawLandmarks(){
  for(let i=0;i<4;i++){let a=artClock/900+i*Math.PI/2,rx=x+Math.cos(a)*39,ry=y-20+Math.sin(a)*10;ctx.save();ctx.translate(rx,ry);ctx.rotate(a);rect(-2,-6,4,12,'#b6e2ae');rect(-1,-4,2,7,'#f3e5a5');ctx.restore()}
  text('ДРЕВНЕЕ СВЯТИЛИЩЕ',x,y-58,10,'#e7e4b7');
  // abandoned woodland camp with a glowing fire, bedroll and supply crates
- const cx=590,cy=1510;ellipse(cx,cy+19,62,16,'#20382988');
+ const cx=590,cy=1510;ellipse(cx,cy+19,62,16,'#20382988');drawSprite(5,4,cx-34,cy+10,38,38);drawSprite(7,4,cx+3,cy+11,40,44);
  rect(cx-48,cy-5,25,24,'#62462f');rect(cx-45,cy-2,19,17,'#98734b');rect(cx-40,cy+1,8,3,'#d0ae72');
  rect(cx+21,cy-3,31,18,'#73533a');rect(cx+24,cy,25,12,'#a27a4d');
  line(cx-18,cy+12,cx+17,cy+12,'#49362c',5);line(cx-13,cy+7,cx+12,cy-3,'#77513a',4);line(cx-13,cy+7,cx+12,cy-3,'#b07b4c',2);
@@ -469,7 +469,25 @@ function drawAmbient(){
  vg.addColorStop(0,'rgba(9,24,17,0)');vg.addColorStop(1,'rgba(7,18,14,.22)');
  ctx.fillStyle=vg;ctx.fillRect(0,0,sw,sh);
 }
-function draw(){ctx.clearRect(0,0,sw,sh);ctx.save();ctx.translate(-camera.x,-camera.y);drawGround();if(inCave)drawCave();drawChestsAndCaves();for(let d of decor){if(d.type==='flower'){circ(d.x,d.y+2,3,'#31583a');let sway=Math.sin(artClock/520+d.seed)*1.8;circ(d.x+sway,d.y,2,'#e7d28d');circ(d.x+3+sway,d.y-2,2,'#d68cb0');circ(d.x-3+sway,d.y-1,2,'#f1e4a6')}else if(d.type==='grass'){let sway=Math.sin(artClock/330+d.seed)*2.5;line(d.x,d.y,d.x-3+sway,d.y-9,'#8dbd65',2);line(d.x,d.y,d.x+4+sway,d.y-7,'#8dbd65',2);line(d.x,d.y,d.x+1+sway,d.y-11,'#b2d17b',1)}else if(d.type==='mushroom'){ellipse(d.x,d.y+4,7,3,'#594735');ellipse(d.x,d.y,5,3,'#d27a6c');rect(d.x-2,d.y,4,5,'#e2d4b2');rect(d.x-3,d.y-1,2,2,'#f2c6a4')}else if(d.type==='stump'){circ(d.x,d.y+2,8,'#493a2b');circ(d.x,d.y,7,'#79543a');circ(d.x,d.y,4,'#b18b5c');line(d.x-3,d.y-2,d.x+3,d.y+2,'#79543a',1)}else{line(d.x-9,d.y,d.x+9,d.y+4,'#76513a',5);line(d.x-5,d.y-2,d.x+6,d.y+2,'#a0784e',2)}}
+function drawBiomeProps(){
+ // Original atlas props are scattered with stable world-space seeds, so they never shimmer or move between saves.
+ for(let i=0;i<96;i++){
+  const x=90+(i*193)%2810,y=70+(i*337)%2260,z=zoneAt(x,y),h=Math.abs(Math.sin(i*91.73+x*.013+y*.027))*43758.5453%1;
+  if(Math.abs(x-1480)<330&&Math.abs(y-1200)<330)continue;
+  if(Math.abs(y-(1200+Math.sin((x-130)/43*.22)*110))<65)continue;
+  if(z===2&&h<.55)continue;
+  const col=z===2?(h>.78?2:0):z===3?(h>.68?2:0):(h>.72?1:h>.48?2:0);
+  const w=col===2?27:col===1?32:34,hh=col===2?30:col===1?36:37;
+  drawSprite(col,4,x,y,w,hh);
+ }
+ // Fallen timber and mossy stones form small readable silhouettes at the edge of paths.
+ for(let i=0;i<22;i++){
+  const x=140+(i*277)%2700,y=120+(i*419)%2150;
+  if(Math.abs(x-1480)<300&&Math.abs(y-1200)<300)continue;
+  if(i%3===0)drawSprite(3,4,x,y,43,32);
+ }
+}
+function draw(){ctx.clearRect(0,0,sw,sh);ctx.save();ctx.translate(-camera.x,-camera.y);drawGround();drawBiomeProps();if(inCave)drawCave();drawChestsAndCaves();for(let d of decor){if(d.type==='flower'){circ(d.x,d.y+2,3,'#31583a');let sway=Math.sin(artClock/520+d.seed)*1.8;circ(d.x+sway,d.y,2,'#e7d28d');circ(d.x+3+sway,d.y-2,2,'#d68cb0');circ(d.x-3+sway,d.y-1,2,'#f1e4a6')}else if(d.type==='grass'){let sway=Math.sin(artClock/330+d.seed)*2.5;line(d.x,d.y,d.x-3+sway,d.y-9,'#8dbd65',2);line(d.x,d.y,d.x+4+sway,d.y-7,'#8dbd65',2);line(d.x,d.y,d.x+1+sway,d.y-11,'#b2d17b',1)}else if(d.type==='mushroom'){ellipse(d.x,d.y+4,7,3,'#594735');ellipse(d.x,d.y,5,3,'#d27a6c');rect(d.x-2,d.y,4,5,'#e2d4b2');rect(d.x-3,d.y-1,2,2,'#f2c6a4')}else if(d.type==='stump'){circ(d.x,d.y+2,8,'#493a2b');circ(d.x,d.y,7,'#79543a');circ(d.x,d.y,4,'#b18b5c');line(d.x-3,d.y-2,d.x+3,d.y+2,'#79543a',1)}else{line(d.x-9,d.y,d.x+9,d.y+4,'#76513a',5);line(d.x-5,d.y-2,d.x+6,d.y+2,'#a0784e',2)}}
 for(let n of nodes){if(n.type==='rock')drawRock(n);else if(n.type==='berry'){circ(n.x,n.y,9,'#367347');circ(n.x-4,n.y-6,4,'#d05d8a');circ(n.x+4,n.y-7,4,'#e47b9d')}else{line(n.x,n.y+8,n.x-3,n.y-8,'#4d8c51',3);line(n.x,n.y+8,n.x+5,n.y-7,'#7fbd68',3);circ(n.x-3,n.y-8,3,'#c8d98b')}}
 for(let o of obstacles)if(o.type==='tree'||o.type==='pine')drawTree(o);
 drawBuildings();drawLandmarks();for(let f of farmPlots){rounded(f.x-14,f.y-9,28,18,3,'#78553a');if(f.grow<=0){for(let k=0;k<3;k++)circ(f.x-7+k*7,f.y,3,'#d76f83')}else for(let k=0;k<3;k++)line(f.x-7+k*7,f.y+6,f.x-7+k*7,f.y-3,'#79b85b',2)}
