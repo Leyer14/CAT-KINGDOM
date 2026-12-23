@@ -343,6 +343,7 @@ func _on_gather_requested() -> void:
 			_show_toast("Получены: ягоды")
 	if node.amount <= 0:
 		node.alive = false
+		node.respawn = 90.0
 	world.queue_redraw()
 	_update_hud()
 	_save_game()
