@@ -62,6 +62,7 @@ for (let i = 0; i < 8; i++) {
 }
 assert.equal(typeof sandbox.saveGame, 'function');
 assert.equal(typeof sandbox.doAttack, 'function');
+assert.equal(typeof sandbox.doSkill, 'function');
 assert.equal(typeof sandbox.openUI, 'function');
 sandbox.saveGame();
 sandbox.saveGame();
