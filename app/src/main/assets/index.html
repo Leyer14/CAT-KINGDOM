@@ -12,6 +12,34 @@ button{border:2px solid #dfc58b;border-radius:4px;background:linear-gradient(180
 button.gold{background:linear-gradient(180deg,#b38a50,#795b35)}
 #stick{border:3px solid #d9c18c;border-radius:5px;background:#1d382bbd}#nub{border:3px solid #f4e4b7;border-radius:4px;background:linear-gradient(135deg,#e5d39a,#9baf75)}
 #mini{border:2px solid #d9c18c;border-radius:4px}
+
+/* 1.3.6 visual overhaul: compact HUD, readable world and refined touch controls */
+#top{left:clamp(10px,1.35vw,22px);top:clamp(10px,1.4vh,18px);z-index:5}
+#top .panel{width:min(360px,calc(100vw - 24px));min-width:0;max-width:calc(100vw - 24px);padding:11px 13px 10px;background:linear-gradient(155deg,rgba(24,54,42,.94),rgba(15,38,31,.91));border:2px solid #d8c18a;border-radius:9px;box-shadow:0 5px 0 #152c21,0 12px 28px #07150f88,inset 0 1px #fff2;backdrop-filter:blur(8px)}
+#top .brand{font-size:clamp(13px,1.05vw,17px);letter-spacing:2px;margin-bottom:3px;text-shadow:0 2px #172b20}
+#top .panel>div:nth-of-type(2),#top .panel>div:nth-of-type(4){font-size:13px!important;font-weight:800;letter-spacing:.3px}
+#top .bar{width:min(100%,220px);height:7px;margin-top:3px}
+#top .panel>div:nth-of-type(6){font-size:12px!important;font-weight:700;color:#e3e8c9;margin-top:7px}
+#top .panel>div:nth-of-type(7){font-size:11px!important;margin-top:6px!important}
+#top .panel>div:nth-of-type(8){width:min(100%,170px)!important;height:5px!important}
+#top .panel>div:nth-of-type(9){font-size:11px!important;margin-top:6px!important}
+#top .panel>div:nth-of-type(10){display:none}
+#top .helpbtn{height:30px;min-height:30px;margin-top:8px;padding:4px 10px;font-size:11px;border-radius:5px}
+#right{z-index:5;gap:8px}
+#right>.panel{padding:9px 12px;border-radius:8px;min-width:142px;background:linear-gradient(155deg,rgba(24,54,42,.94),rgba(15,38,31,.91));box-shadow:0 5px 0 #152c21,0 10px 24px #07150f66}
+#clock{font-size:12px;font-weight:800;letter-spacing:.5px}
+#coins{font-size:16px}
+#mini{border-radius:8px;box-shadow:0 5px 0 #152c21,0 10px 24px #07150f66}
+#actions{z-index:5;grid-template-columns:repeat(3,clamp(58px,6.1vw,82px));gap:7px;right:clamp(10px,1.6vw,22px);bottom:clamp(12px,1.7vh,22px)}
+#actions button{min-height:clamp(48px,6.2vh,62px);padding:6px 3px;font-size:clamp(9px,.82vw,12px);border-radius:7px;background:linear-gradient(180deg,#527e5b,#2d5540);box-shadow:0 3px 0 #182f23,0 6px 12px #07150f66,inset 0 1px #ffffff30}
+#actions button.gold{background:linear-gradient(180deg,#b38a50,#795b35)}
+#actions button:active{transform:translateY(2px)}
+#stick{z-index:5;width:clamp(94px,10vw,128px);height:clamp(94px,10vw,128px);border:2px solid #e1cc99;border-radius:50%;background:radial-gradient(circle,#355a43aa,#142b2299);box-shadow:0 5px 18px #07150f66,inset 0 0 22px #0005}
+#nub{width:42px;height:42px;border-radius:50%;box-shadow:0 3px 9px #0008,inset 0 1px #fff8}
+#toast{z-index:9;max-width:min(90vw,520px);text-align:center;border-radius:8px}
+#modal{z-index:20}
+@media(min-width:900px){#top .panel{width:340px}#actions{grid-template-columns:repeat(3,78px)}}
+@media(max-width:650px){#top .panel{width:min(255px,calc(100vw - 118px));padding:8px 9px}#top .brand{font-size:11px}#top .bar{width:100%}#top .panel>div:nth-of-type(6){font-size:10px!important}#top .panel>div:nth-of-type(7),#top .panel>div:nth-of-type(9){font-size:9px!important}#top .helpbtn{height:25px;min-height:25px;font-size:9px;margin-top:5px}#right>.panel{min-width:0;padding:6px 7px}#clock{font-size:9px}#coins{font-size:12px}#actions{grid-template-columns:repeat(3,48px);gap:4px}#actions button{font-size:8px;min-height:39px;border-radius:5px}#stick{width:96px;height:96px}#nub{width:38px;height:38px}}
 </style></head><body>
 <canvas id="game"></canvas>
 <div id="top"><div class="panel"><div class="brand">🐾 CAT KINGDOM</div><div style="font-size:11px">❤️ <span id="hpv">100</span></div><div class="bar"><div id="hpbar" class="fill hp" style="width:100%"></div></div><div style="font-size:11px;margin-top:4px">⭐ Ур. <span id="lvl">1</span> · <span id="xpnum">0/50 XP</span></div><div class="bar"><div id="xpbar" class="fill xp" style="width:0%"></div></div><div id="status">Лесная опушка</div><div style="font-size:10px;margin-top:4px;color:#d9e8ca">⚡ Выносливость <span id="staminaVal">100</span></div><div class="bar" style="height:5px;width:118px"><div id="staminabar" class="fill" style="width:100%;background:linear-gradient(90deg,#d9bd62,#a7d879)"></div></div><div id="weaponHud" style="font-size:10px;color:#f4d28b;margin-top:4px">🗡️ Меч · навык готов</div><div style="font-size:9px;color:#c6d9bb;margin-top:3px">WASD · F удар · Q навык · R оружие · E действие · Space прыжок</div><button class="helpbtn gold" onclick="openUI('guide')">❔ ПОМОЩЬ</button><button class="helpbtn" onclick="openUI('settings')">⚙️ НАСТРОЙКИ</button></div></div>
@@ -296,8 +324,20 @@ function drawGround(){
  circ(1480,1200,145,'#b5ad88');circ(1480,1200,137,'#c8c09a');circ(1480,1200,128,'#b4ad87');
  for(let i=0;i<36;i++){let a=i*Math.PI/18,rx=1480+Math.cos(a)*184,ry=1200+Math.sin(a)*184;rect(rx-7,ry-4,14,8,'#b5a77d');rect(rx-4,ry-2,7,4,'#d1c397')}
  for(let i=0;i<24;i++){let a=i*Math.PI/12,rx=1480+Math.cos(a)*112,ry=1200+Math.sin(a)*112;rect(rx-5,ry-4,10,8,'#a39c79');rect(rx-3,ry-2,6,4,'#d9d0a8')}
- // plaza center medallion
+ // plaza center medallion and lived-in square details
  circ(1480,1200,29,'#a18e66');circ(1480,1200,22,'#d7c99e');circ(1480,1200,11,'#77975a');circ(1480,1200,5,'#e7d8aa');
+ // stone benches, flower planters and warm lanterns around the square
+ for(const [bx,by] of [[1288,1090],[1672,1090],[1288,1310],[1672,1310]]){
+  ellipse(bx,by+10,23,6,'#253b2b77');rect(bx-19,by-2,38,5,'#60462f');rect(bx-17,by-8,34,7,'#98724a');rect(bx-14,by+3,4,8,'#513a2b');rect(bx+10,by+3,4,8,'#513a2b');
+ }
+ for(const [fx,fy] of [[1360,1015],[1600,1015],[1360,1385],[1600,1385]]){
+  ellipse(fx,fy+8,22,8,'#31543a');rect(fx-18,fy-3,36,12,'#76563a');rect(fx-15,fy-6,30,7,'#a17a4d');
+  for(let k=0;k<5;k++){let a=k*Math.PI*2/5;circ(fx+Math.cos(a)*10,fy-8+Math.sin(a)*3,4,k%2?'#e7c77b':'#d98ca4')}
+  circ(fx,fy-10,4,'#f3e5a1');
+ }
+ for(const [lx,ly] of [[1320,1160],[1640,1160],[1320,1240],[1640,1240]]){
+  ellipse(lx,ly+8,10,4,'#263b2b88');rect(lx-3,ly-24,6,30,'#60452f');rect(lx-7,ly-30,14,9,'#58412d');rect(lx-5,ly-28,10,6,'#f2ce79');circ(lx,ly-25,13,'#f5d98720');circ(lx,ly-25,3,'#ffe9a6');
+ }
  }
 function drawBuildings(){
  function house(x,y,w,h,roof='#684431',wall='#b78350',sign=''){
