@@ -26,6 +26,8 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
+	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
+		return
 	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
 		return
 	if not _expect(load("res://assets/audio/kenney/chop.ogg") != null, "harvesting audio loads"):
