@@ -16,6 +16,7 @@ const script = html.slice(scriptStart + 8, scriptEnd);
 assert.match(script, /function drawBiomeProps\(\)/);
 assert.match(script, /function drawAmbient\(\)/);
 assert.match(script, /Fireflies gather in the wetlands/);
+assert.match(script, /Warm local light from the hero and the abandoned camp/);
 assert.match(script, /function drawMini\(\)/);
 assert.match(script, /Current camera frame/);
 
