@@ -97,4 +97,23 @@ assert.equal(afterFishing.player.stamina, 90);
 sandbox.fish();
 assert.match(elements.get('toast').textContent, /Рыба ещё не клюёт/);
 assert.equal(JSON.parse(localStorage.getItem('catKingdomSave')).inv.fish, 1);
-console.log('CAT KINGDOM runtime smoke test passed: boot, frames, save/backup, UI controls.');
+assert.equal(JSON.parse(localStorage.getItem('catKingdomSave')).daily.fish, 1);
+assert.equal(typeof sandbox.claimDailyFishing, 'function');
+let stamp = 16 * 8;
+for (let catchNo = 0; catchNo < 4; catchNo++) {
+  for (let tick = 0; tick < 12; tick++) {
+    const next = frames.shift();
+    if (next) next(stamp += 16);
+  }
+  sandbox.fish();
+}
+const readyDaily = JSON.parse(localStorage.getItem('catKingdomSave'));
+assert.equal(readyDaily.daily.fish, 5);
+const coinsBeforeFishingReward = readyDaily.player.coins;
+sandbox.claimDailyFishing();
+const claimedDaily = JSON.parse(localStorage.getItem('catKingdomSave'));
+assert.equal(claimedDaily.daily.fishClaimed, true);
+assert.equal(claimedDaily.player.coins, coinsBeforeFishingReward + 45);
+assert.equal(claimedDaily.inv.herb, 2);
+assert.match(elements.get('body').innerHTML, /Рыбацкий заказ/);
+console.log('CAT KINGDOM runtime smoke test passed: boot, frames, save/backup, UI controls, fishing and daily fishing contract.');
