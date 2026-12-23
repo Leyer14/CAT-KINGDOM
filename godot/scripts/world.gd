@@ -6,6 +6,7 @@ const ATLAS_ROWS := 31
 var resources: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var map_loaded := false
+var atlas_tile_set: TileSet
 func _ready() -> void:
 	_build_kenney_map()
 	_generate_world_entities()
@@ -31,6 +32,7 @@ func _build_kenney_map() -> void:
 		for x in range(ATLAS_COLUMNS):
 			atlas.create_tile(Vector2i(x, y))
 	tile_set.add_source(atlas, 0)
+	atlas_tile_set = tile_set
 	var map_width: int = int(parsed.width)
 	var layers: Array = parsed.layers
 	for layer_index in range(layers.size()):
@@ -50,6 +52,40 @@ func _build_kenney_map() -> void:
 			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	map_loaded = true
+	_populate_forest()
+func _populate_forest() -> void:
+	if atlas_tile_set == null:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 270126
+	var forest := TileMapLayer.new()
+	forest.name = "Kenney_Forest_Canopy"
+	forest.tile_set = atlas_tile_set
+	forest.scale = Vector2(2, 2)
+	forest.z_index = -5
+	add_child(forest)
+	var occupied: Array[Vector2i] = []
+	for i in range(150):
+		var cell := Vector2i(rng.randi_range(5, 98), rng.randi_range(5, 98))
+		if Rect2i(0, 0, 62, 62).has_point(cell):
+			continue
+		var too_close := false
+		for other in occupied:
+			if other.distance_to(cell) < 4.0:
+				too_close = true
+				break
+		if too_close:
+			continue
+		occupied.append(cell)
+		var tree_column := [13, 14, 15][rng.randi_range(0, 2)]
+		forest.set_cell(cell + Vector2i(0, -1), 0, Vector2i(tree_column, 9))
+		forest.set_cell(cell, 0, Vector2i(tree_column, 10))
+	for i in range(180):
+		var cell := Vector2i(rng.randi_range(4, 97), rng.randi_range(4, 97))
+		if Rect2i(0, 0, 62, 62).has_point(cell):
+			continue
+		var flower_row := [9, 10, 11][rng.randi_range(0, 2)]
+		forest.set_cell(cell, 0, Vector2i(0, flower_row))
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
