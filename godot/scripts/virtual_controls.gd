@@ -9,8 +9,12 @@ func _ready() -> void:
 	add_to_group("virtual_controls")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if not DisplayServer.is_touchscreen_available():
+		return
 	_build_button("ATTACK", Vector2(1, 1), Vector2(-174, -142), "attack")
-	_build_button("GATHER", Vector2(1, 1), Vector2(-88, -76), "gather")
+	_build_button("GATHER", Vector2(1, 1), Vector2(-88, -142), "gather")
+	_build_button("CAMP", Vector2(1, 1), Vector2(-174, -70), "camp")
+	_build_button("UPGRADE", Vector2(1, 1), Vector2(-88, -70), "upgrade")
 func _build_button(label_text: String, anchor: Vector2, offset: Vector2, action: String) -> void:
 	var button := Button.new()
 	button.text = label_text
@@ -23,7 +27,7 @@ func _build_button(label_text: String, anchor: Vector2, offset: Vector2, action:
 	button.offset_right = offset.x + 76
 	button.offset_top = offset.y
 	button.offset_bottom = offset.y + 64
-	button.add_theme_font_size_override("font_size", 12)
+	button.add_theme_font_size_override("font_size", 11)
 	button.add_theme_color_override("font_color", Color("#fff0c8"))
 	button.add_theme_stylebox_override("normal", _button_style(Color("#315e48")))
 	button.add_theme_stylebox_override("pressed", _button_style(Color("#8d6840")))
@@ -57,13 +61,18 @@ func _gui_input(event: InputEvent) -> void:
 		queue_redraw()
 func _on_action(action: String) -> void:
 	var player := get_tree().get_first_node_in_group("player")
-	if not player:
-		return
-	if action == "attack":
+	var game := get_tree().get_first_node_in_group("game_root")
+	if action == "attack" and player:
 		player.do_attack()
-	elif action == "gather":
+	elif action == "gather" and player:
 		player.gather()
+	elif action == "camp" and game:
+		game.build_campfire()
+	elif action == "upgrade" and game:
+		game.upgrade_weapon()
 func _draw() -> void:
+	if not DisplayServer.is_touchscreen_available():
+		return
 	var center := Vector2(94, size.y - 100)
 	if joystick_touch >= 0:
 		center = joystick_origin
