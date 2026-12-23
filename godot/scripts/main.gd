@@ -93,6 +93,17 @@ func _build_hud() -> void:
 	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
 	eat_button.pressed.connect(eat_berry)
 	stack.add_child(eat_button)
+	var credits_button := Button.new()
+	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
+	credits_button.custom_minimum_size = Vector2(0, 26)
+	credits_button.add_theme_font_size_override("font_size", 9)
+	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	var credits_dialog := AcceptDialog.new()
+	credits_dialog.title = "Авторы и лицензии"
+	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\\n\\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\\nhttps://opengameart.org/content/gray-cat-asset-pack\\n\\nТайлы, окружение и звуки: Kenney, CC0 1.0.\\nhttps://kenney.nl\\n\\nОригинальные враги и предметы: CAT KINGDOM."
+	layer.add_child(credits_dialog)
+	credits_button.pressed.connect(credits_dialog.popup_centered)
+	stack.add_child(credits_button)
 	var help := Label.new()
 	help.text = "WASD / джойстик · F атака · E сбор · B костёр · U меч"
 	help.add_theme_font_size_override("font_size", 9)
