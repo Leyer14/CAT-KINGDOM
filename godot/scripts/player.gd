@@ -3,6 +3,7 @@ class_name KingdomPlayer
 signal health_changed(value: int)
 signal stamina_changed(value: float)
 signal attacked
+signal gather_requested
 const SPEED := 190.0
 const MAX_HEALTH := 100
 const MAX_STAMINA := 100.0
@@ -56,8 +57,14 @@ func gather() -> void:
 	if stamina < 8.0:
 		return
 	stamina -= 8.0
-	gathered += 1
 	stamina_changed.emit(stamina)
+	gather_requested.emit()
+func take_damage(amount: int) -> void:
+	health = maxi(0, health - amount)
+	health_changed.emit(health)
+func heal(amount: int) -> void:
+	health = mini(MAX_HEALTH, health + amount)
+	health_changed.emit(health)
 func _draw() -> void:
 	var bob := sin(walk_phase) * 2.0 if velocity.length() > 1.0 else 0.0
 	draw_circle(Vector2(0, 11), 13, Color("#263b2b88"))
