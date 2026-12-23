@@ -104,7 +104,7 @@ function drawCat(x,y,skin,dir,hero=false){
   ellipse(x,y+18,19,6,'#17271e88');
   if(player.invuln<=0||Math.floor(player.invuln/4)%2!==0){
    ctx.save();if(skin===1)ctx.filter='grayscale(1) brightness(.65)';else if(skin===2)ctx.filter='brightness(1.35) saturate(.35)';else if(skin===3)ctx.filter='grayscale(.7)';else if(skin===4)ctx.filter='hue-rotate(285deg) saturate(.8)';
-   drawSprite(Math.floor(artClock/180)%4,0,x,y,58,66);ctx.restore();
+   ctx.translate(x,y+Math.sin(artClock/95)*2);ctx.rotate(Math.sin(artClock/150)*.035);ctx.scale(Math.cos(artClock/210)>0?1:-1,1);drawSprite(Math.floor(artClock/180)%4,0,0,0,58,66);ctx.restore();
   }return;
  }
  const fur=['#d9873d','#30313a','#eee9dc','#9299a3','#d78cbd'][skin]||'#d9873d';
@@ -143,7 +143,16 @@ function drawCat(x,y,skin,dir,hero=false){
  ctx.restore()
  }
 function drawNPC(n){
- if(drawSprite(({elder:0,smith:1,trader:2,farmer:3}[n.kind]??0),1,n.x,n.y,52,58)){text(n.name,n.x,n.y-56,11,'#fff0c4');return}
+ if(spriteAtlas.complete&&spriteAtlas.naturalWidth){
+  ctx.save();if(n.kind==='elder')ctx.filter='hue-rotate(35deg) saturate(.8)';else if(n.kind==='smith')ctx.filter='grayscale(.45) brightness(.9)';else if(n.kind==='trader')ctx.filter='sepia(.25) saturate(1.25)';else if(n.kind==='farmer')ctx.filter='hue-rotate(65deg) saturate(.8)';
+  drawSprite(({elder:0,smith:1,trader:2,farmer:3}[n.kind]??0),1,n.x,n.y,52,58);ctx.restore();
+  // Role-specific silhouettes make villagers recognizable at a glance.
+  if(n.kind==='elder'){rect(n.x-13,n.y-51,27,5,'#51416f');rect(n.x-6,n.y-59,17,9,'#9878b4');line(n.x+17,n.y-18,n.x+17,n.y+12,'#805b3c',3);circ(n.x+17,n.y-20,4,'#c4a4ef')}
+  else if(n.kind==='smith'){rect(n.x-14,n.y-50,29,6,'#424d56');rect(n.x-8,n.y-55,18,6,'#737d83');rect(n.x+12,n.y-5,8,11,'#bd8b4e')}
+  else if(n.kind==='trader'){rect(n.x-15,n.y-50,30,6,'#79552f');rect(n.x-9,n.y-57,21,8,'#c69a55');rect(n.x+13,n.y+2,9,10,'#9b7042')}
+  else if(n.kind==='farmer'){rect(n.x-14,n.y-50,29,5,'#426d42');rect(n.x-7,n.y-57,17,8,'#6a9c55')}
+  text(n.name,n.x,n.y-56,11,'#fff0c4');return
+ }
  const skin=n.kind==='elder'?4:n.kind==='smith'?3:n.kind==='trader'?2:0;
  const clothes=n.kind==='elder'?'#76559a':n.kind==='smith'?'#5c6872':n.kind==='trader'?'#a76d3e':'#477b4b';
  ellipse(n.x,n.y+19,19,6,'#1b2b2188');
