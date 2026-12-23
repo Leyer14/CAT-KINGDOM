@@ -13,6 +13,7 @@ var facing := Vector2.DOWN
 var attack_timer := 0.0
 var walk_phase := 0.0
 var gathered := 0
+var in_dungeon := false
 var hero_sprite: AnimatedSprite2D
 func _ready() -> void:
 	collision_layer = 1
@@ -92,8 +93,12 @@ func _physics_process(delta: float) -> void:
 		facing = direction.normalized()
 		walk_phase += delta * 11.0
 	move_and_slide()
-	position.x = clampf(position.x, 20, 6380)
-	position.y = clampf(position.y, 20, 3180)
+	if in_dungeon:
+		position.x = clampf(position.x, 3420, 4100)
+		position.y = clampf(position.y, 240, 780)
+	else:
+		position.x = clampf(position.x, 20, 3180)
+		position.y = clampf(position.y, 20, 3180)
 	attack_timer = maxf(0.0, attack_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
 	_update_cat_animation(direction)
