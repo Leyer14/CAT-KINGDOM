@@ -12,6 +12,7 @@ var quest_label: Label
 var clock_label: Label
 var toast_label: Label
 var wood := 0
+var wood_gathered_total := 0
 var stone := 0
 var berries := 0
 var coins := 0
@@ -194,6 +195,7 @@ func _on_gather_requested() -> void:
 	match node.kind:
 		"tree":
 			wood += 1
+			wood_gathered_total += 1
 			_show_toast("Получено: древесина")
 		"rock":
 			stone += 1
@@ -232,18 +234,21 @@ func upgrade_weapon() -> void:
 	_save_game()
 func _claim_quests() -> void:
 	var reward_count := 0
+	var coins_awarded := 0
 	if kills >= 5 and not hunt_claimed:
 		hunt_claimed = true
 		coins += 35
 		xp += 40
+		coins_awarded += 35
 		reward_count += 1
-	if wood >= 10 and not gather_claimed:
+	if wood_gathered_total >= 10 and not gather_claimed:
 		gather_claimed = true
 		coins += 25
 		xp += 30
+		coins_awarded += 25
 		reward_count += 1
 	if reward_count > 0:
-		_show_toast("Награды получены! +%d монет" % (35 if reward_count == 1 and hunt_claimed else 60))
+		_show_toast("Награды получены! +%d монет" % coins_awarded)
 	else:
 		_show_toast("Задания: 5 побед и 10 древесины")
 	_update_hud()
@@ -263,6 +268,7 @@ func _update_enemies(delta: float) -> void:
 			_show_toast("Враг ранил тебя!")
 			if player.health <= 0:
 				player.health = 60
+				player.health_changed.emit(player.health)
 				player.position = world.get_spawn_point()
 				coins = maxi(0, coins - 10)
 				_show_toast("Ты потерял сознание. -10 монет")
@@ -277,13 +283,14 @@ func _update_hud(_value = null) -> void:
 	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
 	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
-	var wood_status := "✓" if gather_claimed else "%d/10" % wood
+	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	quest_label.text = "ЗАДАНИЯ  ·  Охота %s  ·  Древесина %s" % [hunt_status, wood_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
 	cfg.set_value("inventory", "wood", wood)
+	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
 	cfg.set_value("inventory", "stone", stone)
 	cfg.set_value("inventory", "berries", berries)
 	cfg.set_value("progress", "coins", coins)
@@ -305,6 +312,7 @@ func _load_game() -> void:
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
 	wood = int(cfg.get_value("inventory", "wood", 0))
+	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
 	stone = int(cfg.get_value("inventory", "stone", 0))
 	berries = int(cfg.get_value("inventory", "berries", 0))
 	coins = int(cfg.get_value("progress", "coins", 0))
