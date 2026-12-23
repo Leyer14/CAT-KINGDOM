@@ -18,7 +18,9 @@ func _run_tests() -> void:
 	var game := packed.instantiate()
 	root.add_child(game)
 	await process_frame
-	if not _expect(game.world.map_loaded, "Kenney Tiled map loads"):
+	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
+		return
+	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
@@ -53,6 +55,13 @@ func _run_tests() -> void:
 	if not _expect(game.wood == 1 and game.wood_gathered_total == 1, "gathering awards wood and quest progress"):
 		return
 	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
+		return
+	game.player.position = game.world.FOREST_PORTAL
+	game.player.gather()
+	if not _expect(game.player.in_dungeon and game.player.position.x > 3200, "forest portal enters the dungeon"):
+		return
+	game.player.gather()
+	if not _expect(not game.player.in_dungeon and game.player.position.x < 3200, "dungeon portal returns to the forest"):
 		return
 	game.player.facing = Vector2.DOWN
 	game.world.enemies.append({"position": game.player.position + Vector2(0, 40), "kind": "slime", "hp": 28, "max_hp": 28, "alive": true, "respawn": 0.0})
