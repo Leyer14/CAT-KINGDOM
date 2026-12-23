@@ -47,7 +47,7 @@ jobs:
           printf '%s\\n' 'Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0. Files integrated into CAT KINGDOM; modifications, if any, are documented here.' > godot/assets/vendor/skristi/ATTRIBUTION.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add godot/assets/vendor/kenney
+          git add godot/assets/vendor/kenney godot/assets/vendor/skristi
           if ! git diff --cached --quiet; then
             git commit -m "Import verified Kenney CC0 RPG art assets"
             git push origin HEAD:godot-rebuild
