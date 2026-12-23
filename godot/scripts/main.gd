@@ -119,7 +119,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · B костёр · U меч"
+	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · Esc пауза · B костёр · U меч"
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
