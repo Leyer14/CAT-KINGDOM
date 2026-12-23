@@ -58,6 +58,13 @@ func _run_tests() -> void:
 	game.player.gather()
 	if not _expect(game.wood == 1 and game.wood_gathered_total == 1, "gathering awards wood and quest progress"):
 		return
+	var depleted_node: Dictionary = game.world.resources.back()
+	if not _expect(not depleted_node.alive, "depleted resource node disappears"):
+		return
+	depleted_node.respawn = 0.1
+	game.world._process(0.2)
+	if not _expect(depleted_node.alive and depleted_node.amount == 3, "forest resources regenerate over time"):
+		return
 	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
 		return
 	var stamina_before_dodge: float = game.player.stamina
