@@ -1,0 +1,75 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+const parts = html.split('<script>', 1);
+assert.equal(parts.length, 2, 'game script must exist');
+const script = parts[1].split('</script>', 1)[0];
+
+const noop = () => {};
+const context2d = new Proxy({}, {
+  get(target, key) {
+    if (key === 'createRadialGradient' || key === 'createLinearGradient') {
+      return () => ({ addColorStop: noop });
+    }
+    if (key === 'createPattern') return () => ({});
+    if (!(key in target)) target[key] = noop;
+    return target[key];
+  },
+  set(target, key, value) { target[key] = value; return true; }
+});
+function element(id) {
+  return {
+    id, style: {}, classList: { add: noop, remove: noop },
+    textContent: '', innerHTML: '', width: 252, height: 180,
+    complete: false, naturalWidth: 0,
+    getContext: () => context2d,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 150, height: 150 }),
+    setPointerCapture: noop, addEventListener: noop
+  };
+}
+const elements = new Map();
+const document = {
+  hidden: false,
+  getElementById(id) {
+    if (!elements.has(id)) elements.set(id, element(id));
+    return elements.get(id);
+  }
+};
+const storageData = new Map([['catKingdomIntroSeen', '1']]);
+const localStorage = {
+  getItem(key) { return storageData.has(key) ? storageData.get(key) : null; },
+  setItem(key, value) { storageData.set(key, String(value)); }
+};
+const frames = [];
+const sandbox = {
+  document, localStorage, innerWidth: 1280, innerHeight: 720, devicePixelRatio: 1,
+  Image: class { constructor() { this.complete = false; this.naturalWidth = 0; } },
+  requestAnimationFrame(fn) { frames.push(fn); },
+  setInterval: noop, clearTimeout: noop, setTimeout: () => 1,
+  addEventListener: noop, console, Math: Object.create(Math), Date
+};
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(script, sandbox, { timeout: 5000 });
+
+for (let i = 0; i < 8; i++) {
+  const next = frames.shift();
+  if (next) next(16 * (i + 1));
+}
+assert.equal(typeof sandbox.saveGame, 'function');
+assert.equal(typeof sandbox.doAttack, 'function');
+assert.equal(typeof sandbox.openUI, 'function');
+sandbox.saveGame();
+sandbox.saveGame();
+const saved = JSON.parse(localStorage.getItem('catKingdomSave'));
+assert.equal(saved.version, 5);
+assert.ok(saved.player && saved.inv && saved.quest);
+assert.ok(localStorage.getItem('catKingdomSaveBackup'));
+sandbox.openUI('guide');
+assert.equal(sandbox.isGameModalOpen(), true);
+sandbox.closeUI();
+assert.equal(sandbox.isGameModalOpen(), false);
+console.log('CAT KINGDOM runtime smoke test passed: boot, frames, save/backup, UI controls.');
