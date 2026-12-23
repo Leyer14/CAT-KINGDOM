@@ -6,6 +6,8 @@ const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
 const atlas = fs.readFileSync('app/src/main/assets/sprites.svg', 'utf8');
 assert.match(atlas, /width="512" height="320"/);
 for (const sprite of ['fern','flowers','mushroom','log','lantern','crate','sign','campfire']) assert.match(atlas, new RegExp('id="' + sprite + '"'));
+assert.match(atlas, /Adventurer scarf, leather tunic and brass clasp/);
+assert.match(atlas, /Small backpack and shoulder strap/);
 
 const scriptStart = html.indexOf('<script>');
 const scriptEnd = html.indexOf('</script>', scriptStart);
