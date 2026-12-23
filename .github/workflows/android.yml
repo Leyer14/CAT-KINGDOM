@@ -22,7 +22,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re, subprocess
+          import subprocess
           import xml.etree.ElementTree as ET
           html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
           scripts = re.findall(r'<script>([\s\\S]*?)</script>', html)
