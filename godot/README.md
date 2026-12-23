@@ -7,6 +7,7 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 - Godot 4.4.1, mobile GL Compatibility renderer, landscape Android layout.
 - Kenney Roguelike/RPG 16×16 atlas (CC0) and a converted 100×100 Tiled sample map.
 - A generated forest canopy and flower scatter layered over the imported tilemap.
+- Two additional explorable sub-biomes inside the forest map: the Frost Grove with rare crystals and wraith patrols, and the Ember Marsh with medicinal herbs and tougher wildlife.
 - Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
 - Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
@@ -28,6 +29,7 @@ The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI
 
 - Current world has a forest village and one small indoor ruin chamber. More hand-authored regions, biomes and dungeon rooms remain to be built.
 - Basic collisions block the lake, major village buildings and dungeon room boundaries; fine-grained collision for every tree, fence, prop and tile still needs work.
+- Frost Grove and Ember Marsh currently use hand-shaped tinted ground regions over the forest tilemap; their terrain tiles and bespoke structures still need a dedicated art pass.
 - Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
 - No physical Android device compatibility/performance test has been completed.
 - The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
