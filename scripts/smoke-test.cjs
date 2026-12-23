@@ -155,6 +155,11 @@ assert.equal(goldenMeal.player.hp, Math.min(goldenMeal.player.maxHp, hpBeforeGol
 assert.equal(goldenMeal.player.stamina, Math.min(100, staminaBeforeGolden + 30));
 const tradePrep = JSON.parse(localStorage.getItem('catKingdomSave'));
 tradePrep.inv.meat = 2;
+tradePrep.inv.fish = 0;
+tradePrep.inv.crystal = 0;
+tradePrep.inv.hide = 0;
+tradePrep.inv.goldenFish = 0;
+tradePrep.inv.pearl = 0;
 localStorage.setItem('catKingdomSave', JSON.stringify(tradePrep));
 sandbox.loadGame();
 const tradeCoinsBefore = JSON.parse(localStorage.getItem('catKingdomSave')).player.coins;
