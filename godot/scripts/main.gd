@@ -2,6 +2,7 @@ extends Node2D
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
+const MiniMapScript = preload("res://scripts/minimap.gd")
 const SAVE_PATH := "user://cat_kingdom.save"
 var player: KingdomPlayer
 var world: KingdomWorld
@@ -119,6 +120,8 @@ func _build_hud() -> void:
 	layer.add_child(toast_label)
 	var controls := ControlsScript.new()
 	layer.add_child(controls)
+	var mini_map := MiniMapScript.new()
+	layer.add_child(mini_map)
 func _setup_audio() -> void:
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.volume_db = -9.0
