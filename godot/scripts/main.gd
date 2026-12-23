@@ -419,6 +419,16 @@ func _on_gather_requested() -> void:
 			berries += 1
 			_play_sfx("handleCoins.ogg")
 			_show_toast("Получены: ягоды")
+		"herb":
+			berries += 1
+			xp += 3
+			_play_sfx("handleCoins.ogg")
+			_show_toast("Собрана целебная трава: +3 опыта")
+		"crystal":
+			coins += 6
+			xp += 8
+			_play_sfx("metalClick.ogg")
+			_show_toast("Редкий кристалл: +6 монет и 8 опыта")
 	if node.amount <= 0:
 		node.alive = false
 		node.respawn = 90.0
