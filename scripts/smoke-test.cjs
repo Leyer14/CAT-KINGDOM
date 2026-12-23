@@ -175,4 +175,18 @@ sandbox.interact();
 const meatSale = JSON.parse(localStorage.getItem('catKingdomSave'));
 assert.equal(meatSale.inv.meat, 0);
 assert.equal(meatSale.player.coins, tradeCoinsBefore + 12);
+const campPrep = JSON.parse(localStorage.getItem('catKingdomSave'));
+campPrep.player.x = 590; campPrep.player.y = 1510;
+campPrep.player.hp = 50; campPrep.player.stamina = 20; campPrep.player.lastCampDay = 0;
+localStorage.setItem('catKingdomSave', JSON.stringify(campPrep));
+sandbox.loadGame();
+sandbox.interact();
+const campRest = JSON.parse(localStorage.getItem('catKingdomSave'));
+assert.equal(campRest.player.hp, 95);
+assert.equal(campRest.player.stamina, 100);
+assert.equal(campRest.player.lastCampDay, campRest.day);
+sandbox.interact();
+assert.match(elements.get('toast').textContent, /уже отдыхали сегодня/);
+assert.equal(JSON.parse(localStorage.getItem('catKingdomSave')).player.hp, 95);
+
 console.log('CAT KINGDOM runtime smoke test passed: boot, frames, save/backup, UI controls, fishing and daily fishing contract.');
