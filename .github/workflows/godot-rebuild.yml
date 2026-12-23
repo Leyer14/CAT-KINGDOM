@@ -39,15 +39,29 @@ jobs:
           name: skristi-gray-cat-source
           path: /tmp/skristi-assets/catgray.zip
           retention-days: 7
+      - name: Fetch Kenney CC0 RPG sound effects
+        run: |
+          mkdir -p /tmp/kenney-audio
+          base="https://raw.githubusercontent.com/GeorgeQLe/assets-sfx-combat/main"
+          for file in chop.ogg knifeSlice.ogg handleCoins.ogg metalClick.ogg; do
+            curl --fail --location --retry 3 "$base/assets/kenney/rpg-audio/Audio/$file" -o "/tmp/kenney-audio/$file"
+          done
+          for file in footstep_grass_000.ogg footstep_grass_001.ogg impactPunch_medium_000.ogg impactWood_heavy_000.ogg impactMetal_light_000.ogg; do
+            curl --fail --location --retry 3 "$base/assets/kenney/impact-sounds/Audio/$file" -o "/tmp/kenney-audio/$file"
+          done
+          curl --fail --location "$base/LICENSES/kenney-rpg-audio-license.txt" -o /tmp/kenney-audio/rpg-audio-license.txt
+          curl --fail --location "$base/LICENSES/kenney-impact-sounds-license.txt" -o /tmp/kenney-audio/impact-sounds-license.txt
       - name: Import and commit verified assets
         run: |
           python3 godot/tools/import_kenney_assets.py /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip --output godot/assets/vendor/kenney
+          mkdir -p godot/assets/audio/kenney
+          cp /tmp/kenney-audio/* godot/assets/audio/kenney/
           mkdir -p godot/assets/vendor/skristi
           unzip -o /tmp/skristi-assets/catgray.zip -d godot/assets/vendor/skristi
           printf '%s\\n' 'Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0. Files integrated into CAT KINGDOM; modifications, if any, are documented here.' > godot/assets/vendor/skristi/ATTRIBUTION.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add godot/assets/vendor/kenney godot/assets/vendor/skristi
+          git add godot/assets/vendor/kenney godot/assets/vendor/skristi godot/assets/audio/kenney
           if ! git diff --cached --quiet; then
             git commit -m "Import verified Kenney CC0 RPG art assets"
             git push origin HEAD:godot-rebuild
