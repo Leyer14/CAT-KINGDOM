@@ -249,8 +249,26 @@ function drawBuildings(){
  if(build.well){ellipse(1400,1317,32,9,'#263d2b88');circ(1400,1300,27,'#655d4d');circ(1400,1298,21,'#a5a18a');circ(1400,1298,14,'#263f42');line(1374,1270,1426,1270,'#805c3d',5);line(1380,1266,1380,1248,'#78563a',4);line(1420,1266,1420,1248,'#78563a',4);line(1380,1249,1420,1249,'#78563a',4);line(1400,1250,1400,1286,'#98734a',2);}
 }
 
-function drawCave(){rect(2610,1940,370,430,'#1c2929');rect(2630,1960,330,390,'#394746');for(let y=1970;y<2350;y+=48)for(let x=2640;x<2950;x+=48){rect(x,y,42,42,((x+y)/48)%2?'#465451':'#3e4c49');rect(x+5,y+6,5,3,'#59665d')}for(let i=0;i<16;i++){let x=2640+(i*73)%310,y=1970+(i*97)%365;rect(x,y,8,18,'#283635');rect(x-4,y+12,16,6,'#283635')}for(let i=0;i<5;i++){let x=2670+i*65;rect(x,1980,5,28,'#78563a');circ(x+2,1977,7,'#e8a65b');circ(x+2,1977,3,'#fff0a7')}text('СТАРАЯ ПЕЩЕРА',2795,1940,15,'#f0d9a2');text('ВЫХОД',2800,2332,11,'#e7d7ad')}
-function drawChestsAndCaves(){for(let c of caves){ellipse(c.x,c.y+12,24,7,'#20352b88');rect(c.x-24,c.y-8,48,22,'#273b36');rect(c.x-18,c.y-5,36,18,'#101d1c');rect(c.x-26,c.y-12,52,7,'#6f7861');text(c.name,c.x,c.y-24,9,'#f4dfaa')}for(let c of chests){if((c.loot==='cave')!==inCave)continue;if(c.open){rect(c.x-13,c.y-2,26,12,'#765236');rect(c.x-13,c.y-6,26,6,'#a17a4d')}else{rect(c.x-14,c.y-8,28,20,'#80552f');rect(c.x-14,c.y-8,28,6,'#c4934c');rect(c.x-2,c.y-4,5,10,'#f0d27c');}if(dist(player,c)<95)text(c.open?'Сундук открыт':'СУНДУК',c.x,c.y-17,9,'#fff0b7')}}
+function drawCave(){
+ // Deep cavern floor, irregular stone walls and a softly lit crystal grotto.
+ rect(2610,1940,370,430,'#171f20');rect(2620,1950,350,410,'#303b39');
+ for(let y=1960;y<2350;y+=40)for(let x=2630;x<2960;x+=40){
+  let seed=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1;
+  rect(x,y,36,36,seed>.5?'#46534d':'#3b4945');
+  rect(x+4,y+5,seed>.5?9:5,3,'#59675e');rect(x+24,y+22,7,4,'#2a3734');
+  if(seed>.83){line(x+8,y+12,x+16,y+25,'#293632',2);line(x+16,y+25,x+21,y+30,'#657166',1)}
+ }
+ // Jagged shadowed perimeter gives the room a carved-rock silhouette.
+ for(let i=0;i<18;i++){let x=2620+i*19;rect(x,1950+(i%3)*4,15,12,'#202a29');rect(x,2330-(i%4)*4,17,18,'#202a29')}
+ for(let i=0;i<12;i++){let x=2630+(i*83)%330,y=1970+(i*61)%345;rect(x,y,8,18,'#26312e');rect(x-4,y+13,16,6,'#26312e');rect(x+2,y+3,3,7,'#667168')}
+ // Glowing crystal clusters and reflective underground pool.
+ for(let i=0;i<5;i++){let x=2660+i*65,y=1980+(i%2)*45;ctx.globalAlpha=.12+.05*Math.sin(artClock/160+i);circ(x,y+20,29,'#56b8d5');ctx.globalAlpha=1;drawSprite(1,3,x,y+25,31,38)}
+ ellipse(2870,2260,60,22,'#1c555a');ellipse(2870,2257,48,13,'#397e7d');line(2830,2257,2850,2252,'#9bd8ce',2);line(2880,2260,2900,2254,'#9bd8ce',2);
+ // Warm torchlight and drifting embers.
+ for(let i=0;i<5;i++){let x=2640+i*73,y=1980+(i%2)*25;rect(x,y,5,28,'#78563a');circ(x+2,y-3,8,'#d77d3f');circ(x+2,y-5,4+Math.sin(artClock/90+i)*1.5,'#ffe39a');circ(x+2,y-5,2,'#fff7cf');}
+ for(let i=0;i<12;i++){let x=2640+(i*59)%310,y=1970+(i*37+artClock*.035)%350;ctx.globalAlpha=.3+.3*Math.sin(artClock/180+i);circ(x,y,1.5,'#f2c879');}ctx.globalAlpha=1;
+ text('СТАРАЯ ПЕЩЕРА',2795,1940,15,'#f0d9a2');text('ВЫХОД',2800,2332,11,'#e7d7ad');
+}function drawChestsAndCaves(){for(let c of caves){ellipse(c.x,c.y+12,24,7,'#20352b88');rect(c.x-24,c.y-8,48,22,'#273b36');rect(c.x-18,c.y-5,36,18,'#101d1c');rect(c.x-26,c.y-12,52,7,'#6f7861');text(c.name,c.x,c.y-24,9,'#f4dfaa')}for(let c of chests){if((c.loot==='cave')!==inCave)continue;if(c.open){rect(c.x-13,c.y-2,26,12,'#765236');rect(c.x-13,c.y-6,26,6,'#a17a4d')}else{rect(c.x-14,c.y-8,28,20,'#80552f');rect(c.x-14,c.y-8,28,6,'#c4934c');rect(c.x-2,c.y-4,5,10,'#f0d27c');}if(dist(player,c)<95)text(c.open?'Сундук открыт':'СУНДУК',c.x,c.y-17,9,'#fff0b7')}}
 function drawAmbient(){
  // Screen-space drifting pollen and fireflies; deterministic, inexpensive on mobile.
  const dusk=worldTime>1020||worldTime<420;
