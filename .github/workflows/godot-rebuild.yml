@@ -1,0 +1,61 @@
+name: CAT KINGDOM Godot rebuild validation
+on:
+  push:
+    branches: [godot-rebuild]
+    paths:
+      - "godot/**"
+      - ".github/workflows/godot-rebuild.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+      - name: Fetch official CC0 Kenney asset archive
+        run: |
+          mkdir -p /tmp/kenney-assets
+          curl --fail --location --retry 3 "https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/main/packs/roguelike-rpg-pack.zip" -o /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          echo "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b  /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip" | sha256sum --check
+          unzip -l /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip | head -60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kenney-roguelike-rpg-source
+          path: /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
+          retention-days: 7
+      - name: Import and commit verified CC0 assets
+        run: |
+          python3 godot/tools/import_kenney_assets.py /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip --output godot/assets/vendor/kenney
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add godot/assets/vendor/kenney
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified Kenney CC0 RPG art assets"
+            git push origin HEAD:godot-rebuild
+          fi
+      - name: Import project resources
+        run: godot --headless --editor --path godot --import
+      - name: Parse every GDScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in godot/scripts/*.gd; do
+            rel="res://${script#godot/}"
+            echo "Checking $rel"
+            godot --headless --path godot --check-only --script "$rel"
+          done
+      - name: Launch scene and fail on engine errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path godot --quit-after 12 2>&1 | tee /tmp/cat-kingdom-godot.log
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:" /tmp/cat-kingdom-godot.log; then
+            echo "Godot reported runtime or script errors."
+            exit 1
+          fi
