@@ -37,3 +37,11 @@ The sources and license claims below were checked against their author pages. Th
 - Contents: 1700 assets on a 16x16 grid, including RPG terrain, town/buildings, interiors, furniture, items, UI panels and buttons.
 - CI fetch: the Godot validation workflow downloads the archive and exposes it as a short-retention artifact for inspection before deciding which pieces fit the game's art direction.
 - Compatibility note: this pack has a 3/4/isometric-like perspective in the catalog; use only matching elements after visual inspection, not as a blind replacement for the top-down world.
+
+## Orange Tabby — vinish.dev
+- Source: https://vinish.dev/free-2d-game-assets/top-down-animals
+- Direct sprite sheet: https://vinish-sprites.pages.dev/p/top-down-animals/orange-tabby.png
+- License: CC BY 4.0; commercial use and modification allowed with attribution.
+- Contents: top-down 3/4 cat with 8 directions, idle and walk animations; PNG sprite sheet. The author also provides a frame map and Godot SpriteFrames file on the asset page.
+- Required credit in game: "Orange Tabby" by vinish.dev (https://vinish.dev/free-2d-game-assets), CC BY 4.0.
+- CI downloads the transparent PNG and stores the attribution notice beside it.
