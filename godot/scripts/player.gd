@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		walk_phase = move_toward(walk_phase, 0.0, delta * 8.0)
 	move_and_slide()
 	position.x = clampf(position.x, 20, 3180)
-	position.y = clampf(position.y, 20, 2380)
+	position.y = clampf(position.y, 20, 3180)
 	attack_timer = maxf(0.0, attack_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
 	queue_redraw()
