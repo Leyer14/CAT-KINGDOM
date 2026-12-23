@@ -27,10 +27,10 @@ func _run_tests() -> void:
 	if not _expect(game.pause_panel != null, "pause menu is available"):
 		return
 	game._toggle_pause()
-	if not _expect(get_tree().paused and game.pause_panel.visible, "pause menu pauses the world"):
+	if not _expect(paused and game.pause_panel.visible, "pause menu pauses the world"):
 		return
 	game._toggle_pause()
-	if not _expect(not get_tree().paused and not game.pause_panel.visible, "resume returns to gameplay"):
+	if not _expect(not paused and not game.pause_panel.visible, "resume returns to gameplay"):
 		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
