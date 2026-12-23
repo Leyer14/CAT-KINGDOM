@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
         }
         game.evaluateJavascript(
             "(function(){if(window.isGameModalOpen&&window.isGameModalOpen()){window.closeUI();return 'handled';}if(window.saveGame)window.saveGame();return 'exit';})()",
-            value -> { if ("\\"exit\\"".equals(value)) finish(); }
+            value -> { if ("\"exit\"".equals(value)) finish(); }
         );
     }
 
