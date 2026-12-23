@@ -32,6 +32,13 @@ func _run_tests() -> void:
 	game._toggle_pause()
 	if not _expect(not paused and not game.pause_panel.visible, "resume returns to gameplay"):
 		return
+	game.sound_enabled = true
+	game._toggle_sound()
+	if not _expect(not game.sound_enabled, "sound can be disabled"):
+		return
+	game._toggle_sound()
+	if not _expect(game.sound_enabled, "sound can be re-enabled"):
+		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
@@ -144,12 +151,14 @@ func _run_tests() -> void:
 	if not _expect(game.hunt_claimed and game.gather_claimed, "completed quests can be claimed"):
 		return
 	game.wood = 17
+	game.sound_enabled = false
 	game._save_game()
 	game.wood = 0
 	game.weapon_level = 1
 	game.world.structures.clear()
 	game.hunt_claimed = false
 	game.gather_claimed = false
+	game.sound_enabled = true
 	game.story_stage = 0
 	game.boss_defeated = false
 	game._load_game()
