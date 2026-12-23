@@ -16,6 +16,8 @@ var resource_label: Label
 var quest_label: Label
 var clock_label: Label
 var toast_label: Label
+var pause_panel: PanelContainer
+var virtual_controls: Control
 var wood := 0
 var wood_gathered_total := 0
 var stone := 0
@@ -55,6 +57,7 @@ func _ready() -> void:
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUD"
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 14)
@@ -108,6 +111,13 @@ func _build_hud() -> void:
 	layer.add_child(credits_dialog)
 	credits_button.pressed.connect(credits_dialog.popup_centered)
 	stack.add_child(credits_button)
+	var pause_button := Button.new()
+	pause_button.text = "Ⅱ  ПАУЗА"
+	pause_button.custom_minimum_size = Vector2(0, 26)
+	pause_button.add_theme_font_size_override("font_size", 9)
+	pause_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
+	pause_button.pressed.connect(_toggle_pause)
+	stack.add_child(pause_button)
 	var help := Label.new()
 	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · B костёр · U меч"
 	help.add_theme_font_size_override("font_size", 9)
@@ -118,11 +128,13 @@ func _build_hud() -> void:
 	toast_label.add_theme_font_size_override("font_size", 20)
 	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
 	layer.add_child(toast_label)
-	var controls := ControlsScript.new()
-	layer.add_child(controls)
+	virtual_controls = ControlsScript.new()
+	virtual_controls.name = "VirtualControls"
+	layer.add_child(virtual_controls)
 	var mini_map := MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
+	_build_pause_menu(layer)
 func _setup_audio() -> void:
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.volume_db = -9.0
@@ -163,6 +175,57 @@ func _create_trader() -> void:
 	name_tag.add_theme_font_size_override("font_size", 10)
 	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
 	add_child(name_tag)
+func _build_pause_menu(layer: CanvasLayer) -> void:
+	pause_panel = PanelContainer.new()
+	pause_panel.name = "PauseMenu"
+	pause_panel.anchor_left = 0.5
+	pause_panel.anchor_right = 0.5
+	pause_panel.anchor_top = 0.5
+	pause_panel.anchor_bottom = 0.5
+	pause_panel.offset_left = -160
+	pause_panel.offset_right = 160
+	pause_panel.offset_top = -140
+	pause_panel.offset_bottom = 140
+	pause_panel.add_theme_stylebox_override("panel", _panel_style())
+	pause_panel.visible = false
+	layer.add_child(pause_panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 10)
+	pause_panel.add_child(stack)
+	var title := Label.new()
+	title.text = "ПАУЗА"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color("#f3d69a"))
+	title.add_theme_font_size_override("font_size", 22)
+	stack.add_child(title)
+	var resume := Button.new()
+	resume.text = "ПРОДОЛЖИТЬ"
+	resume.custom_minimum_size = Vector2(260, 42)
+	resume.pressed.connect(_toggle_pause)
+	stack.add_child(resume)
+	var save_button := Button.new()
+	save_button.text = "СОХРАНИТЬ ИГРУ"
+	save_button.custom_minimum_size = Vector2(260, 42)
+	save_button.pressed.connect(_save_from_pause)
+	stack.add_child(save_button)
+	var exit_button := Button.new()
+	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
+	exit_button.custom_minimum_size = Vector2(260, 42)
+	exit_button.pressed.connect(_exit_game)
+	stack.add_child(exit_button)
+func _toggle_pause() -> void:
+	var should_pause := not get_tree().paused
+	pause_panel.visible = should_pause
+	if virtual_controls != null:
+		virtual_controls.visible = not should_pause
+	get_tree().paused = should_pause
+func _save_from_pause() -> void:
+	_save_game()
+	_show_toast("Игра сохранена")
+	_toggle_pause()
+func _exit_game() -> void:
+	get_tree().paused = false
+	get_tree().quit()
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#18372fe8")
@@ -201,6 +264,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.physical_keycode:
+		KEY_ESCAPE:
+			_toggle_pause()
 		KEY_B:
 			build_campfire()
 		KEY_U:
