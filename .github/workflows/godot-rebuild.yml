@@ -5,14 +5,9 @@ on:
     paths:
       - "godot/**"
       - ".github/workflows/godot-rebuild.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "godot/**"
-      - ".github/workflows/godot-rebuild.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -34,6 +29,16 @@ jobs:
           name: kenney-roguelike-rpg-source
           path: /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip
           retention-days: 7
+      - name: Import and commit verified CC0 assets
+        run: |
+          python3 godot/tools/import_kenney_assets.py /tmp/kenney-assets/kenney_roguelike-rpg-pack.zip --output godot/assets/vendor/kenney
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add godot/assets/vendor/kenney
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified Kenney CC0 RPG art assets"
+            git push origin HEAD:godot-rebuild
+          fi
       - name: Import project resources
         run: godot --headless --editor --path godot --import
       - name: Parse every GDScript
