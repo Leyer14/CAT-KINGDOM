@@ -1,0 +1,29 @@
+name: CAT KINGDOM Godot rebuild validation
+on:
+  push:
+    branches: [godot-rebuild]
+    paths:
+      - "godot/**"
+      - ".github/workflows/godot-rebuild.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "godot/**"
+      - ".github/workflows/godot-rebuild.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+      - name: Import and parse Godot project
+        run: godot --headless --editor --path godot --quit
+      - name: Launch scene headlessly
+        run: godot --headless --path godot --quit-after 8
