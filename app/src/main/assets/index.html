@@ -221,8 +221,33 @@ function drawGround(){
  // plaza center medallion
  circ(1480,1200,29,'#a18e66');circ(1480,1200,22,'#d7c99e');circ(1480,1200,11,'#77975a');circ(1480,1200,5,'#e7d8aa');
  }
-function drawBuildings(){function house(x,y,w,h){ellipse(x,y+h/2+8,w*.65,8,'#263d2b88');rounded(x-w/2,y-h/2,w,h,7,'#b78350');ctx.beginPath();ctx.moveTo(x-w/2-9,y-h/2+4);ctx.lineTo(x,y-h/2-25);ctx.lineTo(x+w/2+9,y-h/2+4);ctx.closePath();ctx.fillStyle='#694735';ctx.fill();rect(x-9,y+3,18,h/2-3,'#513a2b');rect(x-w/2+8,y-h/2+13,14,15,'#8dc2bd');rect(x+w/2-22,y-h/2+13,14,15,'#8dc2bd')}
-if(build.house)house(1330,1110,90,68);if(build.forge){house(1590,1100,100,70);circ(1648,1053,12,'#e28d4e');text('⚒',1590,1080,18)}if(build.farm){for(let i=0;i<4;i++){rect(1270+i*36,1330,30,50,'#74543b');for(let j=0;j<4;j++)line(1273+i*36+j*7,1332,1273+i*36+j*7,1375,'#8dbd61',2)}}if(build.tower){rect(1660,1260,36,80,'#8e8d78');rect(1652,1245,52,18,'#5c5444');text('♜',1678,1236,20)}if(build.well){circ(1400,1300,24,'#858d83');circ(1400,1300,14,'#334d4a');line(1378,1274,1422,1274,'#8b6545',5)}}
+function drawBuildings(){
+ function house(x,y,w,h,roof='#684431',wall='#b78350',sign=''){
+  ellipse(x,y+h/2+12,w*.7,10,'#203a2888');
+  // stone foundation and timber-framed walls
+  rect(x-w/2+3,y-h/2+12,w-6,h-5,'#493b2c');
+  rect(x-w/2+6,y-h/2+15,w-12,h-10,wall);
+  rect(x-w/2+6,y-h/2+15,w-12,5,'#e1bd83');
+  rect(x-w/2+9,y-h/2+20,5,h-18,'#80583a');rect(x+w/2-14,y-h/2+20,5,h-18,'#80583a');
+  // gabled roof with outlined eaves and individual shingles
+  ctx.beginPath();ctx.moveTo(x-w/2-12,y-h/2+17);ctx.lineTo(x,y-h/2-26);ctx.lineTo(x+w/2+12,y-h/2+17);ctx.closePath();ctx.fillStyle='#392d27';ctx.fill();
+  ctx.beginPath();ctx.moveTo(x-w/2-8,y-h/2+13);ctx.lineTo(x,y-h/2-21);ctx.lineTo(x+w/2+8,y-h/2+13);ctx.closePath();ctx.fillStyle=roof;ctx.fill();
+  for(let row=0;row<3;row++)for(let col=-2;col<=2;col++){let xx=x+col*w*.13, yy=y-h/2-9+row*9+Math.abs(col)*5;rect(xx-5,yy,10,3,row%2?'#8a6040':'#a16c48')}
+  // chimney and animated smoke wisps
+  rect(x+w*.24,y-h/2-37,11,22,'#74513a');rect(x+w*.22,y-h/2-39,15,4,'#4d3b31');
+  for(let k=0;k<3;k++){let sy=(artClock/38+k*13)%38;circ(x+w*.24+Math.sin(artClock/260+k)*4,y-h/2-44-sy,2+k*.5,'#d7d4bd55')}
+  // warm windows, wooden frames and flower boxes
+  for(let side of [-1,1]){let wx=x+side*w*.29;rect(wx-9,y-h/2+29,19,19,'#573d2d');rect(wx-6,y-h/2+32,13,13,'#8dc7c2');rect(wx-1,y-h/2+32,2,13,'#e7d2a3');rect(wx-6,y-h/2+37,13,2,'#e7d2a3');rect(wx-9,y-h/2+49,19,4,'#76503a');}
+  // arched door, knob, step and hanging sign
+  rect(x-10,y+8,20,h*.39,'#54392b');rect(x-7,y+11,14,h*.39-7,'#805438');circ(x+5,y+h*.18,2,'#e7c477');rect(x-14,y+h*.39+6,28,5,'#82715a');
+  if(sign){rect(x+w/2-1,y+1,3,18,'#694a31');rect(x+w/2-13,y-8,25,15,'#d4b77a');text(sign,x+w/2,y+2,8,'#473729')}
+ }
+ if(build.house)house(1330,1110,104,76,'#684431','#bb8b58','ДОМ');
+ if(build.forge){house(1590,1100,110,78,'#4c4542','#8a7561','КУЗНЯ');rect(1633,1050,30,24,'#34302b');rect(1637,1054,22,17,'#b85f38');circ(1648,1057+Math.sin(artClock/110)*2,7,'#f2a34e');circ(1648,1057,3,'#fff0a5');}
+ if(build.farm){for(let i=0;i<4;i++){let x=1260+i*38;rect(x,1328,32,54,'#65452f');rect(x+3,1331,26,48,'#8c6642');for(let j=0;j<4;j++){line(x+6+j*6,1333,x+6+j*6,1376,'#b18a57',1);if(farmPlots[(i*4+j)%farmPlots.length]?.grow<=0)circ(x+6+j*6,1352,3,'#d76f83')}line(x-3,1327,x+35,1327,'#c29b64',3)}}
+ if(build.tower){rect(1660,1260,42,87,'#776f61');rect(1654,1249,54,13,'#514c43');for(let i=0;i<4;i++)rect(1655+i*14,1236,9,16,'#827b69');rect(1675,1291,13,20,'#b1d0c4');rect(1679,1291,3,20,'#5b5144');}
+ if(build.well){ellipse(1400,1317,32,9,'#263d2b88');circ(1400,1300,27,'#655d4d');circ(1400,1298,21,'#a5a18a');circ(1400,1298,14,'#263f42');line(1374,1270,1426,1270,'#805c3d',5);line(1380,1266,1380,1248,'#78563a',4);line(1420,1266,1420,1248,'#78563a',4);line(1380,1249,1420,1249,'#78563a',4);line(1400,1250,1400,1286,'#98734a',2);}
+}
 
 function drawCave(){rect(2610,1940,370,430,'#1c2929');rect(2630,1960,330,390,'#394746');for(let y=1970;y<2350;y+=48)for(let x=2640;x<2950;x+=48){rect(x,y,42,42,((x+y)/48)%2?'#465451':'#3e4c49');rect(x+5,y+6,5,3,'#59665d')}for(let i=0;i<16;i++){let x=2640+(i*73)%310,y=1970+(i*97)%365;rect(x,y,8,18,'#283635');rect(x-4,y+12,16,6,'#283635')}for(let i=0;i<5;i++){let x=2670+i*65;rect(x,1980,5,28,'#78563a');circ(x+2,1977,7,'#e8a65b');circ(x+2,1977,3,'#fff0a7')}text('СТАРАЯ ПЕЩЕРА',2795,1940,15,'#f0d9a2');text('ВЫХОД',2800,2332,11,'#e7d7ad')}
 function drawChestsAndCaves(){for(let c of caves){ellipse(c.x,c.y+12,24,7,'#20352b88');rect(c.x-24,c.y-8,48,22,'#273b36');rect(c.x-18,c.y-5,36,18,'#101d1c');rect(c.x-26,c.y-12,52,7,'#6f7861');text(c.name,c.x,c.y-24,9,'#f4dfaa')}for(let c of chests){if((c.loot==='cave')!==inCave)continue;if(c.open){rect(c.x-13,c.y-2,26,12,'#765236');rect(c.x-13,c.y-6,26,6,'#a17a4d')}else{rect(c.x-14,c.y-8,28,20,'#80552f');rect(c.x-14,c.y-8,28,6,'#c4934c');rect(c.x-2,c.y-4,5,10,'#f0d27c');}if(dist(player,c)<95)text(c.open?'Сундук открыт':'СУНДУК',c.x,c.y-17,9,'#fff0b7')}}
