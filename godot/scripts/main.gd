@@ -5,6 +5,7 @@ const ControlsScript = preload("res://scripts/virtual_controls.gd")
 const SAVE_PATH := "user://cat_kingdom.save"
 var player: KingdomPlayer
 var world: KingdomWorld
+var trader: AnimatedSprite2D
 var hp_label: Label
 var stamina_label: Label
 var resource_label: Label
@@ -39,6 +40,7 @@ func _ready() -> void:
 	player.attacked.connect(_on_attack)
 	player.gather_requested.connect(_on_gather_requested)
 	add_child(player)
+	_create_trader()
 	_build_hud()
 	_load_game()
 	_update_hud()
@@ -80,6 +82,13 @@ func _build_hud() -> void:
 	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
 	quest_button.pressed.connect(_claim_quests)
 	stack.add_child(quest_button)
+	var eat_button := Button.new()
+	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
+	eat_button.custom_minimum_size = Vector2(0, 28)
+	eat_button.add_theme_font_size_override("font_size", 10)
+	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
+	eat_button.pressed.connect(eat_berry)
+	stack.add_child(eat_button)
 	var help := Label.new()
 	help.text = "WASD / джойстик · F атака · E сбор · B костёр · U меч"
 	help.add_theme_font_size_override("font_size", 9)
@@ -92,6 +101,23 @@ func _build_hud() -> void:
 	layer.add_child(toast_label)
 	var controls := ControlsScript.new()
 	layer.add_child(controls)
+func _create_trader() -> void:
+	trader = AnimatedSprite2D.new()
+	trader.name = "TraderMars"
+	trader.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
+	trader.position = Vector2(920, 900)
+	trader.scale = Vector2(0.82, 0.82)
+	trader.modulate = Color("#e8bf83")
+	trader.z_index = 1
+	if trader.sprite_frames != null:
+		trader.play("idle")
+	add_child(trader)
+	var name_tag := Label.new()
+	name_tag.text = "МАРС · ТОРГОВЕЦ"
+	name_tag.position = trader.position + Vector2(-50, -42)
+	name_tag.add_theme_font_size_override("font_size", 10)
+	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
+	add_child(name_tag)
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#18372fe8")
@@ -143,6 +169,12 @@ func _update_clock() -> void:
 	var minute := total_minutes % 60
 	var sun := "☀" if hour >= 6 and hour < 19 else "☾"
 	clock_label.text = "%s День %d  ·  %02d:%02d" % [sun, game_day, hour, minute]
+	var tint := Color("#ffffff")
+	if hour >= 20 or hour < 5:
+		tint = Color("#8794c4")
+	elif hour >= 18:
+		tint = Color("#e9b18a")
+	world.modulate = tint
 func _on_attack() -> void:
 	var target_index := -1
 	var best_distance := 76.0
@@ -173,6 +205,17 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	if trader != null and player.position.distance_to(trader.position) < 76.0:
+		if berries > 0:
+			var sold := berries
+			coins += sold * 4
+			berries = 0
+			_show_toast("Марс купил ягоды: +%d монет" % (sold * 4))
+			_update_hud()
+			_save_game()
+		else:
+			_show_toast("Марс: принеси ягоды из леса — куплю по 4 монеты!")
+		return
 	for structure in world.structures:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
 			player.heal(30)
@@ -210,6 +253,18 @@ func _on_gather_requested() -> void:
 	if node.amount <= 0:
 		node.alive = false
 	world.queue_redraw()
+	_update_hud()
+	_save_game()
+func eat_berry() -> void:
+	if berries <= 0:
+		_show_toast("У тебя нет ягод")
+		return
+	if player.health >= player.MAX_HEALTH:
+		_show_toast("Здоровье уже полное")
+		return
+	berries -= 1
+	player.heal(25)
+	_show_toast("Съедена ягода: +25 здоровья")
 	_update_hud()
 	_save_game()
 func build_campfire() -> void:
