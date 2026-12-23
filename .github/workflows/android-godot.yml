@@ -1,0 +1,62 @@
+name: CAT KINGDOM Godot Android APK
+on:
+  push:
+    branches: [godot-rebuild]
+    paths:
+      - "godot/export_presets.cfg"
+      - ".github/workflows/android-godot.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android export dependencies
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+      - name: Configure debug signing and Godot Android paths
+        run: |
+          mkdir -p "$HOME/.android" "$HOME/.config/godot"
+          keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -validity 10000 -keyalg RSA -keysize 2048
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+      - name: Import Godot resources
+        run: godot --headless --editor --path godot --import
+      - name: Export ARM64 APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.home }}/.android/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: godot --headless --path godot --export-debug "Android ARM64 Debug" /tmp/CAT-KINGDOM-godot-debug.apk
+      - name: Verify APK package
+        run: |
+          test -s /tmp/CAT-KINGDOM-godot-debug.apk
+          unzip -t /tmp/CAT-KINGDOM-godot-debug.apk
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging /tmp/CAT-KINGDOM-godot-debug.apk | head -20
+          sha256sum /tmp/CAT-KINGDOM-godot-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAT-KINGDOM-GODOT-ANDROID-ARM64
+          path: /tmp/CAT-KINGDOM-godot-debug.apk
+          retention-days: 30
