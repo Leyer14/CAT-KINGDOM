@@ -53,3 +53,10 @@ The sources and license claims below were checked against their author pages. Th
 - Contents described by author: 32×32 and 64×64 cat animation sets (idle, walk, run, jump, attack) plus top-down walk and attack.
 - Required credit: Gray cat asset pack by skristi (https://opengameart.org/content/gray-cat-asset-pack), CC BY 4.0.
 - CI downloads the archive and keeps the attribution notice beside the unpacked files.
+
+## Kenney RPG Audio and Impact Sounds
+- Official sources: https://kenney.nl/assets/rpg-audio and https://kenney.nl/assets/impact-sounds
+- License: CC0 1.0; no attribution required.
+- Selected clips: chop, knifeSlice, handleCoins, metalClick, grass footsteps, wood impact, metal impact and punch impact.
+- Files are downloaded from the public mirror https://github.com/GeorgeQLe/assets-sfx-combat; original Kenney license notices are copied beside the audio files.
+- Planned use: movement, harvesting, combat, crafting and trading feedback.
