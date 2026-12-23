@@ -24,6 +24,14 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.get_node_or_null("HUD/MiniMap") != null, "forest and dungeon minimap is attached to HUD"):
 		return
+	if not _expect(game.pause_panel != null, "pause menu is available"):
+		return
+	game._toggle_pause()
+	if not _expect(get_tree().paused and game.pause_panel.visible, "pause menu pauses the world"):
+		return
+	game._toggle_pause()
+	if not _expect(not get_tree().paused and not game.pause_panel.visible, "resume returns to gameplay"):
+		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
