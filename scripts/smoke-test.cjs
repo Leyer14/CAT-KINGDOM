@@ -61,6 +61,7 @@ for (let i = 0; i < 8; i++) {
   if (next) next(16 * (i + 1));
 }
 assert.equal(typeof sandbox.saveGame, 'function');
+assert.match(script, /if\(daily\.day!==day\)daily=\{day,kills:0,claimed:false,fish:0,fishClaimed:false,cooked:0,cookedClaimed:false\}/);
 assert.equal(typeof sandbox.doAttack, 'function');
 assert.equal(typeof sandbox.doSkill, 'function');
 assert.equal(typeof sandbox.loadGame, 'function');
