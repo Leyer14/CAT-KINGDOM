@@ -447,6 +447,16 @@ function drawAmbient(){
  else if(hour>=17&&hour<20){tint=['#e17d61','#e17d61'];alpha=(hour-17)*.085}
  else if(dusk){tint=['#17264d','#17264d'];alpha=.24}
  if(tint){const g=ctx.createLinearGradient(0,0,0,sh);g.addColorStop(0,tint[0]);g.addColorStop(1,'#243b54');ctx.globalAlpha=clamp(alpha,0,.32);ctx.fillStyle=g;ctx.fillRect(0,0,sw,sh);ctx.globalAlpha=1}
+ // Warm local light from the hero and the abandoned camp keeps night scenes readable.
+ if(dusk){
+  const px=player.x-camera.x,py=player.y-camera.y,flicker=.9+.1*Math.sin(artClock/83);
+  const radius=Math.min(sw,sh)*.34*flicker;
+  const glow=ctx.createRadialGradient(px,py,4,px,py,radius);
+  glow.addColorStop(0,'rgba(255,211,137,.16)');glow.addColorStop(.28,'rgba(255,192,112,.08)');glow.addColorStop(1,'rgba(255,192,112,0)');
+  ctx.fillStyle=glow;ctx.fillRect(px-radius,py-radius,radius*2,radius*2);
+  const cx=590-camera.x,cy=1510-camera.y,cr= Math.min(sw,sh)*.29;
+  if(Math.abs(cx-px)<sw*.8&&Math.abs(cy-py)<sh*.8){const fire=ctx.createRadialGradient(cx,cy,2,cx,cy,cr);fire.addColorStop(0,'rgba(255,176,77,.22)');fire.addColorStop(.35,'rgba(255,137,55,.08)');fire.addColorStop(1,'rgba(255,137,55,0)');ctx.fillStyle=fire;ctx.fillRect(cx-cr,cy-cr,cr*2,cr*2)}
+ }
  // Stars emerge gradually after sunset, with a soft twinkle and fixed positions.
  if(dusk){
   for(let i=0;i<42;i++){const x=(i*197+31)%sw,y=(i*113+17)%Math.max(1,sh*.62),tw=.25+.55*(.5+.5*Math.sin(artClock/370+i*2.7));ctx.globalAlpha=tw*.72;circ(x,y,i%7===0?1.5:1,'#f6e8b9')}
