@@ -121,6 +121,7 @@ func _build_hud() -> void:
 	var controls := ControlsScript.new()
 	layer.add_child(controls)
 	var mini_map := MiniMapScript.new()
+	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
 func _setup_audio() -> void:
 	sfx_player = AudioStreamPlayer.new()
