@@ -58,6 +58,18 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
 		return
+	var stamina_before_dodge: float = game.player.stamina
+	var health_before_dodge: int = game.player.health
+	game.player.do_dodge()
+	if not _expect(game.player.stamina == stamina_before_dodge - 18.0 and game.player.invulnerable_timer > 0.0, "dodge spends stamina and grants brief invulnerability"):
+		return
+	game.world.enemies.append({"position": game.player.position + Vector2(0, 20), "kind": "slime", "hp": 42, "max_hp": 42, "alive": true, "respawn": 0.0})
+	game._update_enemies(0.1)
+	if not _expect(game.player.health == health_before_dodge, "dodge prevents contact damage"):
+		return
+	game.player.dodge_timer = 0.0
+	game.player.invulnerable_timer = 0.0
+	game.player.dodge_cooldown = 0.0
 	game.player.position = game.world.FOREST_PORTAL
 	game.player.gather()
 	if not _expect(game.player.in_dungeon and game.player.position.x > 3200, "forest portal enters the dungeon"):
