@@ -171,4 +171,6 @@ func _run_tests() -> void:
 	if not _expect(game.hunt_claimed and game.gather_claimed, "quest claims persist"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
+	game.queue_free()
+	await process_frame
 	quit(0)
