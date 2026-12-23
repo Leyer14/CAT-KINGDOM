@@ -224,9 +224,11 @@ func _on_attack() -> void:
 			enemy.alive = false
 			enemy.respawn = 24.0
 			kills += 1
-			xp += 18
-			coins += 4 if enemy.kind == "slime" else 7
-			_show_toast("Победа! +18 опыта и монеты")
+			var xp_reward := 100 if enemy.kind == "boss" else 18
+			var coin_reward := 25 if enemy.kind == "boss" else (4 if enemy.kind == "slime" else 7)
+			xp += xp_reward
+			coins += coin_reward
+			_show_toast("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты")
 		else:
 			_show_toast("Попадание!")
 		world.queue_redraw()
@@ -360,8 +362,9 @@ func _update_enemies(delta: float) -> void:
 			world.queue_redraw()
 		elif distance <= 34.0 and enemy_hit_cooldown <= 0.0:
 			enemy_hit_cooldown = 1.1
-			player.take_damage(7)
-			_show_toast("Враг ранил тебя!")
+			var damage := 15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7)
+			player.take_damage(damage)
+			_show_toast("Лесной страж наносит тяжёлый удар!" if enemy.kind == "boss" else "Враг ранил тебя!")
 			if player.health <= 0:
 				player.health = 60
 				player.health_changed.emit(player.health)
