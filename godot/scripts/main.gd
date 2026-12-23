@@ -31,6 +31,9 @@ var xp := 0
 var weapon_level := 1
 var hunt_claimed := false
 var gather_claimed := false
+var crystals_gathered_total := 0
+var herbs_gathered_total := 0
+var rare_quest_claimed := false
 var story_stage := 0
 var boss_defeated := false
 var game_day := 1
@@ -421,10 +424,12 @@ func _on_gather_requested() -> void:
 			_show_toast("Получены: ягоды")
 		"herb":
 			berries += 1
+			herbs_gathered_total += 1
 			xp += 3
 			_play_sfx("handleCoins.ogg")
 			_show_toast("Собрана целебная трава: +3 опыта")
 		"crystal":
+			crystals_gathered_total += 1
 			coins += 6
 			xp += 8
 			_play_sfx("metalClick.ogg")
@@ -489,6 +494,12 @@ func _claim_quests() -> void:
 		xp += 30
 		coins_awarded += 25
 		reward_count += 1
+	if crystals_gathered_total >= 3 and herbs_gathered_total >= 5 and not rare_quest_claimed:
+		rare_quest_claimed = true
+		coins += 80
+		xp += 120
+		coins_awarded += 80
+		reward_count += 1
 	if reward_count > 0:
 		_show_toast("Награды получены! +%d монет" % coins_awarded)
 	else:
@@ -529,8 +540,9 @@ func _update_hud(_value = null) -> void:
 	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
+	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
-	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s" % [story_text, hunt_status, wood_status]
+	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
@@ -547,6 +559,9 @@ func _save_game() -> void:
 	cfg.set_value("progress", "weapon_level", weapon_level)
 	cfg.set_value("progress", "hunt_claimed", hunt_claimed)
 	cfg.set_value("progress", "gather_claimed", gather_claimed)
+	cfg.set_value("progress", "crystals_gathered_total", crystals_gathered_total)
+	cfg.set_value("progress", "herbs_gathered_total", herbs_gathered_total)
+	cfg.set_value("progress", "rare_quest_claimed", rare_quest_claimed)
 	cfg.set_value("progress", "story_stage", story_stage)
 	cfg.set_value("progress", "boss_defeated", boss_defeated)
 	cfg.set_value("progress", "sound_enabled", sound_enabled)
@@ -574,6 +589,9 @@ func _load_game() -> void:
 	weapon_level = int(cfg.get_value("progress", "weapon_level", 1))
 	hunt_claimed = bool(cfg.get_value("progress", "hunt_claimed", false))
 	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
+	crystals_gathered_total = int(cfg.get_value("progress", "crystals_gathered_total", 0))
+	herbs_gathered_total = int(cfg.get_value("progress", "herbs_gathered_total", 0))
+	rare_quest_claimed = bool(cfg.get_value("progress", "rare_quest_claimed", false))
 	story_stage = int(cfg.get_value("progress", "story_stage", 0))
 	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
 	sound_enabled = bool(cfg.get_value("progress", "sound_enabled", true))
