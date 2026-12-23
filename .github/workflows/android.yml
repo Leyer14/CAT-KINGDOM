@@ -18,6 +18,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Validate game JavaScript and sprite atlas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          import xml.etree.ElementTree as ET
+          html = Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          if len(scripts) != 1:
+              raise SystemExit(f'Expected one game script, found {len(scripts)}')
+          Path('/tmp/cat-kingdom-game.js').write_text(scripts[0], encoding='utf-8')
+          subprocess.run(['node', '--check', '/tmp/cat-kingdom-game.js'], check=True)
+          ET.parse('app/src/main/assets/sprites.svg')
+          print('Game JavaScript syntax and SVG atlas: OK')
+          PY
       - name: Build debug APK
         run: |
           for attempt in 1 2 3; do
