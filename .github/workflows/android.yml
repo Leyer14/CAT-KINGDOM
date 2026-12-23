@@ -34,6 +34,8 @@ jobs:
           ET.parse('app/src/main/assets/sprites.svg')
           print('Game JavaScript syntax and SVG atlas: OK')
           PY
+      - name: Run headless runtime smoke test
+        run: node scripts/smoke-test.cjs
       - name: Build debug APK
         run: |
           for attempt in 1 2 3; do
