@@ -1,64 +1,90 @@
 extends SceneTree
 
+func _expect(condition: bool, message: String) -> bool:
+	if not condition:
+		printerr("TEST FAILED: " + message)
+		quit(1)
+		return false
+	print("TEST OK: " + message)
+	return true
+
 func _initialize() -> void:
 	call_deferred("_run_tests")
 
 func _run_tests() -> void:
 	var packed := load("res://scenes/main.tscn") as PackedScene
-	assert(packed != null, "Main scene must load")
+	if not _expect(packed != null, "main scene loads"):
+		return
 	var game := packed.instantiate()
 	root.add_child(game)
 	await process_frame
-	assert(game.world.map_loaded, "Kenney Tiled sample map must be loaded")
-	assert(game.world.original_atlas != null, "Original enemy and prop atlas must load")
-	assert(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "Procedural Kenney forest layer must exist")
-	assert(load("res://assets/audio/kenney/chop.ogg") != null, "CC0 harvesting sound must load")
-	assert(load("res://assets/audio/kenney/footstep_grass_000.ogg") != null, "CC0 grass footsteps must load")
+	if not _expect(game.world.map_loaded, "Kenney Tiled map loads"):
+		return
+	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
+		return
+	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
+		return
+	if not _expect(load("res://assets/audio/kenney/chop.ogg") != null, "harvesting audio loads"):
+		return
+	if not _expect(load("res://assets/audio/kenney/footstep_grass_000.ogg") != null, "grass footsteps load"):
+		return
 	var boss_found := false
 	for enemy in game.world.enemies:
 		if enemy.kind == "boss":
 			boss_found = true
-	assert(boss_found, "Forest guardian boss must be present in the world")
-	assert(game.player.hero_sprite != null, "Animated cat hero must load")
-	assert(game.player.hero_sprite.sprite_frames.has_animation("walk_1"), "Cat walk animation must be registered")
-	assert(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "Cat attack animation must be registered")
-	assert(game.trader != null and game.trader.sprite_frames != null, "Village trader NPC must be present")
+	if not _expect(boss_found, "forest guardian boss is present"):
+		return
+	if not _expect(game.player.hero_sprite != null, "animated cat hero loads"):
+		return
+	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("walk_1"), "cat walk animation is registered"):
+		return
+	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "cat attack animation is registered"):
+		return
+	if not _expect(game.trader != null and game.trader.sprite_frames != null, "village trader NPC is present"):
+		return
 	game.berries = 2
 	game.player.health = 50
 	game.eat_berry()
-	assert(game.player.health == 75 and game.berries == 1, "Berries must heal the player")
+	if not _expect(game.player.health == 75 and game.berries == 1, "berries heal the player"):
+		return
 	var initial_stamina: float = game.player.stamina
 	game.world.resources.append({"position": game.player.position + Vector2(24, 0), "kind": "tree", "amount": 1, "alive": true})
 	game.player.gather()
-	assert(game.wood == 1, "Gather action must award wood")
-	assert(game.wood_gathered_total == 1, "Cumulative wood quest progress must increase")
-	assert(game.player.stamina < initial_stamina, "Gather action must spend stamina")
+	if not _expect(game.wood == 1 and game.wood_gathered_total == 1, "gathering awards wood and quest progress"):
+		return
+	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
+		return
 	game.player.facing = Vector2.DOWN
 	game.world.enemies.append({"position": game.player.position + Vector2(0, 40), "kind": "slime", "hp": 28, "max_hp": 28, "alive": true, "respawn": 0.0})
 	game.player.do_attack()
-	assert(game.kills == 1, "Attack must defeat a nearby enemy")
-	assert(game.coins >= 4, "Enemy defeat must award coins")
+	if not _expect(game.kills == 1 and game.coins >= 4, "combat defeats enemy and awards currency"):
+		return
 	game.player.position = game.trader.position
 	game.berries = 2
 	var coins_before_trade: int = game.coins
 	game.player.gather()
-	assert(game.berries == 0 and game.coins == coins_before_trade + 8, "Trader must buy gathered berries")
+	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 8, "trader buys berries"):
+		return
 	game.wood = 5
 	game.stone = 3
 	game.build_campfire()
-	assert(game.world.structures.size() == 1, "Campfire crafting must create a world structure")
+	if not _expect(game.world.structures.size() == 1, "campfire crafting creates a structure"):
+		return
 	game.player.health = 50
 	game.player.position = game.world.structures[0].position
 	game.player.gather()
-	assert(game.player.health == 80, "Campfire interaction must heal the player")
+	if not _expect(game.player.health == 80, "campfire restores health"):
+		return
 	game.wood = 8
 	game.stone = 6
 	game.upgrade_weapon()
-	assert(game.weapon_level == 2, "Weapon upgrade must increase its level")
+	if not _expect(game.weapon_level == 2, "weapon upgrade increases level"):
+		return
 	game.kills = 5
 	game.wood_gathered_total = 10
 	game._claim_quests()
-	assert(game.hunt_claimed and game.gather_claimed, "Completed quests must be claimable")
+	if not _expect(game.hunt_claimed and game.gather_claimed, "completed quests can be claimed"):
+		return
 	game.wood = 17
 	game._save_game()
 	game.wood = 0
@@ -67,9 +93,13 @@ func _run_tests() -> void:
 	game.hunt_claimed = false
 	game.gather_claimed = false
 	game._load_game()
-	assert(game.wood == 17, "Inventory must persist across save/load")
-	assert(game.weapon_level == 2, "Weapon upgrades must persist across save/load")
-	assert(game.world.structures.size() == 1, "Built campfires must persist across save/load")
-	assert(game.hunt_claimed and game.gather_claimed, "Quest claims must persist across save/load")
-	print("CAT KINGDOM: map, forest, animated cat, enemy atlas, audio, gathering, combat, crafting, quests and persistence OK")
+	if not _expect(game.wood == 17, "inventory persists across save/load"):
+		return
+	if not _expect(game.weapon_level == 2, "weapon upgrade persists"):
+		return
+	if not _expect(game.world.structures.size() == 1, "built campfire persists"):
+		return
+	if not _expect(game.hunt_claimed and game.gather_claimed, "quest claims persist"):
+		return
+	print("CAT KINGDOM: all gameplay smoke tests passed")
 	quit(0)
