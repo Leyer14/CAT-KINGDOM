@@ -1,16 +1,33 @@
-# CAT KINGDOM — Godot rebuild
+# CAT KINGDOM — native Godot rebuild
 
-Parallel Godot 4 rebuild. The existing Android WebView game remains untouched on the main branch and in the legacy app/ folder.
+This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView game remains untouched on the main branch; this project is developed on the godot-rebuild branch.
 
-## Foundation in this branch
-- Native Godot 4 project configured for the mobile GL Compatibility renderer.
-- Separate world, player and virtual-control scripts.
-- Camera-following CharacterBody2D player, keyboard input, touch joystick and action buttons.
-- Deterministic forest layout, village clearing, river and placeholder cat adventurer.
-- Asset provenance and license ledger in assets/ASSET_SOURCES.md.
+## Current playable foundation
 
-## Open
-Open this folder in Godot 4.4+ using project.godot. Main scene: scenes/main.tscn.
+- Godot 4.4.1, mobile GL Compatibility renderer, landscape Android layout.
+- Kenney Roguelike/RPG 16×16 atlas (CC0) and a converted 100×100 Tiled sample map.
+- A generated forest canopy and flower scatter layered over the imported tilemap.
+- Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
+- Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
+- Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
+- Touch joystick and four mobile action buttons; keyboard controls for desktop.
+- Combat, enemy pursuit/respawn, boss encounter, resource gathering, berry healing, village trader, campfire building/healing, weapon upgrades, hunt and gathering quests, day/night tint and persistent saves.
+- In-game credits dialog and asset/license ledger at assets/ASSET_SOURCES.md.
 
-## Important
-The procedural art is a temporary integration harness, not the finished art direction. External CC0 archives are documented but are not yet checked into this repository. Do not call this build a finished game until the licensed atlases, maps, character animation sets, combat, NPC/quest systems, persistence, audio and Android export have been integrated and tested.
+## Open in Godot
+
+Open this directory in Godot 4.4.1 or newer. Main scene: scenes/main.tscn.
+
+## Automated checks
+
+The Godot workflow imports the project, parses all scripts, runs gameplay smoke tests (map, atlas, animations, audio, gathering, combat, trader, crafting, quests and save/load), then launches the scene headlessly.
+
+The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI debug keystore; this is not a Play Store release signature.
+
+## Current limitations — not release-ready yet
+
+- The imported sample map is one starting region; a larger hand-authored world, additional biomes and dungeon areas remain to be built.
+- Collision against map walls, buildings and water needs a proper pass.
+- Enemy AI, hit reactions, boss attack patterns, NPC dialogue and the full story questline need expansion.
+- No physical Android device compatibility/performance test has been completed.
+- The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
