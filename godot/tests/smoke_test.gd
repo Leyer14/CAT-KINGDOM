@@ -22,6 +22,8 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
+	if not _expect(game.get_node_or_null("HUD/MiniMap") != null, "forest and dungeon minimap is attached to HUD"):
+		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
