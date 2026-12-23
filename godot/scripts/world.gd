@@ -2,7 +2,7 @@ extends Node2D
 class_name KingdomWorld
 const WORLD_SIZE := Vector2(6400, 3200)
 const FOREST_PORTAL := Vector2(3100, 500)
-const DUNGEON_PORTAL := Vector2(3430, 500)
+const DUNGEON_PORTAL := Vector2(3480, 500)
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 var resources: Array[Dictionary] = []
@@ -61,6 +61,7 @@ func _build_kenney_map() -> void:
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	map_loaded = true
 	_populate_forest()
+	_add_forest_obstacles()
 func _populate_forest() -> void:
 	if atlas_tile_set == null:
 		return
@@ -132,6 +133,43 @@ func _build_dungeon_map() -> void:
 			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	dungeon_loaded = true
+	_add_dungeon_walls()
+func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.name = obstacle_name
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var collision := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = dimensions
+	collision.shape = rectangle
+	collision.position = position + dimensions * 0.5
+	body.add_child(collision)
+	add_child(body)
+func _add_forest_obstacles() -> void:
+	var lake := StaticBody2D.new()
+	lake.name = "LakeCollision"
+	lake.collision_layer = 1
+	lake.collision_mask = 0
+	var water_shape := CollisionPolygon2D.new()
+	water_shape.polygon = PackedVector2Array([
+		Vector2(1088, 640), Vector2(1280, 640), Vector2(1376, 704),
+		Vector2(1440, 800), Vector2(1408, 960), Vector2(1312, 1056),
+		Vector2(1152, 1088), Vector2(1024, 1024), Vector2(960, 896), Vector2(960, 768)
+	])
+	lake.add_child(water_shape)
+	add_child(lake)
+	_add_rect_obstacle("VillageHouseWest", Vector2(544, 960), Vector2(224, 256))
+	_add_rect_obstacle("VillageHouseSouth", Vector2(832, 960), Vector2(192, 256))
+	_add_rect_obstacle("VillageHouseNorth", Vector2(1120, 480), Vector2(256, 288))
+	_add_rect_obstacle("VillageHouseEast", Vector2(1536, 480), Vector2(256, 416))
+	_add_rect_obstacle("FarmFenceNorth", Vector2(1408, 960), Vector2(512, 24))
+	_add_rect_obstacle("FarmFenceSouth", Vector2(1408, 1248), Vector2(512, 24))
+func _add_dungeon_walls() -> void:
+	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
+	_add_rect_obstacle("DungeonWallSouth", Vector2(3424, 748), Vector2(672, 20))
+	_add_rect_obstacle("DungeonWallWest", Vector2(3424, 256), Vector2(20, 512))
+	_add_rect_obstacle("DungeonWallEast", Vector2(4076, 256), Vector2(20, 512))
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
