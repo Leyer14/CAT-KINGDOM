@@ -77,14 +77,14 @@ func _populate_forest() -> void:
 		if too_close:
 			continue
 		occupied.append(cell)
-		var tree_column := [13, 14, 15][rng.randi_range(0, 2)]
+		var tree_column: int = [13, 14, 15][rng.randi_range(0, 2)]
 		forest.set_cell(cell + Vector2i(0, -1), 0, Vector2i(tree_column, 9))
 		forest.set_cell(cell, 0, Vector2i(tree_column, 10))
 	for i in range(180):
 		var cell := Vector2i(rng.randi_range(4, 97), rng.randi_range(4, 97))
 		if Rect2i(0, 0, 62, 62).has_point(cell):
 			continue
-		var flower_row := [9, 10, 11][rng.randi_range(0, 2)]
+		var flower_row: int = [9, 10, 11][rng.randi_range(0, 2)]
 		forest.set_cell(cell, 0, Vector2i(0, flower_row))
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
