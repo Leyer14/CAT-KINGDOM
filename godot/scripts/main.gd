@@ -253,12 +253,14 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
-	var portal_position: Vector2 = world.FOREST_PORTAL if player.position.x < 3200.0 else world.DUNGEON_PORTAL
+	var portal_position: Vector2 = world.FOREST_PORTAL if not player.in_dungeon else world.DUNGEON_PORTAL
 	if player.position.distance_to(portal_position) < 110.0:
-		if player.position.x < 3200.0:
+		if not player.in_dungeon:
+			player.in_dungeon = true
 			player.position = world.DUNGEON_PORTAL + Vector2(90, 0)
 			_show_toast("Ты вошёл в древние руины. Лесной страж где-то здесь!")
 		else:
+			player.in_dungeon = false
 			player.position = world.FOREST_PORTAL + Vector2(-70, 0)
 			_show_toast("Ты вернулся в лесную деревню")
 		_save_game()
@@ -437,6 +439,7 @@ func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
+	cfg.set_value("player", "in_dungeon", player.in_dungeon)
 	cfg.set_value("inventory", "wood", wood)
 	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
 	cfg.set_value("inventory", "stone", stone)
@@ -462,6 +465,7 @@ func _load_game() -> void:
 		return
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
+	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
 	wood = int(cfg.get_value("inventory", "wood", 0))
 	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
 	stone = int(cfg.get_value("inventory", "stone", 0))
