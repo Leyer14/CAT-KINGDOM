@@ -111,6 +111,7 @@ func _run_tests() -> void:
 	if not _expect(game.world.structures.size() == 1, "campfire crafting creates a structure"):
 		return
 	game.player.health = 50
+	game.player.stamina = 100
 	game.player.position = game.world.structures[0].position
 	game.player.gather()
 	if not _expect(game.player.health == 80, "campfire restores health"):
