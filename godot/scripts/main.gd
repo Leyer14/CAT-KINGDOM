@@ -422,7 +422,7 @@ func _update_hud(_value = null) -> void:
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража на востоке" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
-	quest_label.text = "СЮЖЕТ: %s\\nОхота %s  ·  Древесина %s" % [story_text, hunt_status, wood_status]
+	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s" % [story_text, hunt_status, wood_status]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
