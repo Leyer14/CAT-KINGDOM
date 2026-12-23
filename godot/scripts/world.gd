@@ -1,17 +1,21 @@
 extends Node2D
 class_name KingdomWorld
-const WORLD_SIZE := Vector2(3200, 3200)
+const WORLD_SIZE := Vector2(6400, 3200)
+const FOREST_PORTAL := Vector2(3100, 500)
+const DUNGEON_PORTAL := Vector2(3430, 500)
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 var resources: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var structures: Array[Dictionary] = []
 var map_loaded := false
+var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
 	_build_kenney_map()
+	_build_dungeon_map()
 	_generate_world_entities()
 	queue_redraw()
 func _build_kenney_map() -> void:
@@ -89,6 +93,44 @@ func _populate_forest() -> void:
 			continue
 		var flower_row: int = [9, 10, 11][rng.randi_range(0, 2)]
 		forest.set_cell(cell, 0, Vector2i(0, flower_row))
+func _build_dungeon_map() -> void:
+	if atlas_tile_set == null:
+		return
+	var map_file := FileAccess.open("res://assets/vendor/kenney/sample_indoor.json", FileAccess.READ)
+	if map_file == null:
+		push_warning("Kenney indoor map not found.")
+		return
+	var parsed: Variant = JSON.parse_string(map_file.get_as_text())
+	if not parsed is Dictionary:
+		push_error("Kenney indoor map JSON is invalid.")
+		return
+	var backdrop := Polygon2D.new()
+	backdrop.name = "Dungeon_Backdrop"
+	backdrop.position = Vector2(3200, 0)
+	backdrop.polygon = PackedVector2Array([Vector2.ZERO, Vector2(3200, 0), Vector2(3200, 3200), Vector2(0, 3200)])
+	backdrop.color = Color("#202b2d")
+	backdrop.z_index = -20
+	add_child(backdrop)
+	var map_width: int = int(parsed.width)
+	var layers: Array = parsed.layers
+	for layer_index in range(layers.size()):
+		var layer_info: Dictionary = layers[layer_index]
+		var map_layer := TileMapLayer.new()
+		map_layer.name = "Dungeon_" + String(layer_info.name).replace("/", "_")
+		map_layer.tile_set = atlas_tile_set
+		map_layer.position = Vector2(3200, 0)
+		map_layer.scale = Vector2(2, 2)
+		map_layer.z_index = -10 + layer_index
+		add_child(map_layer)
+		var cells: Array = layer_info.data
+		for i in range(cells.size()):
+			var gid := int(cells[i])
+			if gid <= 0:
+				continue
+			var atlas_index := gid - 1
+			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
+			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
+	dungeon_loaded = true
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
@@ -105,7 +147,7 @@ func _generate_world_entities() -> void:
 		var kind: String = ["slime", "boar", "wolf", "wraith"][i % 4]
 		var hp := 42 if kind == "slime" else 65
 		enemies.append({"position": p, "kind": kind, "hp": hp, "max_hp": hp, "alive": true, "respawn": 0.0})
-	enemies.append({"position": Vector2(2860, 2860), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
+	enemies.append({"position": Vector2(4000, 500), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
@@ -120,6 +162,8 @@ func _process(delta: float) -> void:
 	if changed:
 		queue_redraw()
 func _draw() -> void:
+	_draw_portal(FOREST_PORTAL)
+	_draw_portal(DUNGEON_PORTAL)
 	for structure in structures:
 		_draw_structure(structure)
 	for node in resources:
@@ -128,6 +172,11 @@ func _draw() -> void:
 	for enemy in enemies:
 		if enemy.alive:
 			_draw_enemy(enemy)
+func _draw_portal(p: Vector2) -> void:
+	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
+	draw_arc(p, 30, 0.0, TAU, 48, Color("#a88be8"), 4.0)
+	if original_atlas != null:
+		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(24, 30), Vector2(48, 48)), Rect2(64, 192, 64, 64))
 func _draw_structure(structure: Dictionary) -> void:
 	if structure.kind != "campfire":
 		return
