@@ -105,8 +105,8 @@ func _physics_process(delta: float) -> void:
 		velocity = direction.normalized() * SPEED
 	move_and_slide()
 	if in_dungeon:
-		position.x = clampf(position.x, 3420, 4100)
-		position.y = clampf(position.y, 240, 780)
+		position.x = clampf(position.x, 3450, 4070)
+		position.y = clampf(position.y, 280, 744)
 	else:
 		position.x = clampf(position.x, 20, 3180)
 		position.y = clampf(position.y, 20, 3180)
