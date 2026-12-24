@@ -1,0 +1,84 @@
+{
+  "crops": [
+    {
+      "id": "turnip",
+      "label": "Репа",
+      "grow_days": 2,
+      "sell_price": 14,
+      "seed_price": 5,
+      "initial_seeds": 8,
+      "color": "#E8E1D3",
+      "short": "РЕПА"
+    },
+    {
+      "id": "carrot",
+      "label": "Морковь",
+      "grow_days": 3,
+      "sell_price": 22,
+      "seed_price": 8,
+      "initial_seeds": 4,
+      "color": "#ED9347",
+      "short": "МОРК"
+    },
+    {
+      "id": "moonberry",
+      "label": "Лунная ягода",
+      "grow_days": 4,
+      "sell_price": 38,
+      "seed_price": 14,
+      "initial_seeds": 2,
+      "color": "#9C8EE8",
+      "short": "ЛУНА"
+    },
+    {
+      "id": "potato",
+      "label": "Картофель",
+      "grow_days": 3,
+      "sell_price": 20,
+      "seed_price": 7,
+      "initial_seeds": 2,
+      "color": "#C7A66B",
+      "short": "КАРТОФ"
+    },
+    {
+      "id": "corn",
+      "label": "Кукуруза",
+      "grow_days": 4,
+      "sell_price": 30,
+      "seed_price": 11,
+      "initial_seeds": 1,
+      "color": "#F0C94E",
+      "short": "КУКУРУЗ"
+    },
+    {
+      "id": "strawberry",
+      "label": "Клубника",
+      "grow_days": 5,
+      "sell_price": 44,
+      "seed_price": 17,
+      "initial_seeds": 1,
+      "color": "#D95B68",
+      "short": "КЛУБН"
+    },
+    {
+      "id": "pumpkin",
+      "label": "Тыква",
+      "grow_days": 6,
+      "sell_price": 60,
+      "seed_price": 24,
+      "initial_seeds": 1,
+      "color": "#E8893D",
+      "short": "ТЫКВА"
+    },
+    {
+      "id": "sunflower",
+      "label": "Подсолнух",
+      "grow_days": 5,
+      "sell_price": 48,
+      "seed_price": 19,
+      "initial_seeds": 1,
+      "color": "#F0D36B",
+      "short": "СОЛНЦЕ"
+    }
+  ]
+}
