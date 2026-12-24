@@ -178,11 +178,19 @@ func do_attack() -> void:
 			hero_sprite.play(attack_name)
 	queue_redraw()
 func gather() -> void:
-	if stamina < 8.0:
-		return
-	stamina -= 8.0
-	stamina_changed.emit(stamina)
+	# Interaction is free until the game confirms that a resource was harvested.
+	# This keeps doors, NPCs, fishing and farm actions usable at low stamina.
 	gather_requested.emit()
+
+func spend_stamina(amount: float) -> bool:
+	if amount <= 0.0:
+		return true
+	if stamina < amount:
+		return false
+	stamina = maxf(0.0, stamina - amount)
+	stamina_changed.emit(stamina)
+	queue_redraw()
+	return true
 func take_damage(amount: int) -> void:
 	health = maxi(0, health - amount)
 	health_changed.emit(health)
