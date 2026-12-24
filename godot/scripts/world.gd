@@ -453,7 +453,7 @@ func _draw_structure(structure: Dictionary) -> void:
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
 func _draw_resource(node: Dictionary, resource_index: int = -1) -> void:
 	var p: Vector2 = node.position
-	var is_tree := node.kind == "tree"
+	var is_tree: bool = String(node.get("kind", "")) == "tree"
 	var hit_flash := float(node.get("hit_flash", 0.0))
 	# Ground shadows make every harvestable object read clearly against the grass.
 	draw_circle(p + Vector2(0, 13), 19.0 if is_tree else 13.0, Color(0.08, 0.15, 0.10, 0.30))
