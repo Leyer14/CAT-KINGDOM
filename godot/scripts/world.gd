@@ -24,6 +24,7 @@ var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
 var show_collision_debug := false
 var highlighted_resource_index := -1
+var exterior_doors: Array[Dictionary] = []
 var built_collision_bodies: Array[StaticBody2D] = []
 var built_collision_rects: Array[Rect2] = []
 var debug_collision_rects: Array[Rect2] = []
@@ -358,11 +359,45 @@ func _add_forest_obstacles() -> void:
 	lake.add_child(water_shape)
 	add_child(lake)
 	debug_collision_polygons.append(lake_polygon)
-	# Only the lower wall/base of each visible village building blocks movement.
-	# The roof and yard stay walkable, so no oversized invisible rectangles remain.
-	_add_rect_obstacle("VillageHouseEastBase", Vector2(800, 1088), Vector2(128, 64))
-	_add_rect_obstacle("VillageHouseSouthBase", Vector2(1056, 1120), Vector2(96, 64))
-	_add_rect_obstacle("VillageHouseNorthBase", Vector2(1632, 896), Vector2(96, 64))
+	# House bases are segmented around visible door openings. The floor inside
+	# each footprint remains accessible; door triggers are handled by main.gd.
+	# Player home, west porch.
+	_add_rect_obstacle("PlayerHomeNorthWall", Vector2(800, 1088), Vector2(128, 12))
+	_add_rect_obstacle("PlayerHomeWestWall", Vector2(800, 1100), Vector2(12, 40))
+	_add_rect_obstacle("PlayerHomeEastWall", Vector2(916, 1100), Vector2(12, 40))
+	_add_rect_obstacle("PlayerHomeSouthWallLeft", Vector2(800, 1140), Vector2(40, 12))
+	_add_rect_obstacle("PlayerHomeSouthWallRight", Vector2(888, 1140), Vector2(40, 12))
+	# Village tavern.
+	_add_rect_obstacle("TavernNorthWall", Vector2(1056, 1120), Vector2(96, 12))
+	_add_rect_obstacle("TavernWestWall", Vector2(1056, 1132), Vector2(12, 40))
+	_add_rect_obstacle("TavernEastWall", Vector2(1140, 1132), Vector2(12, 40))
+	_add_rect_obstacle("TavernSouthWallLeft", Vector2(1056, 1172), Vector2(28, 12))
+	_add_rect_obstacle("TavernSouthWallRight", Vector2(1124, 1172), Vector2(28, 12))
+	# Bruno's forge.
+	_add_rect_obstacle("SmithyNorthWall", Vector2(1632, 896), Vector2(96, 12))
+	_add_rect_obstacle("SmithyWestWall", Vector2(1632, 908), Vector2(12, 40))
+	_add_rect_obstacle("SmithyEastWall", Vector2(1716, 908), Vector2(12, 40))
+	_add_rect_obstacle("SmithySouthWallLeft", Vector2(1632, 948), Vector2(28, 12))
+	_add_rect_obstacle("SmithySouthWallRight", Vector2(1700, 948), Vector2(28, 12))
+func set_exterior_doors(doors: Array) -> void:
+	exterior_doors.clear()
+	for value in doors:
+		if value is Dictionary and value.has("id") and value.has("position"):
+			exterior_doors.append(value.duplicate(true))
+	queue_redraw()
+
+func set_exterior_enabled(enabled: bool) -> void:
+	# Hiding a Node2D does not disable StaticBody2D collision. Disable the
+	# complete exterior collision tree before moving the hero into a room.
+	_set_collision_tree_enabled(self, enabled)
+	visible = enabled
+
+func _set_collision_tree_enabled(node: Node, enabled: bool) -> void:
+	for child in node.get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.set_deferred("disabled", not enabled)
+		_set_collision_tree_enabled(child, enabled)
+
 func _add_dungeon_walls() -> void:
 	# Floor 1: the east wall has an intentional central doorway into the mine passage.
 	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
@@ -512,6 +547,7 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font, center + Vector2(-72, 0), biome.name, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, biome.accent)
 	_draw_portal(FOREST_PORTAL)
 	_draw_portal(DUNGEON_PORTAL)
+	_draw_exterior_doors()
 	for structure in structures:
 		_draw_structure(structure)
 	for resource_index in range(resources.size()):
@@ -567,6 +603,25 @@ func _draw_dungeon_frame() -> void:
 	_draw_portal(MINE_FLOOR_2_ENTRANCE)
 	_draw_portal(MINE_FLOOR_1_RETURN)
 
+
+func _draw_exterior_doors() -> void:
+	for door in exterior_doors:
+		var raw_position: Variant = door.get("position", [0, 0])
+		if not raw_position is Array or raw_position.size() < 2:
+			continue
+		var p := Vector2(float(raw_position[0]), float(raw_position[1]))
+		# A compact, warm timber doorway with a readable frame and threshold.
+		draw_rect(Rect2(p + Vector2(-19, -36), Vector2(38, 38)), Color("#26352F"))
+		draw_rect(Rect2(p + Vector2(-15, -33), Vector2(30, 34)), Color("#A8794F"))
+		draw_rect(Rect2(p + Vector2(-11, -29), Vector2(22, 30)), Color("#704B35"))
+		draw_rect(Rect2(p + Vector2(-8, -26), Vector2(16, 25)), Color("#B77C4E"))
+		draw_rect(Rect2(p + Vector2(-8, -15), Vector2(16, 2)), Color("#815536"))
+		draw_rect(Rect2(p + Vector2(-8, -4), Vector2(16, 2)), Color("#815536"))
+		draw_rect(Rect2(p + Vector2(5, -18), Vector2(3, 3)), Color("#E3C88E"))
+		draw_rect(Rect2(p + Vector2(-22, 1), Vector2(44, 5)), Color("#8F6D4B"))
+		draw_rect(Rect2(p + Vector2(-18, 2), Vector2(36, 1)), Color("#D6B47A"))
+		var label := String(door.get("id", "")).to_upper()
+		draw_string(ThemeDB.fallback_font, p + Vector2(-27, -42), label, HORIZONTAL_ALIGNMENT_CENTER, 54, 8, Color("#F3D69A"))
 
 func _draw_portal(p: Vector2) -> void:
 	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
