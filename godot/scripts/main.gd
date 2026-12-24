@@ -254,9 +254,9 @@ func _build_hud() -> void:
 	var farm_row := HBoxContainer.new()
 	farm_row.add_theme_constant_override("separation", 4)
 	action_stack.add_child(farm_row)
-	var crop_ids := farm.get_crop_ids()
+	var crop_ids: Array[String] = farm.get_crop_ids()
 	for seed_index in range(mini(8, crop_ids.size())):
-		var seed_id := crop_ids[seed_index]
+		var seed_id: String = crop_ids[seed_index]
 		var short_name := String(farm.CROP_DATA[seed_id].get("short", seed_id.to_upper()))
 		var seed_button := Button.new()
 		seed_button.text = "%d · %s" % [seed_index + 1, short_name]
@@ -1321,7 +1321,7 @@ func _select_seed(seed_id: String) -> void:
 	_update_hud()
 
 func _select_seed_by_index(index: int) -> void:
-	var crop_ids := farm.get_crop_ids()
+	var crop_ids: Array[String] = farm.get_crop_ids()
 	if index >= 0 and index < crop_ids.size():
 		_select_seed(crop_ids[index])
 
