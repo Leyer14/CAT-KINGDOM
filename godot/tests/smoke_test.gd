@@ -513,6 +513,17 @@ func _run_tests() -> void:
 	if not _expect(game.wood == 3, "loading slot two restores a different independent inventory"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
-	game.queue_free()
+	# Explicitly release test-held references before exiting the SceneTree so the
+	# headless runner reports actual project leaks rather than test-local handles.
+	game.context_menu.hide()
+	game.character_creator_panel.hide()
+	scheduled_npc.clear()
+	mira.clear()
+	mira_sprite = null
+	cat_idle_texture = null
+	game.free()
+	game = null
+	packed = null
+	await process_frame
 	await process_frame
 	quit(0)
