@@ -9,6 +9,9 @@ var player: KingdomPlayer
 var world: KingdomWorld
 var farm
 var trader: AnimatedSprite2D
+var villagers: Array[Dictionary] = []
+var relationships: Dictionary = {"Mira": 0, "Bruno": 0, "Luna": 0}
+var gifts_today: Dictionary = {}
 var sfx_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
 var footstep_timer := 0.0
@@ -70,6 +73,7 @@ func _ready() -> void:
 	player.gather_requested.connect(_on_gather_requested)
 	add_child(player)
 	_create_trader()
+	_create_villagers()
 	_setup_audio()
 	_build_hud()
 	_load_game()
@@ -214,7 +218,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD/стик · ЛКМ/F атака · ПКМ/E действие · I рюкзак · J журнал · G рыбалка · C готовить · V блюдо · Space/B dodge · 1–3 семена · T купить · N сон · U меч · Esc пауза"
+	help.text = "WASD/стик · ЛКМ/F атака · ПКМ/E действие · I рюкзак · J журнал · H подарок · G рыбалка · C готовить · V блюдо · Space/B dodge · 1–3 семена · T купить · N сон · U меч · Esc пауза"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
@@ -231,6 +235,91 @@ func _build_hud() -> void:
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
 	_build_pause_menu(layer)
+func _create_villagers() -> void:
+	var definitions: Array[Dictionary] = [
+		{"id": "Mira", "display": "МИРА · ТРАВНИЦА", "position": Vector2(1510, 1370), "color": Color("#a5d19b"), "dialogue": "Лесные травы лечат тело, а забота лечит сердце."},
+		{"id": "Bruno", "display": "БРУНО · КУЗНЕЦ", "position": Vector2(700, 1235), "color": Color("#a8b7ce"), "dialogue": "Принеси редкий кристалл — покажу, как закалять клинок."},
+		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."}
+	]
+	for definition in definitions:
+		var villager_sprite := AnimatedSprite2D.new()
+		villager_sprite.name = "Villager_" + String(definition.id)
+		villager_sprite.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
+		villager_sprite.position = definition.position
+		villager_sprite.scale = Vector2(0.78, 0.78)
+		villager_sprite.modulate = definition.color
+		villager_sprite.z_index = 2
+		if villager_sprite.sprite_frames != null:
+			villager_sprite.play("idle")
+		add_child(villager_sprite)
+		var name_tag := Label.new()
+		name_tag.text = String(definition.display)
+		name_tag.position = villager_sprite.position + Vector2(-58, -42)
+		name_tag.add_theme_font_size_override("font_size", 9)
+		name_tag.add_theme_color_override("font_color", Color("#f7e6bd"))
+		add_child(name_tag)
+		villagers.append({
+			"id": String(definition.id),
+			"display": String(definition.display),
+			"sprite": villager_sprite,
+			"dialogue": String(definition.dialogue)
+		})
+
+func _find_nearby_villager() -> Dictionary:
+	for villager in villagers:
+		var villager_sprite: AnimatedSprite2D = villager.sprite
+		if player.position.distance_to(villager_sprite.position) < 88.0:
+			return villager
+	return {}
+
+func _talk_to_villager() -> bool:
+	var villager := _find_nearby_villager()
+	if villager.is_empty():
+		return false
+	var npc_id := String(villager.id)
+	var friendship := int(relationships.get(npc_id, 0))
+	_show_toast("%s: %s Дружба %d/10 · H — подарить предмет" % [
+		String(villager.display), String(villager.dialogue), friendship
+	])
+	return true
+
+func _give_villager_gift() -> void:
+	var villager := _find_nearby_villager()
+	if villager.is_empty():
+		_show_toast("Подойди к жителю деревни, чтобы вручить подарок")
+		return
+	var npc_id := String(villager.id)
+	if int(gifts_today.get(npc_id, -1)) == game_day:
+		_show_toast("Сегодня ты уже дарил подарок этому жителю")
+		return
+	var gift_name := ""
+	if fish > 0:
+		fish -= 1
+		gift_name = "свежую рыбу"
+	elif berries > 0:
+		berries -= 1
+		gift_name = "лесную ягоду"
+	else:
+		for crop_id in ["moonberry", "carrot", "turnip"]:
+			if int(farm.harvest.get(crop_id, 0)) > 0:
+				farm.harvest[crop_id] = int(farm.harvest[crop_id]) - 1
+				gift_name = String(farm.CROP_DATA[crop_id].label)
+				break
+	if gift_name.is_empty():
+		_show_toast("Нужен подарок: рыба, ягода или собранный урожай")
+		return
+	var new_friendship: int = mini(10, int(relationships.get(npc_id, 0)) + 1)
+	relationships[npc_id] = new_friendship
+	gifts_today[npc_id] = game_day
+	var reward_text := ""
+	if new_friendship == 3 or new_friendship == 6 or new_friendship == 9:
+		coins += 25
+		xp += 20
+		reward_text = " Бонус доверия: +25 монет и +20 опыта!"
+	_show_toast("Подарок принят: %s · дружба %d/10.%s" % [gift_name, new_friendship, reward_text])
+	_update_hud()
+	_save_game()
+
 func _setup_gamepad_controls() -> void:
 	var motion_bindings: Array[Dictionary] = [
 		{"action": "move_left", "axis": JOY_AXIS_LEFT_X, "value": -1.0},
@@ -282,8 +371,11 @@ func _refresh_journal_dialog() -> void:
 	var hunt_status := "Выполнено" if hunt_claimed else "%d/5 поверженных врагов" % kills
 	var gather_status := "Выполнено" if gather_claimed else "%d/10 единиц древесины" % wood_gathered_total
 	var rare_status := "Выполнено" if rare_quest_claimed else "%d/3 кристаллов · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
-	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
-		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status
+	var friendship_text := "Мира %d/10 · Бруно %d/10 · Луна %d/10" % [
+		int(relationships.get("Mira", 0)), int(relationships.get("Bruno", 0)), int(relationships.get("Luna", 0))
+	]
+	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nОТНОШЕНИЯ\n%s\nПоговори с жителями и дари им по одному подарку в день (H).\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
+		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status, friendship_text
 	]
 
 func _open_inventory() -> void:
@@ -478,6 +570,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open_inventory()
 		KEY_J:
 			_open_journal()
+		KEY_H:
+			_give_villager_gift()
 		KEY_C:
 			_cook_meal()
 		KEY_V:
@@ -609,6 +703,8 @@ func _on_gather_requested() -> void:
 			_save_game()
 		else:
 			_show_toast("Марс: ягоды и урожай покупаю. Лесной страж ждёт на востоке!")
+		return
+	if _talk_to_villager():
 		return
 	var target_index := -1
 	var best_distance := 64.0
@@ -908,6 +1004,8 @@ func _save_game() -> void:
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
 	cfg.set_value("farm", "state", farm.get_save_data())
+	cfg.set_value("relationships", "levels", relationships)
+	cfg.set_value("relationships", "gifts_today", gifts_today)
 	cfg.save(SAVE_PATH)
 func _load_game() -> void:
 	var cfg := ConfigFile.new()
@@ -949,5 +1047,12 @@ func _load_game() -> void:
 	var farm_data: Variant = cfg.get_value("farm", "state", {})
 	if farm_data is Dictionary:
 		farm.load_save_data(farm_data)
+	var saved_relationships: Variant = cfg.get_value("relationships", "levels", {})
+	if saved_relationships is Dictionary:
+		for npc_id in relationships.keys():
+			relationships[npc_id] = clampi(int(saved_relationships.get(npc_id, 0)), 0, 10)
+	var saved_gifts: Variant = cfg.get_value("relationships", "gifts_today", {})
+	if saved_gifts is Dictionary:
+		gifts_today = saved_gifts.duplicate(true)
 	world.queue_redraw()
 	farm.queue_redraw()

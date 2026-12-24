@@ -52,6 +52,8 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.inventory_dialog != null and game.journal_dialog != null, "PC inventory and quest journal windows are available"):
 		return
+	if not _expect(game.villagers.size() == 3, "three named villagers are present in the village"):
+		return
 	game._refresh_inventory_dialog()
 	if not _expect(game.inventory_dialog.dialog_text.contains("РЕСУРСЫ"), "inventory shows current resources"):
 		return
@@ -183,6 +185,15 @@ func _run_tests() -> void:
 	game._on_gather_requested()
 	if not _expect(game.fish == 0 and game.coins == coins_before_fish_sale + 6, "trader buys caught fish"):
 		return
+	var mira: Dictionary = game.villagers[0]
+	var mira_sprite: AnimatedSprite2D = mira.sprite
+	game.player.position = mira_sprite.position
+	game.berries = 1
+	if not _expect(game._talk_to_villager(), "villager can be talked to"):
+		return
+	game._give_villager_gift()
+	if not _expect(game.relationships.get("Mira", 0) == 1 and game.berries == 0, "gift increases a villager friendship level"):
+		return
 	game.wood = 5
 	game.stone = 3
 	game.build_campfire()
@@ -220,12 +231,16 @@ func _run_tests() -> void:
 	game.farm.seeds.turnip = 7
 	game.fish = 2
 	game.meals = 1
+	game.relationships["Mira"] = 4
+	game.gifts_today["Mira"] = game.game_day
 	game.sound_enabled = false
 	game._save_game()
 	game.wood = 0
 	game.farm.seeds.turnip = 0
 	game.fish = 0
 	game.meals = 0
+	game.relationships["Mira"] = 0
+	game.gifts_today.clear()
 	game.weapon_level = 1
 	game.world.structures.clear()
 	game.hunt_claimed = false
@@ -240,6 +255,8 @@ func _run_tests() -> void:
 	if not _expect(game.farm.seeds.turnip == 7, "farm seed inventory persists across save/load"):
 		return
 	if not _expect(game.fish == 2 and game.meals == 1, "fish and cooked meal inventory persist across save/load"):
+		return
+	if not _expect(game.relationships.get("Mira", 0) == 4 and int(game.gifts_today.get("Mira", -1)) == game.game_day, "villager friendship and daily gift state persist across save/load"):
 		return
 	if not _expect(game.weapon_level == 2, "weapon upgrade persists"):
 		return
