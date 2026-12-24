@@ -1,0 +1,195 @@
+{
+  "recipes": [
+    {
+      "id": "campfire",
+      "name": "Костёр",
+      "station": "any",
+      "cost": {
+        "wood": 5,
+        "stone": 3
+      },
+      "output": {
+        "type": "structure",
+        "kind": "campfire"
+      }
+    },
+    {
+      "id": "fence",
+      "name": "Деревянный забор",
+      "station": "any",
+      "cost": {
+        "wood": 3
+      },
+      "output": {
+        "type": "structure",
+        "kind": "fence"
+      }
+    },
+    {
+      "id": "wood_path",
+      "name": "Деревянная дорожка",
+      "station": "any",
+      "cost": {
+        "wood": 2
+      },
+      "output": {
+        "type": "structure",
+        "kind": "wood_path"
+      }
+    },
+    {
+      "id": "stone_path",
+      "name": "Каменная дорожка",
+      "station": "any",
+      "cost": {
+        "stone": 2
+      },
+      "output": {
+        "type": "structure",
+        "kind": "stone_path"
+      }
+    },
+    {
+      "id": "bench",
+      "name": "Скамейка",
+      "station": "any",
+      "cost": {
+        "wood": 5,
+        "stone": 1
+      },
+      "output": {
+        "type": "structure",
+        "kind": "bench"
+      }
+    },
+    {
+      "id": "lantern",
+      "name": "Уличный фонарь",
+      "station": "any",
+      "cost": {
+        "wood": 4,
+        "stone": 3
+      },
+      "output": {
+        "type": "structure",
+        "kind": "lantern"
+      }
+    },
+    {
+      "id": "chest",
+      "name": "Сундук",
+      "station": "any",
+      "cost": {
+        "wood": 8,
+        "stone": 4
+      },
+      "output": {
+        "type": "structure",
+        "kind": "chest"
+      }
+    },
+    {
+      "id": "planter",
+      "name": "Цветочный ящик",
+      "station": "any",
+      "cost": {
+        "wood": 4,
+        "stone": 1
+      },
+      "output": {
+        "type": "structure",
+        "kind": "planter"
+      }
+    },
+    {
+      "id": "signpost",
+      "name": "Указатель",
+      "station": "any",
+      "cost": {
+        "wood": 3
+      },
+      "output": {
+        "type": "structure",
+        "kind": "signpost"
+      }
+    },
+    {
+      "id": "birdhouse",
+      "name": "Скворечник",
+      "station": "any",
+      "cost": {
+        "wood": 5,
+        "stone": 1
+      },
+      "output": {
+        "type": "structure",
+        "kind": "birdhouse"
+      }
+    },
+    {
+      "id": "barrel",
+      "name": "Бочка",
+      "station": "any",
+      "cost": {
+        "wood": 6,
+        "stone": 2
+      },
+      "output": {
+        "type": "structure",
+        "kind": "barrel"
+      }
+    },
+    {
+      "id": "stone_statue",
+      "name": "Каменная статуя кота",
+      "station": "any",
+      "cost": {
+        "wood": 2,
+        "stone": 8
+      },
+      "output": {
+        "type": "structure",
+        "kind": "stone_statue"
+      }
+    },
+    {
+      "id": "garden_gate",
+      "name": "Садовая калитка",
+      "station": "any",
+      "cost": {
+        "wood": 6,
+        "stone": 2
+      },
+      "output": {
+        "type": "structure",
+        "kind": "gate"
+      }
+    },
+    {
+      "id": "fish_stew",
+      "name": "Рыбное рагу",
+      "station": "campfire",
+      "cost": {
+        "fish": 1,
+        "berries": 1
+      },
+      "output": {
+        "type": "meal",
+        "amount": 1
+      }
+    },
+    {
+      "id": "berry_tart",
+      "name": "Ягодный пирог",
+      "station": "campfire",
+      "cost": {
+        "berries": 3,
+        "wood": 2
+      },
+      "output": {
+        "type": "meal",
+        "amount": 1
+      }
+    }
+  ]
+}
