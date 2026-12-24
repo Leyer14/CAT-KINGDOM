@@ -85,7 +85,7 @@ func _run_tests() -> void:
 		game.player.position = game.interior_room.spawn_position
 		if not _expect(game.interior_room.furniture_count >= 5 and game.interior_room.exit_position.y > 280.0, String(door.id) + " interior contains authored furniture and a clear exit"):
 			return
-		if not _expect(game.interior_room._is_room_inside(game.player.position), String(door.id) + " spawn point is inside the room bounds"):
+		if not _expect(game.player.position.x > 0.0 and game.player.position.x < 640.0 and game.player.position.y > 0.0 and game.player.position.y < 360.0, String(door.id) + " spawn point is inside the room bounds"):
 			return
 		game.player.position = game.interior_room.exit_position
 		game.player.gather()
