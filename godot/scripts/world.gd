@@ -417,7 +417,6 @@ func _generate_world_entities() -> void:
 	resources.append({"position": Vector2(4680, 650), "kind": "rock", "amount": 3, "max_amount": 3, "alive": true, "respawn": 0.0})
 	resources.append({"position": Vector2(4530, 650), "kind": "crystal", "amount": 2, "max_amount": 2, "alive": true, "respawn": 0.0})
 	enemies.append({"position": Vector2(4660, 500), "kind": "mine_guardian", "hp": 130, "max_hp": 130, "alive": true, "respawn": 60.0})
-	structures.append({"kind": "loot_chest", "position": Vector2(4570, 610), "opened": false})
 
 func _build_biome_regions() -> void:
 	biome_regions = [
