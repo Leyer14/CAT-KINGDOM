@@ -21,6 +21,7 @@ var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 var _camera_dungeon_state := false
 var _last_stamina_display := -1
+var _current_appearance_asset := "res://assets/humanoid_cat.svg"
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
@@ -42,10 +43,21 @@ func _ready() -> void:
 	camera.limit_bottom = 3200
 	add_child(camera)
 func _setup_animated_cat() -> void:
-	var sprite_sheet := load("res://assets/humanoid_cat.svg") as Texture2D
+	var sprite_sheet := load(_current_appearance_asset) as Texture2D
 	if sprite_sheet == null:
 		push_error("Original CAT KINGDOM humanoid cat sprite sheet is missing.")
 		return
+	hero_sprite = AnimatedSprite2D.new()
+	hero_sprite.name = "AnimatedCat"
+	hero_sprite.sprite_frames = _create_cat_sprite_frames(sprite_sheet)
+	hero_sprite.scale = Vector2.ONE
+	hero_sprite.position = Vector2(0, -24)
+	hero_sprite.z_index = 1
+	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(hero_sprite)
+	hero_sprite.play("idle_5")
+
+func _create_cat_sprite_frames(sprite_sheet: Texture2D) -> SpriteFrames:
 	var sprite_frames := SpriteFrames.new()
 	if sprite_frames.has_animation("default"):
 		sprite_frames.remove_animation("default")
@@ -84,15 +96,7 @@ func _setup_animated_cat() -> void:
 	default_idle.atlas = sprite_sheet
 	default_idle.region = Rect2(0, 0, 32, 48)
 	sprite_frames.add_frame("idle", default_idle)
-	hero_sprite = AnimatedSprite2D.new()
-	hero_sprite.name = "AnimatedCat"
-	hero_sprite.sprite_frames = sprite_frames
-	hero_sprite.scale = Vector2.ONE
-	hero_sprite.position = Vector2(0, -24)
-	hero_sprite.z_index = 1
-	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(hero_sprite)
-	hero_sprite.play("idle_5")
+	return sprite_frames
 
 func apply_appearance(appearance: Dictionary) -> void:
 	if hero_sprite == null:
@@ -107,6 +111,13 @@ func apply_appearance(appearance: Dictionary) -> void:
 	var eyes := _find_appearance_option(parsed, "eyes", String(appearance.get("eyes", "amber")))
 	var pattern := _find_appearance_option(parsed, "patterns", String(appearance.get("pattern", "tabby")))
 	var features := _find_appearance_option(parsed, "features", String(appearance.get("features", "classic_long")))
+	var appearance_asset := String(features.get("asset", "res://assets/humanoid_cat.svg"))
+	if appearance_asset != _current_appearance_asset:
+		var variant_sheet := load(appearance_asset) as Texture2D
+		if variant_sheet != null:
+			hero_sprite.sprite_frames = _create_cat_sprite_frames(variant_sheet)
+			_current_appearance_asset = appearance_asset
+			hero_sprite.play("idle_5")
 	var shader := load("res://assets/shaders/cat_person.gdshader") as Shader
 	if shader == null:
 		push_error("CAT KINGDOM character shader is missing.")
