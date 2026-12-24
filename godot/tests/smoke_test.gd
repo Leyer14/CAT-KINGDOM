@@ -359,7 +359,10 @@ func _run_tests() -> void:
 	game.world.resources.clear()
 	game.player.position = Vector2(2200, 1600)
 	game.player.facing = Vector2.DOWN
+	var debug_place: Vector2 = (game.player.position + game.player.facing * 52.0).snapped(Vector2(32, 32))
+	print("CRAFT_DIAG target=", debug_place, " can_place=", game.world.can_place_structure(debug_place), " resources=", game.world.resources.size(), " structures=", game.world.structures.size(), " rects=", game.world.debug_collision_rects)
 	game._craft_recipe("campfire")
+	print("CRAFT_DIAG after structures=", game.world.structures.size(), " toast=", game.toast_label.text)
 	if not _expect(game.world.structures.size() == 1 and game.world.structures[0].kind == "campfire", "campfire crafting creates a structure from its recipe"):
 		return
 	if not _expect(game.recipe_catalog.size() == 15, "fifteen recipes load from JSON"):
