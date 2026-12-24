@@ -65,6 +65,14 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.farm != null and game.farm.plots.size() == 20, "farm manager creates a 5 by 4 field"):
 		return
+	if not _expect(game.farm.CROP_DATA.size() == 8 and game.farm.get_crop_ids().size() == 8, "eight crop types load from data"):
+		return
+	if not _expect(game.farm.CROP_DATA.has("sunflower") and game.farm.CROP_DATA.sunflower.grow_days == 5, "late crop definitions carry growth and sale data"):
+		return
+	game._select_seed_by_index(7)
+	if not _expect(game.farm.selected_seed == "sunflower", "eight-slot crop hotbar selects the final crop"):
+		return
+	game._select_seed_by_index(0)
 	var first_plot: Vector2 = game.farm.plots[0].position
 	game.farm.interact_at(first_plot)
 	game.farm.interact_at(first_plot)
