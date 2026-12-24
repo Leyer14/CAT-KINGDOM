@@ -22,6 +22,7 @@ var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 var _camera_dungeon_state := false
 var _last_stamina_display := -1
+var is_sprinting := false
 var _current_appearance_asset := "res://assets/humanoid_cat.svg"
 func _ready() -> void:
 	collision_layer = 1
@@ -68,35 +69,52 @@ func _create_cat_sprite_frames(sprite_sheet: Texture2D) -> SpriteFrames:
 		var idle_name := "idle_%d" % direction_index
 		sprite_frames.add_animation(idle_name)
 		sprite_frames.set_animation_loop(idle_name, true)
-		sprite_frames.set_animation_speed(idle_name, 1.0)
-		var idle_frame := AtlasTexture.new()
-		idle_frame.atlas = sprite_sheet
-		idle_frame.region = Rect2(0, row * 48, 32, 48)
-		sprite_frames.add_frame(idle_name, idle_frame)
+		sprite_frames.set_animation_speed(idle_name, 2.2)
+		for frame_index in range(4):
+			var idle_frame := AtlasTexture.new()
+			idle_frame.atlas = sprite_sheet
+			idle_frame.region = Rect2(frame_index * 32, row * 48, 32, 48)
+			sprite_frames.add_frame(idle_name, idle_frame)
+
 		var walk_name := "walk_%d" % direction_index
 		sprite_frames.add_animation(walk_name)
 		sprite_frames.set_animation_loop(walk_name, true)
 		sprite_frames.set_animation_speed(walk_name, 9.0)
+
+		var run_name := "run_%d" % direction_index
+		sprite_frames.add_animation(run_name)
+		sprite_frames.set_animation_loop(run_name, true)
+		sprite_frames.set_animation_speed(run_name, 13.0)
+
 		var attack_name := "attack_%d" % direction_index
 		sprite_frames.add_animation(attack_name)
 		sprite_frames.set_animation_loop(attack_name, false)
 		sprite_frames.set_animation_speed(attack_name, 15.0)
+
 		for frame_index in range(4):
 			var walk_frame := AtlasTexture.new()
 			walk_frame.atlas = sprite_sheet
-			walk_frame.region = Rect2(frame_index * 32, row * 48, 32, 48)
+			walk_frame.region = Rect2((frame_index + 4) * 32, row * 48, 32, 48)
 			sprite_frames.add_frame(walk_name, walk_frame)
+
+			var run_frame := AtlasTexture.new()
+			run_frame.atlas = sprite_sheet
+			run_frame.region = Rect2((frame_index + 4) * 32, row * 48, 32, 48)
+			sprite_frames.add_frame(run_name, run_frame)
+
 			var attack_frame := AtlasTexture.new()
 			attack_frame.atlas = sprite_sheet
-			attack_frame.region = Rect2((frame_index + 4) * 32, row * 48, 32, 48)
+			attack_frame.region = Rect2((frame_index + 8) * 32, row * 48, 32, 48)
 			sprite_frames.add_frame(attack_name, attack_frame)
+
 	sprite_frames.add_animation("idle")
 	sprite_frames.set_animation_loop("idle", true)
-	sprite_frames.set_animation_speed("idle", 1.0)
-	var default_idle := AtlasTexture.new()
-	default_idle.atlas = sprite_sheet
-	default_idle.region = Rect2(0, 0, 32, 48)
-	sprite_frames.add_frame("idle", default_idle)
+	sprite_frames.set_animation_speed("idle", 2.2)
+	for frame_index in range(4):
+		var default_idle := AtlasTexture.new()
+		default_idle.atlas = sprite_sheet
+		default_idle.region = Rect2(frame_index * 32, 0, 32, 48)
+		sprite_frames.add_frame("idle", default_idle)
 	return sprite_frames
 
 func apply_appearance(appearance: Dictionary) -> void:
@@ -164,6 +182,7 @@ func _physics_process(delta: float) -> void:
 		facing = direction.normalized()
 		walk_phase += delta * (18.0 if dodge_timer > 0.0 else 11.0)
 	var sprinting := Input.is_action_pressed("sprint") and direction.length() > 0.12 and stamina > 0.0 and dodge_timer <= 0.0
+	is_sprinting = sprinting
 	if dodge_timer > 0.0:
 		velocity = facing * 460.0
 		dodge_timer = maxf(0.0, dodge_timer - delta)
@@ -213,8 +232,10 @@ func _update_cat_animation(direction: Vector2) -> void:
 			hero_sprite.play(attack_name)
 	elif direction.length() > 0.12:
 		var walk_name := "walk_%d" % index
-		if hero_sprite.sprite_frames.has_animation(walk_name) and hero_sprite.animation != walk_name:
-			hero_sprite.play(walk_name)
+		var run_name := "run_%d" % index
+		var desired_animation := run_name if is_sprinting else walk_name
+		if hero_sprite.sprite_frames.has_animation(desired_animation) and hero_sprite.animation != desired_animation:
+			hero_sprite.play(desired_animation)
 	else:
 		var idle_name := "idle_%d" % index
 		if hero_sprite.sprite_frames.has_animation(idle_name) and hero_sprite.animation != idle_name:
