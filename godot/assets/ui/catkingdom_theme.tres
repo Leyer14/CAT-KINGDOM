@@ -1,0 +1,57 @@
+[gd_resource type="Theme" load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/panel_9slice.svg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_9slice.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_hover_9slice.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/button_pressed_9slice.svg" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="PanelStyle"]
+texture = ExtResource("1")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="ButtonNormal"]
+texture = ExtResource("2")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="ButtonHover"]
+texture = ExtResource("3")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="ButtonPressed"]
+texture = ExtResource("4")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[resource]
+default_font_size = 10
+Button/colors/font_color = Color(0.949, 0.902, 0.753, 1)
+Button/colors/font_hover_color = Color(1, 0.941, 0.784, 1)
+Button/colors/font_pressed_color = Color(1, 0.941, 0.784, 1)
+Button/colors/font_disabled_color = Color(0.55, 0.57, 0.51, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/disabled = SubResource("PanelStyle")
+Button/styles/focus = SubResource("ButtonHover")
+PanelContainer/styles/panel = SubResource("PanelStyle")
+PopupMenu/styles/panel = SubResource("PanelStyle")
+AcceptDialog/styles/panel = SubResource("PanelStyle")
