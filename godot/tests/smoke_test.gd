@@ -67,7 +67,23 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.inventory_dialog != null and game.journal_dialog != null, "PC inventory and quest journal windows are available"):
 		return
-	if not _expect(game.villagers.size() == 3, "three named villagers are present in the village"):
+	if not _expect(game.villagers.size() == 4, "four named village residents are present"):
+		return
+	if not _expect(game.context_menu != null, "context action menu is available"):
+		return
+	game._open_context_menu("campfire")
+	if not _expect(game.context_menu.get_item_count() == 4, "campfire exposes rest, cook, eat and sleep actions"):
+		return
+	game._open_context_menu("trader")
+	if not _expect(game.context_menu.get_item_count() == 2, "trader exposes seed purchase and sell actions"):
+		return
+	game._open_context_menu("villager")
+	if not _expect(game.context_menu.get_item_count() == 2, "villager exposes talk and gift actions"):
+		return
+	game._open_context_menu("craft")
+	if not _expect(game.context_menu.get_item_count() == 2, "craft menu exposes campfire and weapon upgrade"):
+		return
+	if not _expect(InputMap.has_action("sprint"), "desktop input includes sprint"):
 		return
 	game._refresh_inventory_dialog()
 	if not _expect(game.inventory_dialog.dialog_text.contains("РЕСУРСЫ"), "inventory shows current resources"):
@@ -100,7 +116,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.get_node_or_null("FarmFenceNorth") == null and game.world.get_node_or_null("FarmFenceSouth") == null and game.world.get_node_or_null("VillageHouseWest") == null, "misaligned invisible village barriers are removed"):
 		return
-	if not _expect(game.player.camera.zoom.x > 1.0, "desktop camera uses readable close-up framing"):
+	if not _expect(is_equal_approx(game.player.camera.zoom.x, 1.0), "camera stays on the pixel-perfect logical grid"):
 		return
 	game.player.position = Vector2(930, 850)
 	for step in range(45):
@@ -132,6 +148,9 @@ func _run_tests() -> void:
 	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("walk_1"), "cat walk animation is registered"):
 		return
 	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "cat attack animation is registered"):
+		return
+	var cat_idle_texture: Texture2D = game.player.hero_sprite.sprite_frames.get_frame_texture("idle_5", 0)
+	if not _expect(cat_idle_texture != null and cat_idle_texture.get_size() == Vector2(32, 48), "original humanoid cat sprite uses the 32x48 feet-pivot frame"):
 		return
 	if not _expect(game.trader != null and game.trader.sprite_frames != null, "village trader NPC is present"):
 		return
@@ -206,7 +225,10 @@ func _run_tests() -> void:
 		return
 	var coins_before_trade: int = game.coins
 	game.player.gather()
-	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 22, "trader buys berries and the harvested turnip"):
+	if not _expect(game.context_menu_mode == "trader", "interacting with Mars opens the trader menu"):
+		return
+	game._on_context_action_selected(2)
+	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 22, "trader sells berries and the harvested turnip from the context menu"):
 		return
 	game.player.position = Vector2(930, 900)
 	game._start_fishing()
@@ -242,7 +264,10 @@ func _run_tests() -> void:
 	game.player.stamina = 100
 	game.player.position = game.world.structures[0].position
 	game.player.gather()
-	if not _expect(game.player.health == 80, "campfire restores health"):
+	if not _expect(game.context_menu_mode == "campfire" and game.context_menu.get_item_count() == 4, "interacting with a campfire opens contextual actions"):
+		return
+	game._on_context_action_selected(1)
+	if not _expect(game.player.health == 80, "rest action at the campfire restores health"):
 		return
 	game.fish = 1
 	game.berries = 1
