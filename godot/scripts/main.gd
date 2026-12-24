@@ -32,6 +32,10 @@ var context_menu: PopupMenu
 var context_menu_mode := ""
 var sound_button: Button
 var ui_theme: Theme
+var appearance_options: Dictionary = {}
+var character_appearance: Dictionary = {"coat": "ginger", "pattern": "tabby", "features": "classic_long", "outfit": "traveler", "eyes": "amber"}
+var character_creator_panel: PanelContainer
+var character_creator_labels: Dictionary = {}
 var sound_enabled := true
 var wood := 0
 var wood_gathered_total := 0
@@ -62,6 +66,8 @@ const LAKE_FISHING_RADIUS := 360.0
 const RESOURCE_INTERACTION_RANGE := 112.0
 func _ready() -> void:
 	add_to_group("game_root")
+	_load_appearance_options()
+	var existing_save := FileAccess.file_exists(SAVE_PATH)
 	_setup_gamepad_controls()
 	world = WorldScript.new()
 	world.name = "World"
@@ -83,7 +89,10 @@ func _ready() -> void:
 	_setup_audio()
 	_build_hud()
 	_load_game()
+	_apply_character_appearance()
 	_update_hud()
+	if not existing_save:
+		_open_character_creator()
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUD"
@@ -252,6 +261,11 @@ func _build_hud() -> void:
 	_build_pause_menu(layer)
 	var pause_stack := pause_panel.get_child(0) as VBoxContainer
 	pause_stack.add_child(credits_button)
+	var appearance_button := Button.new()
+	appearance_button.text = "ИЗМЕНИТЬ ВНЕШНОСТЬ"
+	appearance_button.custom_minimum_size = Vector2(260, 28)
+	appearance_button.pressed.connect(_open_character_creator)
+	pause_stack.add_child(appearance_button)
 
 	virtual_controls = ControlsScript.new()
 	virtual_controls.name = "VirtualControls"
@@ -260,6 +274,141 @@ func _build_hud() -> void:
 	mini_map = MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
+	_build_character_creator(layer)
+func _load_appearance_options() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/character_options.json"))
+	if parsed is Dictionary:
+		appearance_options = parsed
+	else:
+		push_error("Character customization option data is invalid.")
+
+func _build_character_creator(layer: CanvasLayer) -> void:
+	character_creator_panel = PanelContainer.new()
+	character_creator_panel.name = "CharacterCreator"
+	character_creator_panel.anchor_left = 0.5
+	character_creator_panel.anchor_right = 0.5
+	character_creator_panel.anchor_top = 0.5
+	character_creator_panel.anchor_bottom = 0.5
+	character_creator_panel.offset_left = -202
+	character_creator_panel.offset_right = 202
+	character_creator_panel.offset_top = -142
+	character_creator_panel.offset_bottom = 142
+	character_creator_panel.theme = ui_theme
+	character_creator_panel.add_theme_stylebox_override("panel", _panel_style())
+	character_creator_panel.visible = false
+	layer.add_child(character_creator_panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 3)
+	character_creator_panel.add_child(stack)
+	var title := Label.new()
+	title.text = "СОЗДАЙ СВОЕГО КОТА"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color("#f3d69a"))
+	title.add_theme_font_size_override("font_size", 12)
+	stack.add_child(title)
+	var subtitle := Label.new()
+	subtitle.text = "Выбери шерсть, рисунок и одежду. Внешность сохранится в игре."
+	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 7)
+	stack.add_child(subtitle)
+	var groups: Array[Dictionary] = [
+		{"id": "coat", "label": "ОКРАС"},
+		{"id": "pattern", "label": "РИСУНОК"},
+		{"id": "features", "label": "УШИ / ХВОСТ"},
+		{"id": "outfit", "label": "ОДЕЖДА"},
+		{"id": "eyes", "label": "ГЛАЗА"}
+	]
+	for group in groups:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		stack.add_child(row)
+		var heading := Label.new()
+		heading.text = String(group.label)
+		heading.custom_minimum_size = Vector2(76, 20)
+		heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		heading.add_theme_font_size_override("font_size", 8)
+		row.add_child(heading)
+		var previous := Button.new()
+		previous.text = "◀"
+		previous.custom_minimum_size = Vector2(26, 22)
+		previous.theme = ui_theme
+		previous.pressed.connect(_cycle_appearance.bind(String(group.id), -1))
+		row.add_child(previous)
+		var value_label := Label.new()
+		value_label.custom_minimum_size = Vector2(220, 20)
+		value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		value_label.add_theme_font_size_override("font_size", 8)
+		row.add_child(value_label)
+		character_creator_labels[String(group.id)] = value_label
+		var next := Button.new()
+		next.text = "▶"
+		next.custom_minimum_size = Vector2(26, 22)
+		next.theme = ui_theme
+		next.pressed.connect(_cycle_appearance.bind(String(group.id), 1))
+		row.add_child(next)
+	var begin_button := Button.new()
+	begin_button.text = "НАЧАТЬ ПРИКЛЮЧЕНИЕ"
+	begin_button.custom_minimum_size = Vector2(0, 28)
+	begin_button.theme = ui_theme
+	begin_button.add_theme_font_size_override("font_size", 9)
+	begin_button.pressed.connect(_complete_character_creation)
+	stack.add_child(begin_button)
+	_update_character_creator_labels()
+
+func _appearance_group_key(group_id: String) -> String:
+	match group_id:
+		"coat": return "coats"
+		"pattern": return "patterns"
+		"features": return "features"
+		"outfit": return "outfits"
+		"eyes": return "eyes"
+	return ""
+
+func _update_character_creator_labels() -> void:
+	for group_id in character_creator_labels.keys():
+		var label := character_creator_labels[group_id] as Label
+		var values: Variant = appearance_options.get(_appearance_group_key(String(group_id)), [])
+		var current_id := String(character_appearance.get(group_id, ""))
+		if values is Array:
+			for value in values:
+				if value is Dictionary and String(value.get("id", "")) == current_id:
+					label.text = String(value.get("name", current_id))
+					break
+
+func _cycle_appearance(group_id: String, direction: int) -> void:
+	var values: Variant = appearance_options.get(_appearance_group_key(group_id), [])
+	if not values is Array or values.is_empty():
+		return
+	var selected_index := 0
+	for index in range(values.size()):
+		if values[index] is Dictionary and String(values[index].get("id", "")) == String(character_appearance.get(group_id, "")):
+			selected_index = index
+			break
+	selected_index = posmod(selected_index + direction, values.size())
+	character_appearance[group_id] = String(values[selected_index].get("id", ""))
+	_apply_character_appearance()
+	_update_character_creator_labels()
+
+func _apply_character_appearance() -> void:
+	if is_instance_valid(player):
+		player.apply_appearance(character_appearance)
+
+func _open_character_creator() -> void:
+	if not is_instance_valid(character_creator_panel):
+		return
+	_update_character_creator_labels()
+	character_creator_panel.visible = true
+
+func _complete_character_creation() -> void:
+	if is_instance_valid(character_creator_panel):
+		character_creator_panel.visible = false
+	_apply_character_appearance()
+	_save_game()
+	_show_toast("Добро пожаловать в CAT KINGDOM!")
+
 func _setup_context_menu(layer: CanvasLayer) -> void:
 	context_menu = PopupMenu.new()
 	context_menu.name = "ContextActions"
@@ -1139,6 +1288,8 @@ func _save_game() -> void:
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
 	cfg.set_value("player", "in_dungeon", player.in_dungeon)
+	cfg.set_value("player", "appearance", character_appearance.duplicate(true))
+	cfg.set_value("meta", "schema_version", 1)
 	cfg.set_value("inventory", "wood", wood)
 	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
 	cfg.set_value("inventory", "stone", stone)
@@ -1174,6 +1325,11 @@ func _load_game() -> void:
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
 	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
+	var saved_appearance: Variant = cfg.get_value("player", "appearance", {})
+	if saved_appearance is Dictionary:
+		for appearance_key in character_appearance.keys():
+			if saved_appearance.has(appearance_key):
+				character_appearance[appearance_key] = String(saved_appearance[appearance_key])
 	wood = int(cfg.get_value("inventory", "wood", 0))
 	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
 	stone = int(cfg.get_value("inventory", "stone", 0))
