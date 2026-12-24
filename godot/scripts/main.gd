@@ -307,7 +307,7 @@ func _process(delta: float) -> void:
 	while game_minutes >= 1440.0:
 		game_minutes -= 1440.0
 		game_day += 1
-		var matured := farm.advance_day()
+		var matured: int = farm.advance_day()
 		if matured > 0:
 			_show_toast("Новый день! Созрело культур: %d" % matured)
 	if Input.is_action_just_pressed("attack"):
@@ -581,7 +581,7 @@ func _sleep_at_campfire() -> void:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
 			game_day += 1
 			game_minutes = 8.0 * 60.0
-			var matured := farm.advance_day()
+			var matured: int = farm.advance_day()
 			player.heal(player.MAX_HEALTH)
 			player.stamina = player.MAX_STAMINA
 			player.stamina_changed.emit(player.stamina)
