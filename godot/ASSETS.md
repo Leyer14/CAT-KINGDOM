@@ -2,7 +2,8 @@
 
 ## Original project assets
 - `assets/catkingdom_ground.svg` — original 16×16 ground atlas authored for this project; used at 2× to create 32×32 world tiles.
-- `assets/humanoid_cat.svg` — original 32×48 upright cat-person sprite sheet authored for the vertical slice; four cardinal directions, walk and attack frame groups.
+- `assets/humanoid_cat.svg` — original 32×48 upright cat-person sprite sheet; four cardinal directions, walk and attack frame groups.
+- `assets/humanoid_cat_tall_bushy.svg`, `assets/humanoid_cat_round_short.svg`, `assets/humanoid_cat_tuft_ringed.svg` — original alternate ears/tail silhouettes used by the four character feature presets.
 - `assets/app_icon.svg` — original CAT KINGDOM application icon.
 - `assets/vendor/original/cat-kingdom-atlas.svg` — original project prop/enemy atlas from the legacy project source; use is transitional pending a complete art pass.
 
