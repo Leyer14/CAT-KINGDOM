@@ -697,7 +697,7 @@ func _give_villager_gift() -> void:
 		berries -= 1
 		gift_name = "лесную ягоду"
 	else:
-		for crop_id in ["moonberry", "carrot", "turnip"]:
+		for crop_id in farm.get_crop_ids():
 			if int(farm.harvest.get(crop_id, 0)) > 0:
 				farm.harvest[crop_id] = int(farm.harvest[crop_id]) - 1
 				gift_name = String(farm.CROP_DATA[crop_id].label)
