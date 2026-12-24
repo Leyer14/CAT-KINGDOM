@@ -355,9 +355,10 @@ func _create_villagers() -> void:
 		villager_sprite.name = "Villager_" + String(definition.id)
 		villager_sprite.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
 		villager_sprite.position = definition.position
-		villager_sprite.scale = Vector2(0.78, 0.78)
+		villager_sprite.scale = Vector2.ONE
+		villager_sprite.offset = Vector2(0, -24)
 		villager_sprite.modulate = definition.color
-		villager_sprite.z_index = 2
+		villager_sprite.z_index = clampi(int(villager_sprite.position.y / 32.0), 0, 100)
 		if villager_sprite.sprite_frames != null:
 			villager_sprite.play("idle")
 		add_child(villager_sprite)
@@ -525,9 +526,10 @@ func _create_trader() -> void:
 	trader.name = "TraderMars"
 	trader.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
 	trader.position = Vector2(920, 900)
-	trader.scale = Vector2(0.82, 0.82)
+	trader.scale = Vector2.ONE
+	trader.offset = Vector2(0, -24)
 	trader.modulate = Color("#e8bf83")
-	trader.z_index = 1
+	trader.z_index = clampi(int(trader.position.y / 32.0), 0, 100)
 	if trader.sprite_frames != null:
 		trader.play("idle")
 	add_child(trader)
