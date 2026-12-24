@@ -30,3 +30,7 @@ A green headless CI build proves parsing, smoke tests and export, not that a dev
 - Final Cyrillic pixel font and its redistribution terms.
 - Whether to keep the Kenney town sheet or replace the village tiles with fully original tiles.
 - Final weather simulation scale and save format after the P0 save migration.
+
+
+### D-009 — Data-driven, reusable room interiors
+The first enterable buildings are the player home, village tavern and smithy. Room dimensions, door positions, furniture, collision footprints and spawn/exit points live in `data/interiors.json`; all rooms use the original 32×32 `assets/village/interior_tiles.svg` atlas and the reusable `KingdomInteriorRoom` component. Exterior collision is disabled while inside and restored when exiting. Saves made indoors record the exterior return position to avoid loading into a hidden scene.
