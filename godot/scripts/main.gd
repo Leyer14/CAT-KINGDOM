@@ -1255,7 +1255,10 @@ func _update_context_prompt() -> void:
 	if not is_instance_valid(interaction_prompt) or not is_instance_valid(player):
 		return
 	if player.in_interior:
-		interaction_prompt.text = "E / ПКМ  —  ВЫЙТИ ИЗ ЗДАНИЯ"
+		if is_instance_valid(interior_room) and player.position.distance_to(interior_room.exit_position) < 58.0:
+			interaction_prompt.text = "E / ПКМ  —  ВЫЙТИ ИЗ ЗДАНИЯ"
+		else:
+			interaction_prompt.text = "ПОДОЙДИ К ВХОДНОЙ ДВЕРИ, ЧТОБЫ ВЫЙТИ"
 		interaction_prompt.visible = true
 		return
 	world.highlighted_resource_index = -1
