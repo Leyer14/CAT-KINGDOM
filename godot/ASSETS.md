@@ -15,10 +15,6 @@
 - The previous `ASSET_SOURCES.md` tracks additional candidates and caveats. Candidates are not approved merely because they are free; read the exact archive license before integration.
 
 ## Data-driven gameplay catalogues
-- `data/interiors.json` — five exterior doors and five room definitions, including floor/wall tiles, furniture and solid furniture collision data.
-- `assets/village/interior_tiles.svg` — original 32×32 interior furniture, wall, floor and decor atlas.
-
-## Data-driven gameplay catalogues
 - `data/character_options.json` — coat colours, patterns, ear/tail silhouettes, outfit palettes and eye colours.
 - `data/interiors.json` — building entrance positions, room layouts, floor/wall tiles, furniture placement, collision footprints and spawn/exit positions.
 - `data/crops.json` — eight crop growth, pricing, palette and starting-seed definitions.
