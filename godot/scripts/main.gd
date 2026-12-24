@@ -10,7 +10,7 @@ var world: KingdomWorld
 var farm
 var trader: AnimatedSprite2D
 var villagers: Array[Dictionary] = []
-var relationships: Dictionary = {"Mira": 0, "Bruno": 0, "Luna": 0}
+var relationships: Dictionary = {"Mira": 0, "Bruno": 0, "Luna": 0, "Ellie": 0}
 var gifts_today: Dictionary = {}
 var sfx_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
@@ -387,7 +387,7 @@ func _talk_to_villager() -> bool:
 		return false
 	var npc_id := String(villager.id)
 	var friendship := int(relationships.get(npc_id, 0))
-	_show_toast("%s: %s Дружба %d/10 · H — подарить предмет" % [
+	_show_toast("%s: %s Дружба %d/10 · подарок доступен в меню действий" % [
 		String(villager.display), String(villager.dialogue), friendship
 	])
 	return true
@@ -480,10 +480,10 @@ func _refresh_journal_dialog() -> void:
 	var hunt_status := "Выполнено" if hunt_claimed else "%d/5 поверженных врагов" % kills
 	var gather_status := "Выполнено" if gather_claimed else "%d/10 единиц древесины" % wood_gathered_total
 	var rare_status := "Выполнено" if rare_quest_claimed else "%d/3 кристаллов · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
-	var friendship_text := "Мира %d/10 · Бруно %d/10 · Луна %d/10" % [
-		int(relationships.get("Mira", 0)), int(relationships.get("Bruno", 0)), int(relationships.get("Luna", 0))
+	var friendship_text := "Мира %d/10 · Бруно %d/10 · Луна %d/10 · Элли %d/10" % [
+		int(relationships.get("Mira", 0)), int(relationships.get("Bruno", 0)), int(relationships.get("Luna", 0)), int(relationships.get("Ellie", 0))
 	]
-	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nОТНОШЕНИЯ\n%s\nПоговори с жителями и дари им по одному подарку в день (H).\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
+	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nОТНОШЕНИЯ\n%s\nПоговори с жителями и дари им по одному подарку в день через меню действий.\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
 		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status, friendship_text
 	]
 
@@ -691,6 +691,11 @@ func _get_nearest_resource_index(max_distance: float = RESOURCE_INTERACTION_RANG
 			target_index = i
 	return target_index
 
+func _is_at_lake_shore() -> bool:
+	# A deliberately small authored fishing spot, rather than a huge circle
+	# that steals E from nearby harvest nodes and NPCs.
+	return not player.in_dungeon and Rect2(850, 760, 280, 250).has_point(player.position)
+
 func _resource_stamina_cost(kind: String) -> float:
 	match kind:
 		"tree":
@@ -713,6 +718,8 @@ func _update_context_prompt() -> void:
 		prompt = "E / ПКМ  —  ВЫТАЩИТЬ РЫБУ"
 	elif fishing_state == "waiting":
 		prompt = "ЖДИ ПОКЛЁВКУ  ·  ДВИГАТЬСЯ НЕЛЬЗЯ"
+	elif fishing_state == "idle" and _is_at_lake_shore():
+		prompt = "E / ПКМ  —  ЗАБРОСИТЬ УДОЧКУ"
 	elif not _find_nearby_villager().is_empty():
 		prompt = "E / ПКМ  —  ДЕЙСТВИЯ С ЖИТЕЛЕМ"
 	elif trader != null and player.position.distance_to(trader.position) < 92.0:
@@ -856,7 +863,7 @@ func _on_gather_requested() -> void:
 	if not _find_nearby_villager().is_empty():
 		_open_context_menu("villager")
 		return
-	if not player.in_dungeon and player.position.distance_to(LAKE_FISHING_CENTER) <= LAKE_FISHING_RADIUS:
+	if _is_at_lake_shore():
 		_start_fishing()
 		return
 	var target_index := _get_nearest_resource_index()
