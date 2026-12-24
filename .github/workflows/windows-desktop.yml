@@ -34,7 +34,7 @@ jobs:
             godot --headless --path godot --check-only --script "res://scripts/${script#godot/scripts/}"
           done
       - name: Run gameplay smoke tests
-        run: godot --headless --path godot --script res://tests/smoke_test.gd
+        run: godot --headless --verbose --path godot --script res://tests/smoke_test.gd
       - name: Export Windows x86_64
         run: |
           mkdir -p /tmp/cat-kingdom-windows
