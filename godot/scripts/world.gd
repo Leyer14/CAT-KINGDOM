@@ -241,9 +241,6 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	# A readable ground shadow keeps the forest/dungeon transition from exposing
-	# the viewport clear colour outside sparse tilemap regions.
-	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#263f2e"), true)
 	for biome in biome_regions:
 		draw_colored_polygon(biome.polygon, biome.color)
 		var center := Vector2.ZERO
