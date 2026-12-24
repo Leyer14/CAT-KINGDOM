@@ -35,6 +35,30 @@
         0,
         44
       ]
+    },
+    {
+      "id": "herbalist",
+      "label": "ЛАВКА МИРЫ",
+      "position": [
+        1460,
+        1312
+      ],
+      "return_offset": [
+        0,
+        44
+      ]
+    },
+    {
+      "id": "bakery",
+      "label": "ПЕКАРНЯ ЭЛЛИ",
+      "position": [
+        1088,
+        1324
+      ],
+      "return_offset": [
+        0,
+        44
+      ]
     }
   ],
   "rooms": [
@@ -426,6 +450,336 @@
           ],
           "tile": [
             2,
+            3
+          ],
+          "solid": false
+        }
+      ]
+    },
+    {
+      "id": "herbalist",
+      "title": "ЛАВКА МИРЫ · ТРАВЯНАЯ АПТЕКА",
+      "floor_tile": [
+        1,
+        0
+      ],
+      "wall_tile": [
+        2,
+        0
+      ],
+      "spawn_position": [
+        320,
+        276
+      ],
+      "exit_position": [
+        320,
+        306
+      ],
+      "furniture": [
+        {
+          "position": [
+            2,
+            3
+          ],
+          "tile": [
+            4,
+            1
+          ],
+          "solid": true,
+          "size": [
+            40,
+            24
+          ]
+        },
+        {
+          "position": [
+            2,
+            4
+          ],
+          "tile": [
+            4,
+            1
+          ],
+          "solid": true,
+          "size": [
+            40,
+            24
+          ]
+        },
+        {
+          "position": [
+            2,
+            5
+          ],
+          "tile": [
+            5,
+            1
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            5,
+            3
+          ],
+          "tile": [
+            5,
+            1
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            6,
+            5
+          ],
+          "tile": [
+            1,
+            1
+          ],
+          "solid": true,
+          "size": [
+            24,
+            18
+          ]
+        },
+        {
+          "position": [
+            7,
+            5
+          ],
+          "tile": [
+            2,
+            1
+          ],
+          "solid": true,
+          "size": [
+            18,
+            18
+          ]
+        },
+        {
+          "position": [
+            12,
+            3
+          ],
+          "tile": [
+            7,
+            1
+          ],
+          "solid": true,
+          "size": [
+            24,
+            22
+          ]
+        },
+        {
+          "position": [
+            15,
+            3
+          ],
+          "tile": [
+            4,
+            1
+          ],
+          "solid": true,
+          "size": [
+            40,
+            24
+          ]
+        },
+        {
+          "position": [
+            15,
+            4
+          ],
+          "tile": [
+            5,
+            1
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            10,
+            8
+          ],
+          "tile": [
+            0,
+            3
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            16,
+            7
+          ],
+          "tile": [
+            6,
+            3
+          ],
+          "solid": false
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "title": "ПЕКАРНЯ ЭЛЛИ · ТЁПЛЫЙ ХЛЕБ",
+      "floor_tile": [
+        0,
+        0
+      ],
+      "wall_tile": [
+        3,
+        0
+      ],
+      "spawn_position": [
+        320,
+        276
+      ],
+      "exit_position": [
+        320,
+        306
+      ],
+      "furniture": [
+        {
+          "position": [
+            2,
+            3
+          ],
+          "tile": [
+            3,
+            2
+          ],
+          "solid": true,
+          "size": [
+            42,
+            28
+          ]
+        },
+        {
+          "position": [
+            2,
+            4
+          ],
+          "tile": [
+            3,
+            2
+          ],
+          "solid": true,
+          "size": [
+            42,
+            28
+          ]
+        },
+        {
+          "position": [
+            5,
+            3
+          ],
+          "tile": [
+            6,
+            1
+          ],
+          "solid": true,
+          "size": [
+            28,
+            22
+          ]
+        },
+        {
+          "position": [
+            6,
+            3
+          ],
+          "tile": [
+            4,
+            2
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            10,
+            4
+          ],
+          "tile": [
+            1,
+            1
+          ],
+          "solid": true,
+          "size": [
+            24,
+            18
+          ]
+        },
+        {
+          "position": [
+            11,
+            4
+          ],
+          "tile": [
+            2,
+            1
+          ],
+          "solid": true,
+          "size": [
+            18,
+            18
+          ]
+        },
+        {
+          "position": [
+            14,
+            3
+          ],
+          "tile": [
+            6,
+            3
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            15,
+            3
+          ],
+          "tile": [
+            6,
+            3
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            14,
+            5
+          ],
+          "tile": [
+            5,
+            3
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            16,
+            7
+          ],
+          "tile": [
+            0,
+            3
+          ],
+          "solid": false
+        },
+        {
+          "position": [
+            8,
+            2
+          ],
+          "tile": [
+            1,
             3
           ],
           "solid": false
