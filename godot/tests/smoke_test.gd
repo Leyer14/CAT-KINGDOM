@@ -227,6 +227,9 @@ func _run_tests() -> void:
 	game._toggle_sound()
 	if not _expect(game.sound_enabled, "sound can be re-enabled"):
 		return
+	# CI validates sound toggling and asset loading without starting real OGG
+	# playback, which otherwise remains active in a headless audio server.
+	game.sound_enabled = false
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
