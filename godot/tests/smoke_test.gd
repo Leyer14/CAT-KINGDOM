@@ -357,6 +357,8 @@ func _run_tests() -> void:
 	game.wood = 5
 	game.stone = 3
 	game.world.resources.clear()
+	game.player.position = Vector2(2200, 1600)
+	game.player.facing = Vector2.DOWN
 	game._craft_recipe("campfire")
 	if not _expect(game.world.structures.size() == 1 and game.world.structures[0].kind == "campfire", "campfire crafting creates a structure from its recipe"):
 		return
