@@ -18,3 +18,11 @@ Current prototype implementation uses collision layer 1 for the player and Stati
 - Door triggers are sensors, not solid bodies.
 - Every route around the village, each door, every shoreline approach and every interior exit must be included in smoke tests.
 - F3 toggles the existing collision-debug overlay; retain it during migration.
+
+
+## Interior rules
+- Interior rooms use 32×32 cells and visible wall perimeter tiles.
+- The south doorway remains open in both the room TileMap and wall collision.
+- Furniture collision is authored in `data/interiors.json` next to its tile coordinate.
+- The outdoor world collision tree is disabled while the player is in a room; it is restored on exit.
+- Every room must have a tested spawn point, an unblocked exit and a return point outside its own door.
