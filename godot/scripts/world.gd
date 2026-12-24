@@ -239,6 +239,21 @@ func _build_dungeon_map() -> void:
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	dungeon_loaded = true
 	_add_dungeon_walls()
+func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.name = obstacle_name
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var collision := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = dimensions
+	collision.shape = rectangle
+	collision.position = position + dimensions * 0.5
+	body.add_child(collision)
+	add_child(body)
+	debug_collision_rects.append(Rect2(position, dimensions))
+	return body
+
 func clear_built_structure_collisions() -> void:
 	for body in built_collision_bodies:
 		if is_instance_valid(body):
