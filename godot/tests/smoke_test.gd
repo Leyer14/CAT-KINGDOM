@@ -52,12 +52,17 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
-	if not _expect(game.interior_catalog.get("rooms", []).size() == 3 and game.world.exterior_doors.size() == 3, "three data-driven village buildings have matching exterior doors"):
+	if not _expect(game.interior_catalog.get("rooms", []).size() == 5 and game.world.exterior_doors.size() == 5, "five data-driven village buildings have matching exterior doors"):
 		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
 		return
 	game._update_context_prompt()
 	if not _expect(game.interaction_prompt.visible and game.interaction_prompt.text.contains("СОБРАТЬ"), "resource prompt matches the actual interaction radius"):
+		return
+	var available_ids := PackedStringArray()
+	for door in game.world.exterior_doors:
+		available_ids.append(String(door.id))
+	if not _expect(available_ids.has("herbalist") and available_ids.has("bakery"), "herbalist shop and bakery entrances are registered"):
 		return
 	# Exercise every exterior doorway, room tiles, furniture and the safe return path.
 	for door in game.world.exterior_doors:
@@ -76,7 +81,7 @@ func _run_tests() -> void:
 		if not _expect(game.interaction_prompt.text.contains("ВЫЙТИ ИЗ ЗДАНИЯ"), "exit prompt appears only beside the interior door"):
 			return
 		game.player.position = game.interior_room.spawn_position
-		if not _expect(game.interior_room.furniture_count >= 5 and game.interior_room.exit_position.y > 280.0, "interior contains authored furniture and a clear exit"):
+		if not _expect(game.interior_room.furniture_count >= 5 and game.interior_room.exit_position.y > 280.0, String(door.id) + " interior contains authored furniture and a clear exit"):
 			return
 		game.player.position = game.interior_room.exit_position
 		game.player.gather()
