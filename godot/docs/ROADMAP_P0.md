@@ -21,8 +21,9 @@ The current state is not yet a P0 vertical slice:
 3. **Village:** author a coherent 100×70 tile village with player home, market, tavern, smithy and NPC homes; implement doors, interiors, roof hiding and exit-safe scene routing.
 4. **People and story:** four villagers plus Mars (five named residents) with simple day schedules, role-specific conversations and five quests.
 5. **Core loop:** expand crops to 6–8, add tool tiers, 15 data-driven recipes, six buildables with placement preview/collision validation, timed fishing and better combat feedback.
-6. **Mine:** two connected floors, ore, chests, hazards, a mini-boss and a safe return path.
-7. **Verification:** automated save/migration, doors, route, crop, crafting, quest, combat and 30-minute play-loop checks; Windows x64 export.
+6. **Persistence:** move the existing ConfigFile to the separate three-slot SaveManager, verify migration from the previous single-file save and test independent slot load/save.
+7. **Mine:** two connected floors, ore, chests, hazards, a mini-boss and a safe return path.
+8. **Verification:** automated save/migration, doors, route, crop, crafting, quest, combat and 30-minute play-loop checks; Windows x64 export.
 
 ## Exit criteria
 No milestone is marked complete from documentation alone. Each code milestone must pass GDScript parsing, headless gameplay tests and Windows export. Actual Windows playtest is a separate manual verification item.
