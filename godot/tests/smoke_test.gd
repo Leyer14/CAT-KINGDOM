@@ -20,6 +20,12 @@ func _run_tests() -> void:
 	await process_frame
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
+	if not _expect(game.world.ground_layer != null, "custom CAT KINGDOM ground map loads"):
+		return
+	if not _expect(game.world.ground_layer.get_cell_atlas_coords(Vector2i(38, 17)) == Vector2i(6, 0), "visible water tiles align beneath the lake collision"):
+		return
+	if not _expect(game.world.ground_layer.get_cell_source_id(Vector2i(29, 28)) == 0, "village stone plaza is painted into the ground map"):
+		return
 	if not _expect(game.farm != null and game.farm.plots.size() == 20, "farm manager creates a 5 by 4 field"):
 		return
 	var first_plot: Vector2 = game.farm.plots[0].position

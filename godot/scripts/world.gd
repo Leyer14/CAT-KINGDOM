@@ -5,6 +5,9 @@ const FOREST_PORTAL := Vector2(3100, 500)
 const DUNGEON_PORTAL := Vector2(3480, 500)
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
+const GROUND_COLUMNS := 8
+const GROUND_ROWS := 4
+var ground_layer: TileMapLayer
 var resources: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var structures: Array[Dictionary] = []
@@ -46,10 +49,13 @@ func _build_kenney_map() -> void:
 			atlas.create_tile(Vector2i(x, y))
 	tile_set.add_source(atlas, 0)
 	atlas_tile_set = tile_set
+	_build_custom_ground()
 	var map_width: int = int(parsed.width)
 	var layers: Array = parsed.layers
 	for layer_index in range(layers.size()):
 		var layer_info: Dictionary = layers[layer_index]
+		if layer_index == 0:
+			continue
 		var map_layer := TileMapLayer.new()
 		map_layer.name = String(layer_info.name).replace("/", "_")
 		map_layer.tile_set = tile_set
@@ -67,6 +73,97 @@ func _build_kenney_map() -> void:
 	map_loaded = true
 	_populate_forest()
 	_add_forest_obstacles()
+func _build_custom_ground() -> void:
+	var texture := load("res://assets/catkingdom_ground.svg") as Texture2D
+	if texture == null:
+		push_warning("Custom CAT KINGDOM ground atlas is missing.")
+		return
+	var ground_set := TileSet.new()
+	ground_set.tile_size = Vector2i(16, 16)
+	var atlas := TileSetAtlasSource.new()
+	atlas.texture = texture
+	atlas.texture_region_size = Vector2i(16, 16)
+	atlas.separation = Vector2i.ZERO
+	for y in range(GROUND_ROWS):
+		for x in range(GROUND_COLUMNS):
+			atlas.create_tile(Vector2i(x, y))
+	ground_set.add_source(atlas, 0)
+	ground_layer = TileMapLayer.new()
+	ground_layer.name = "CAT_KINGDOM_Ground"
+	ground_layer.tile_set = ground_set
+	ground_layer.scale = Vector2(2, 2)
+	ground_layer.z_index = -10
+	add_child(ground_layer)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 241226
+	for y in range(100):
+		for x in range(100):
+			var pick := rng.randf()
+			var grass_tile := Vector2i(0, 0) if pick < 0.30 else (Vector2i(1, 0) if pick < 0.75 else Vector2i(2, 0))
+			ground_layer.set_cell(Vector2i(x, y), 0, grass_tile)
+
+	# Small, irregular flower and clover patches break up the grass without
+	# filling the walkable paths with visual noise.
+	for y in range(4, 96):
+		for x in range(4, 96):
+			if rng.randf() < 0.018 and not _near_main_path(Vector2i(x, y)):
+				var flower := [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1)][rng.randi_range(0, 2)]
+				ground_layer.set_cell(Vector2i(x, y), 0, flower)
+
+	# The lake tile field is placed under the matching lake collision polygon.
+	for y in range(12, 23):
+		for x in range(32, 45):
+			var dx := (float(x) - 38.5) / 5.2
+			var dy := (float(y) - 17.0) / 3.2
+			if dx * dx + dy * dy <= 1.0:
+				ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(6, 0))
+
+	# Cozy village square, farm yard and connected footpaths.
+	for y in range(25, 32):
+		for x in range(25, 33):
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(5, 0))
+	for y in range(39, 45):
+		for x in range(37, 44):
+			ground_layer.set_cell(Vector2i(x, y), 0, Vector2i(3, 0))
+	_paint_path(Vector2i(23, 26), Vector2i(29, 28), 1)
+	_paint_path(Vector2i(29, 28), Vector2i(40, 42), 1)
+	_paint_path(Vector2i(29, 28), Vector2i(34, 32), 1)
+	_paint_path(Vector2i(34, 32), Vector2i(50, 36), 1)
+	_paint_path(Vector2i(50, 36), Vector2i(68, 29), 1)
+	_paint_path(Vector2i(68, 29), Vector2i(84, 18), 1)
+	_paint_path(Vector2i(84, 18), Vector2i(97, 16), 1)
+	_paint_path(Vector2i(40, 42), Vector2i(55, 53), 1)
+	_paint_path(Vector2i(55, 53), Vector2i(72, 67), 1)
+	_paint_path(Vector2i(72, 67), Vector2i(82, 76), 1)
+	_paint_path(Vector2i(55, 53), Vector2i(58, 38), 1)
+
+func _near_main_path(cell: Vector2i) -> bool:
+	var protected_zones := [
+		Rect2i(20, 23, 14, 12),
+		Rect2i(34, 38, 12, 10),
+		Rect2i(32, 12, 14, 11)
+	]
+	for zone in protected_zones:
+		if zone.has_point(cell):
+			return true
+	return false
+
+func _paint_path(from_cell: Vector2i, to_cell: Vector2i, radius: int) -> void:
+	if ground_layer == null:
+		return
+	var steps := maxi(abs(to_cell.x - from_cell.x), abs(to_cell.y - from_cell.y)) * 3
+	steps = maxi(steps, 1)
+	for step in range(steps + 1):
+		var center := Vector2(from_cell).lerp(Vector2(to_cell), float(step) / float(steps))
+		var cell := Vector2i(roundi(center.x), roundi(center.y))
+		for y in range(-radius, radius + 1):
+			for x in range(-radius, radius + 1):
+				if x * x + y * y <= radius * radius + 1:
+					var pick := (cell.x * 17 + cell.y * 31 + x * 7 + y * 11) % 4
+					var tile := Vector2i(3, 0) if pick < 2 else Vector2i(4, 0)
+					ground_layer.set_cell(cell + Vector2i(x, y), 0, tile)
+
 func _populate_forest() -> void:
 	if atlas_tile_set == null:
 		return

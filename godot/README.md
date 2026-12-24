@@ -37,6 +37,7 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 
 The native Godot branch preserves the existing CAT KINGDOM exploration/combat foundation and adds a first farm-life progression loop:
 
+- Custom 16×16 pixel-art ground atlas with varied grass, flowers, dirt roads, stone village plaza, farmyard and a visible lake aligned to its collider.
 - 5×4 farm field near the village with tilling, planting, watering, multi-day growth and harvesting.
 - Three crop types with different growth times, seed prices and sale values.
 - Seed purchasing and crop sales through the village trader.
