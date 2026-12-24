@@ -244,7 +244,10 @@ func _run_tests() -> void:
 	var coins_before_fish_sale: int = game.coins
 	game.player.position = game.trader.position
 	game._on_gather_requested()
-	if not _expect(game.fish == 0 and game.coins == coins_before_fish_sale + 6, "trader buys caught fish"):
+	if not _expect(game.context_menu_mode == "trader", "trader menu opens before fish sale"):
+		return
+	game._on_context_action_selected(2)
+	if not _expect(game.fish == 0 and game.coins == coins_before_fish_sale + 6, "trader buys caught fish from context menu"):
 		return
 	var mira: Dictionary = game.villagers[0]
 	var mira_sprite: AnimatedSprite2D = mira.sprite
