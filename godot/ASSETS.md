@@ -13,6 +13,13 @@
 - Gray Cat Asset Pack by skristi — https://opengameart.org/content/gray-cat-asset-pack — CC BY 4.0. Legacy source files remain in the repository; the new player and NPC sprite sheet must not depend on these animations. Keep attribution in credits while any pack content remains shipped.
 - The previous `ASSET_SOURCES.md` tracks additional candidates and caveats. Candidates are not approved merely because they are free; read the exact archive license before integration.
 
+## Data-driven gameplay catalogues
+- `data/character_options.json` — coat colours, patterns, ear/tail silhouettes, outfit palettes and eye colours.
+- `data/crops.json` — eight crop growth, pricing, palette and starting-seed definitions.
+- `data/npcs.json` — four village resident profiles with home, work and social destinations.
+- `data/weather.json` — weighted sunny/cloudy/rainy day definitions.
+- `data/quests.json` — the story outline and four side-quest requirement/reward definitions.
+
 ## Integration rules
 1. Keep the source archive, LICENSE/README and attribution beside imported third-party assets.
 2. Prefer original CAT KINGDOM artwork for all new player-facing characters and props.
