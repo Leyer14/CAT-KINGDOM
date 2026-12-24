@@ -1,35 +1,51 @@
-# CAT KINGDOM — native Godot rebuild
+# CAT KINGDOM — native Godot desktop rebuild
 
-This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView game remains untouched on the main branch; this project is developed on the godot-rebuild branch.
+CAT KINGDOM is being rebuilt as an original cozy open-world life-sim action RPG. The design combines a daily farm loop, village economy, crafting and gathering with exploration, combat, quests, equipment progression and dungeon expeditions. It is inspired by the cozy farm-life pacing of Stardew Valley, but uses original CAT KINGDOM characters, world, writing and visual identity.
 
-## Current playable foundation
+## Engine and desktop target
 
-- Godot 4.4.1, mobile GL Compatibility renderer, landscape Android layout.
-- Kenney Roguelike/RPG 16×16 atlas (CC0) and a converted 100×100 Tiled sample map.
-- A generated forest canopy and flower scatter layered over the imported tilemap.
-- Two additional explorable sub-biomes inside the forest map: the Frost Grove with rare crystals and wraith patrols, and the Ember Marsh with medicinal herbs and tougher wildlife.
-- Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
-- Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
-- Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
-- Touch joystick, five mobile action buttons (including dodge), keyboard controls, forest/dungeon minimap and pause/save/exit menu.
-- Combat, dodge invulnerability, enemy pursuit/respawn and hit flashes, forest guardian boss, resource gathering/regeneration, berry healing, village trader, campfire building/healing, weapon upgrades, hunt/gathering quests, a short story finale, day/night tint, sound toggle and persistent saves.
-- In-game credits dialog and asset/license ledger at assets/ASSET_SOURCES.md.
+- Godot Engine 4.8 Stable, standard GDScript build (no paid engine license or .NET dependency).
+- Primary desktop target: Windows 10/11 x86_64.
+- Renderer: Godot GL Compatibility for broad hardware support and crisp pixel-art rendering.
+- Main scene: `scenes/main.tscn`.
+- Windows CI export: `.github/workflows/windows-desktop.yml`.
+- Windows export preset: `Windows Desktop`.
 
-## Open in Godot
+Open the `godot` folder in Godot 4.8, let the editor import resources, then press F6/F5 or run the Windows export preset.
 
-Open this directory in Godot 4.4.1 or newer. Main scene: scenes/main.tscn.
+## Desktop controls
 
-## Automated checks
+- WASD / arrow keys — move.
+- F — attack.
+- E — interact, gather, use portals and work farm plots.
+- Space — dodge.
+- 1 / 2 / 3 — select turnip, carrot or moonberry seeds.
+- T — buy the selected seed near Mars the trader.
+- N — sleep at a built campfire and advance one day.
+- B — build a campfire.
+- U — upgrade the sword.
+- Q — claim completed quests.
+- Esc — pause; F11 — toggle fullscreen.
+- Mouse — activate desktop interface controls.
 
-The Godot workflow imports the project, parses all scripts, runs gameplay smoke tests (map, atlas, animations, audio, gathering, combat, trader, crafting, quests and save/load), then launches the scene headlessly.
+## Gameplay systems
 
-The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI debug keystore; this is not a Play Store release signature.
+The native Godot branch preserves the existing CAT KINGDOM exploration/combat foundation and adds a first farm-life progression loop:
 
-## Current limitations — not release-ready yet
+- 5×4 farm field near the village with tilling, planting, watering, multi-day growth and harvesting.
+- Three crop types with different growth times, seed prices and sale values.
+- Seed purchasing and crop sales through the village trader.
+- Four-season calendar with 28-day seasons.
+- Sleeping by a campfire to advance the day, restore health/stamina and progress watered crops.
+- Persistent farm plots, seeds and harvest inventory in the save file.
+- Windows x86_64 export and CI smoke tests.
 
-- Current world has a forest village and one small indoor ruin chamber. More hand-authored regions, biomes and dungeon rooms remain to be built.
-- Basic collisions block the lake, major village buildings and dungeon room boundaries; fine-grained collision for every tree, fence, prop and tile still needs work.
-- Frost Grove and Ember Marsh currently use hand-shaped tinted ground regions over the forest tilemap; their terrain tiles and bespoke structures still need a dedicated art pass.
-- Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
-- No physical Android device compatibility/performance test has been completed.
-- The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
+Existing forest, Frost Grove, Ember Marsh, dungeon, gathering, combat, NPC, story quest and equipment systems remain part of the project.
+
+## Automated checks and build
+
+The Windows workflow imports the project, parses all GDScript files, runs the gameplay smoke suite, exports a Windows x86_64 executable and uploads the packaged build as a GitHub Actions artifact.
+
+## Production roadmap
+
+This is an active development branch, not yet a release candidate. Remaining production work includes additional hand-authored biomes and connected world regions, more interior maps and dungeons, richer NPC schedules/relationships/dialogue, deeper crop/season content, fishing/cooking, more enemy families and boss patterns, accessibility/options, controller support, balance, performance profiling and an end-to-end Windows playtest.

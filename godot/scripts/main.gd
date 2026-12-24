@@ -3,9 +3,11 @@ const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
 const MiniMapScript = preload("res://scripts/minimap.gd")
+const FarmingScript = preload("res://scripts/farming.gd")
 const SAVE_PATH := "user://cat_kingdom.save"
 var player: KingdomPlayer
 var world: KingdomWorld
+var farm
 var trader: AnimatedSprite2D
 var sfx_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
@@ -14,6 +16,7 @@ var hp_label: Label
 var stamina_label: Label
 var resource_label: Label
 var quest_label: Label
+var farm_label: Label
 var clock_label: Label
 var toast_label: Label
 var pause_panel: PanelContainer
@@ -45,6 +48,9 @@ func _ready() -> void:
 	world = WorldScript.new()
 	world.name = "World"
 	add_child(world)
+	farm = FarmingScript.new()
+	farm.name = "Farm"
+	add_child(farm)
 	player = PlayerScript.new()
 	player.name = "Player"
 	player.add_to_group("player")
@@ -66,7 +72,7 @@ func _build_hud() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(290, 190)
+	panel.custom_minimum_size = Vector2(330, 285)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(panel)
 	var stack := VBoxContainer.new()
@@ -91,6 +97,37 @@ func _build_hud() -> void:
 	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(quest_label)
+	farm_label = Label.new()
+	farm_label.add_theme_font_size_override("font_size", 11)
+	farm_label.add_theme_color_override("font_color", Color("#cde6b7"))
+	stack.add_child(farm_label)
+	var seed_row := HBoxContainer.new()
+	for seed_info in [{"id": "turnip", "label": "1 РЕПА"}, {"id": "carrot", "label": "2 МОРКОВЬ"}, {"id": "moonberry", "label": "3 ЛУННАЯ"}]:
+		var seed_button := Button.new()
+		seed_button.text = seed_info.label
+		seed_button.custom_minimum_size = Vector2(0, 29)
+		seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seed_button.add_theme_font_size_override("font_size", 9)
+		seed_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
+		seed_button.pressed.connect(_select_seed.bind(String(seed_info.id)))
+		seed_row.add_child(seed_button)
+	stack.add_child(seed_row)
+	var farm_actions := HBoxContainer.new()
+	var buy_seed_button := Button.new()
+	buy_seed_button.text = "КУПИТЬ СЕМЕНА"
+	buy_seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	buy_seed_button.add_theme_font_size_override("font_size", 9)
+	buy_seed_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	buy_seed_button.pressed.connect(_buy_selected_seed)
+	farm_actions.add_child(buy_seed_button)
+	var sell_crop_button := Button.new()
+	sell_crop_button.text = "ПРОДАТЬ УРОЖАЙ"
+	sell_crop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sell_crop_button.add_theme_font_size_override("font_size", 9)
+	sell_crop_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	sell_crop_button.pressed.connect(_sell_crops)
+	farm_actions.add_child(sell_crop_button)
+	stack.add_child(farm_actions)
 	var quest_button := Button.new()
 	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
 	quest_button.custom_minimum_size = Vector2(0, 30)
@@ -124,7 +161,8 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · Esc пауза · B костёр · U меч"
+	help.text = "WASD · F атака · E грядка/действие · Space рывок · 1–3 семена · T купить · N сон у костра · B костёр · U меч · Esc пауза"
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
@@ -266,9 +304,12 @@ func _process(delta: float) -> void:
 		toast_label.text = ""
 	enemy_hit_cooldown = maxf(0.0, enemy_hit_cooldown - delta)
 	game_minutes += delta * 2.0
-	if game_minutes >= 1440.0:
+	while game_minutes >= 1440.0:
 		game_minutes -= 1440.0
 		game_day += 1
+		var matured := farm.advance_day()
+		if matured > 0:
+			_show_toast("Новый день! Созрело культур: %d" % matured)
 	if Input.is_action_just_pressed("attack"):
 		player.do_attack()
 	if Input.is_action_just_pressed("interact"):
@@ -288,6 +329,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			upgrade_weapon()
 		KEY_Q:
 			_claim_quests()
+		KEY_1:
+			_select_seed("turnip")
+		KEY_2:
+			_select_seed("carrot")
+		KEY_3:
+			_select_seed("moonberry")
+		KEY_T:
+			_buy_selected_seed()
+		KEY_N:
+			_sleep_at_campfire()
+		KEY_F11:
+			_toggle_fullscreen()
 func _update_clock() -> void:
 	if not is_instance_valid(clock_label):
 		return
@@ -295,7 +348,10 @@ func _update_clock() -> void:
 	var hour := int(total_minutes / 60) % 24
 	var minute := total_minutes % 60
 	var sun := "☀" if hour >= 6 and hour < 19 else "☾"
-	clock_label.text = "%s День %d  ·  %02d:%02d" % [sun, game_day, hour, minute]
+	var seasons := ["Весна", "Лето", "Осень", "Зима"]
+	var season_index := int((game_day - 1) / 28) % seasons.size()
+	var season_day := ((game_day - 1) % 28) + 1
+	clock_label.text = "%s %s · День %d · %02d:%02d" % [sun, seasons[season_index], season_day, hour, minute]
 	var tint := Color("#ffffff")
 	if hour >= 20 or hour < 5:
 		tint = Color("#8794c4")
@@ -351,6 +407,12 @@ func _on_gather_requested() -> void:
 			_show_toast("Ты вернулся в лесную деревню")
 		_save_game()
 		return
+	var farm_message: String = farm.interact_at(player.position)
+	if not farm_message.is_empty():
+		_show_toast(farm_message)
+		_update_hud()
+		_save_game()
+		return
 	for structure in world.structures:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
 			player.heal(30)
@@ -381,16 +443,17 @@ func _on_gather_requested() -> void:
 			_update_hud()
 			_save_game()
 			return
-		if berries > 0:
-			var sold := berries
-			coins += sold * 4
+		if berries > 0 or farm.get_total_harvest() > 0:
+			var berry_income := berries * 4
+			var crop_income: int = farm.sell_all()
 			berries = 0
-			_show_toast("Марс купил ягоды: +%d монет" % (sold * 4))
+			coins += berry_income + crop_income
+			_show_toast("Марс купил товары: +%d монет" % (berry_income + crop_income))
 			_play_sfx("handleCoins.ogg")
 			_update_hud()
 			_save_game()
 		else:
-			_show_toast("Марс: ягоды куплю по 4 монеты. Лесной страж ждёт на востоке!")
+			_show_toast("Марс: ягоды и урожай покупаю. Лесной страж ждёт на востоке!")
 		return
 	var target_index := -1
 	var best_distance := 64.0
@@ -479,6 +542,60 @@ func upgrade_weapon() -> void:
 	_show_toast("Меч улучшен до уровня %d" % weapon_level)
 	_update_hud()
 	_save_game()
+func _select_seed(seed_id: String) -> void:
+	farm.select_seed(seed_id)
+	_show_toast("Выбраны семена: %s" % farm.get_selected_seed_name())
+	_update_hud()
+
+func _buy_selected_seed() -> void:
+	if trader == null or player.position.distance_to(trader.position) > 120.0:
+		_show_toast("Покупать семена можно у Марса в деревне")
+		return
+	var price: int = farm.get_seed_price(farm.selected_seed)
+	if coins < price:
+		_show_toast("Не хватает монет: нужно %d" % price)
+		return
+	coins -= price
+	farm.add_seed(farm.selected_seed)
+	_play_sfx("handleCoins.ogg")
+	_show_toast("Куплены семена: %s" % farm.get_selected_seed_name())
+	_update_hud()
+	_save_game()
+
+func _sell_crops() -> void:
+	if trader == null or player.position.distance_to(trader.position) > 120.0:
+		_show_toast("Продать урожай можно у Марса в деревне")
+		return
+	var income: int = farm.sell_all()
+	if income <= 0:
+		_show_toast("Пока нечего продавать")
+		return
+	coins += income
+	_play_sfx("handleCoins.ogg")
+	_show_toast("Урожай продан: +%d монет" % income)
+	_update_hud()
+	_save_game()
+
+func _sleep_at_campfire() -> void:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
+			game_day += 1
+			game_minutes = 8.0 * 60.0
+			var matured := farm.advance_day()
+			player.heal(player.MAX_HEALTH)
+			player.stamina = player.MAX_STAMINA
+			player.stamina_changed.emit(player.stamina)
+			_show_toast("Доброе утро! Новый день. Созрело культур: %d" % matured)
+			_update_hud()
+			_save_game()
+			return
+	_show_toast("Чтобы лечь спать, построй костёр и подойди к нему")
+
+func _toggle_fullscreen() -> void:
+	var current_mode := DisplayServer.window_get_mode()
+	var target_mode := DisplayServer.WINDOW_MODE_WINDOWED if current_mode == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(target_mode)
+
 func _claim_quests() -> void:
 	var reward_count := 0
 	var coins_awarded := 0
@@ -543,6 +660,8 @@ func _update_hud(_value = null) -> void:
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
 	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
+	if is_instance_valid(farm_label):
+		farm_label.text = "ФЕРМА · %s: %d семян · урожай %d" % [farm.get_selected_seed_name(), farm.get_seed_count(farm.selected_seed), farm.get_total_harvest()]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
@@ -570,6 +689,7 @@ func _save_game() -> void:
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
+	cfg.set_value("farm", "state", farm.get_save_data())
 	cfg.save(SAVE_PATH)
 func _load_game() -> void:
 	var cfg := ConfigFile.new()
@@ -606,4 +726,8 @@ func _load_game() -> void:
 		for entry in saved:
 			if entry is Dictionary:
 				target.append(entry)
+	var farm_data: Variant = cfg.get_value("farm", "state", {})
+	if farm_data is Dictionary:
+		farm.load_save_data(farm_data)
 	world.queue_redraw()
+	farm.queue_redraw()

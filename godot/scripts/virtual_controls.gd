@@ -8,9 +8,11 @@ var joystick_radius := 58.0
 func _ready() -> void:
 	add_to_group("virtual_controls")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_STOP
 	if not DisplayServer.is_touchscreen_available():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		visible = false
 		return
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_button("ATTACK", Vector2(1, 1), Vector2(-174, -142), "attack")
 	_build_button("GATHER", Vector2(1, 1), Vector2(-88, -142), "gather")
 	_build_button("CAMP", Vector2(1, 1), Vector2(-174, -70), "camp")

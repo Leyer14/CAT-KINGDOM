@@ -20,6 +20,21 @@ func _run_tests() -> void:
 	await process_frame
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
+	if not _expect(game.farm != null and game.farm.plots.size() == 20, "farm manager creates a 5 by 4 field"):
+		return
+	var first_plot: Vector2 = game.farm.plots[0].position
+	game.farm.interact_at(first_plot)
+	game.farm.interact_at(first_plot)
+	game.farm.interact_at(first_plot)
+	if not _expect(game.farm.plots[0].watered and game.farm.seeds.turnip == 7, "player can till, plant and water a crop"):
+		return
+	game.farm.advance_day()
+	game.farm.advance_day()
+	if not _expect(game.farm.plots[0].mature, "watered turnip grows over two in-game days"):
+		return
+	game.farm.interact_at(first_plot)
+	if not _expect(game.farm.harvest.turnip == 1, "mature crop can be harvested into inventory"):
+		return
 	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
 	if not _expect(game.world.biome_regions.size() == 2, "frost grove and ember marsh regions are registered"):
@@ -135,7 +150,7 @@ func _run_tests() -> void:
 		return
 	var coins_before_trade: int = game.coins
 	game.player.gather()
-	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 8, "trader buys berries"):
+	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 22, "trader buys berries and the harvested turnip"):
 		return
 	game.wood = 5
 	game.stone = 3
@@ -161,9 +176,11 @@ func _run_tests() -> void:
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "hunt, gathering and rare collection quests can be claimed"):
 		return
 	game.wood = 17
+	game.farm.seeds.turnip = 7
 	game.sound_enabled = false
 	game._save_game()
 	game.wood = 0
+	game.farm.seeds.turnip = 0
 	game.weapon_level = 1
 	game.world.structures.clear()
 	game.hunt_claimed = false
@@ -174,6 +191,8 @@ func _run_tests() -> void:
 	game.boss_defeated = false
 	game._load_game()
 	if not _expect(game.wood == 17, "inventory persists across save/load"):
+		return
+	if not _expect(game.farm.seeds.turnip == 7, "farm seed inventory persists across save/load"):
 		return
 	if not _expect(game.weapon_level == 2, "weapon upgrade persists"):
 		return

@@ -1,0 +1,54 @@
+name: CAT KINGDOM Windows desktop build
+on:
+  push:
+    branches: [windows-stardew]
+    paths:
+      - "godot/**"
+      - ".github/workflows/windows-desktop.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cat-kingdom-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.8 Stable and Windows export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8
+          use-dotnet: false
+          include-templates: true
+      - name: Import project resources
+        run: godot --headless --editor --path godot --import
+      - name: Parse all GDScript files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for script in godot/scripts/*.gd; do
+            echo "Checking ${script}"
+            godot --headless --path godot --check-only --script "res://scripts/${script#godot/scripts/}"
+          done
+      - name: Run gameplay smoke tests
+        run: godot --headless --path godot --script res://tests/smoke_test.gd
+      - name: Export Windows x86_64
+        run: |
+          mkdir -p /tmp/cat-kingdom-windows
+          godot --headless --path godot --export-release "Windows Desktop" /tmp/cat-kingdom-windows/CAT-KINGDOM.exe
+          test -s /tmp/cat-kingdom-windows/CAT-KINGDOM.exe
+          ls -lh /tmp/cat-kingdom-windows
+      - name: Package Windows build
+        run: |
+          cd /tmp/cat-kingdom-windows
+          zip -9 CAT-KINGDOM-Windows-x86_64.zip CAT-KINGDOM.exe
+          unzip -t CAT-KINGDOM-Windows-x86_64.zip
+          sha256sum CAT-KINGDOM-Windows-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CAT-KINGDOM-Windows-x86_64
+          path: /tmp/cat-kingdom-windows/CAT-KINGDOM-Windows-x86_64.zip
+          retention-days: 30
