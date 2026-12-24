@@ -50,6 +50,20 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.pause_panel != null, "pause menu is available"):
 		return
+	if not _expect(game.inventory_dialog != null and game.journal_dialog != null, "PC inventory and quest journal windows are available"):
+		return
+	game._refresh_inventory_dialog()
+	if not _expect(game.inventory_dialog.dialog_text.contains("РЕСУРСЫ"), "inventory shows current resources"):
+		return
+	game._refresh_journal_dialog()
+	if not _expect(game.journal_dialog.dialog_text.contains("ГЛАВНАЯ ИСТОРИЯ"), "journal shows main story and daily quests"):
+		return
+	var has_gamepad_motion := false
+	for input_event in InputMap.action_get_events("move_left"):
+		if input_event is InputEventJoypadMotion:
+			has_gamepad_motion = true
+	if not _expect(has_gamepad_motion, "desktop build registers gamepad movement"):
+		return
 	game._toggle_pause()
 	if not _expect(paused and game.pause_panel.visible, "pause menu pauses the world"):
 		return

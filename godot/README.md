@@ -15,14 +15,17 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 
 ## Desktop controls
 
-- WASD / arrow keys — move.
-- F — attack.
-- E — interact, gather, use portals and work farm plots.
+- WASD / arrow keys or left gamepad stick — move.
+- F or left mouse button — attack; gamepad X — attack.
+- E or right mouse button — interact, gather, use portals and work farm plots; gamepad A — interact.
+- Gamepad B — dodge; gamepad Start — pause.
 - Space — dodge.
 - 1 / 2 / 3 — select turnip, carrot or moonberry seeds.
 - T — buy the selected seed near Mars the trader.
 - G — cast/cancel a fishing line at the lake; E reels in on a bite.
 - C — cook fish stew at a built campfire; V — eat a meal.
+- I — open the inventory; J — open the quest journal.
+- Left mouse — attack; right mouse — interact.
 - N — sleep at a built campfire and advance one day.
 - B — build a campfire.
 - U — upgrade the sword.
@@ -42,6 +45,7 @@ The native Godot branch preserves the existing CAT KINGDOM exploration/combat fo
 - Campfire cooking: combine fish and berries into a restorative stew that restores health and stamina.
 - Sleeping by a campfire to advance the day, restore health/stamina and progress watered crops.
 - Persistent farm plots, seeds, harvest, fish and meals in the save file.
+- Dedicated PC inventory and quest-journal windows, mouse combat/interactions and Xbox-style gamepad bindings.
 - Windows x86_64 export and CI smoke tests.
 
 Existing forest, Frost Grove, Ember Marsh, dungeon, gathering, combat, NPC, story quest and equipment systems remain part of the project.

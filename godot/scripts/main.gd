@@ -20,6 +20,8 @@ var farm_label: Label
 var clock_label: Label
 var toast_label: Label
 var pause_panel: PanelContainer
+var inventory_dialog: AcceptDialog
+var journal_dialog: AcceptDialog
 var virtual_controls: Control
 var sound_button: Button
 var sound_enabled := true
@@ -51,6 +53,7 @@ const LAKE_FISHING_CENTER := Vector2(1200, 850)
 const LAKE_FISHING_RADIUS := 360.0
 func _ready() -> void:
 	add_to_group("game_root")
+	_setup_gamepad_controls()
 	world = WorldScript.new()
 	world.name = "World"
 	add_child(world)
@@ -78,7 +81,7 @@ func _build_hud() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(330, 285)
+	panel.custom_minimum_size = Vector2(330, 350)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(panel)
 	var stack := VBoxContainer.new()
@@ -177,6 +180,32 @@ func _build_hud() -> void:
 	layer.add_child(credits_dialog)
 	credits_button.pressed.connect(credits_dialog.popup_centered)
 	stack.add_child(credits_button)
+	inventory_dialog = AcceptDialog.new()
+	inventory_dialog.title = "Рюкзак королевства"
+	inventory_dialog.dialog_text = ""
+	inventory_dialog.min_size = Vector2i(440, 420)
+	layer.add_child(inventory_dialog)
+	journal_dialog = AcceptDialog.new()
+	journal_dialog.title = "Журнал путешественника"
+	journal_dialog.dialog_text = ""
+	journal_dialog.min_size = Vector2i(480, 440)
+	layer.add_child(journal_dialog)
+	var notebook_row := HBoxContainer.new()
+	var inventory_button := Button.new()
+	inventory_button.text = "РЮКЗАК  [I]"
+	inventory_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inventory_button.add_theme_font_size_override("font_size", 9)
+	inventory_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	inventory_button.pressed.connect(_open_inventory)
+	notebook_row.add_child(inventory_button)
+	var journal_button := Button.new()
+	journal_button.text = "ЖУРНАЛ  [J]"
+	journal_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	journal_button.add_theme_font_size_override("font_size", 9)
+	journal_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
+	journal_button.pressed.connect(_open_journal)
+	notebook_row.add_child(journal_button)
+	stack.add_child(notebook_row)
 	var pause_button := Button.new()
 	pause_button.text = "Ⅱ  ПАУЗА"
 	pause_button.custom_minimum_size = Vector2(0, 26)
@@ -185,7 +214,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD · F атака · E действие/грядка/поймать · G рыбалка · C готовить · V блюдо · Space рывок · 1–3 семена · T купить · N сон · B костёр · U меч · Esc пауза"
+	help.text = "WASD/стик · ЛКМ/F атака · ПКМ/E действие · I рюкзак · J журнал · G рыбалка · C готовить · V блюдо · Space/B dodge · 1–3 семена · T купить · N сон · U меч · Esc пауза"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
@@ -202,6 +231,69 @@ func _build_hud() -> void:
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
 	_build_pause_menu(layer)
+func _setup_gamepad_controls() -> void:
+	var motion_bindings: Array[Dictionary] = [
+		{"action": "move_left", "axis": JOY_AXIS_LEFT_X, "value": -1.0},
+		{"action": "move_right", "axis": JOY_AXIS_LEFT_X, "value": 1.0},
+		{"action": "move_up", "axis": JOY_AXIS_LEFT_Y, "value": -1.0},
+		{"action": "move_down", "axis": JOY_AXIS_LEFT_Y, "value": 1.0}
+	]
+	for binding in motion_bindings:
+		var motion := InputEventJoypadMotion.new()
+		motion.axis = int(binding.axis)
+		motion.axis_value = float(binding.value)
+		InputMap.action_add_event(String(binding.action), motion)
+	var button_bindings: Array[Dictionary] = [
+		{"action": "interact", "button": JOY_BUTTON_A},
+		{"action": "attack", "button": JOY_BUTTON_X},
+		{"action": "dodge", "button": JOY_BUTTON_B}
+	]
+	for binding in button_bindings:
+		var button := InputEventJoypadButton.new()
+		button.button_index = int(binding.button)
+		InputMap.action_add_event(String(binding.action), button)
+
+func _refresh_inventory_dialog() -> void:
+	if not is_instance_valid(inventory_dialog):
+		return
+	var harvest_text := "Репа %d · Морковь %d · Лунная ягода %d" % [
+		int(farm.harvest.get("turnip", 0)),
+		int(farm.harvest.get("carrot", 0)),
+		int(farm.harvest.get("moonberry", 0))
+	]
+	var seed_text := "Репа %d · Морковь %d · Лунная ягода %d" % [
+		farm.get_seed_count("turnip"),
+		farm.get_seed_count("carrot"),
+		farm.get_seed_count("moonberry")
+	]
+	inventory_dialog.dialog_text = "РЮКЗАК КОРОЛЕВСТВА\n\nРЕСУРСЫ\nДерево: %d\nКамень: %d\nЯгоды: %d\nРыба: %d\nРыбное рагу: %d\nМонеты: %d\n\nФЕРМА\nСемена: %s\nСобранный урожай: %s\n\nСНАРЯЖЕНИЕ\nМеч: уровень %d\nЗдоровье: %d/%d\nВыносливость: %d/%d\nОпыт: %d" % [
+		wood, stone, berries, fish, meals, coins, seed_text, harvest_text,
+		weapon_level, player.health, player.MAX_HEALTH, roundi(player.stamina),
+		player.MAX_STAMINA, xp
+	]
+
+func _refresh_journal_dialog() -> void:
+	if not is_instance_valid(journal_dialog):
+		return
+	var seasons := ["Весна", "Лето", "Осень", "Зима"]
+	var season_index := int((game_day - 1) / 28) % seasons.size()
+	var season_day := ((game_day - 1) % 28) + 1
+	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери 10 дерева и 5 камня" if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён — королевство развивается"))
+	var hunt_status := "Выполнено" if hunt_claimed else "%d/5 поверженных врагов" % kills
+	var gather_status := "Выполнено" if gather_claimed else "%d/10 единиц древесины" % wood_gathered_total
+	var rare_status := "Выполнено" if rare_quest_claimed else "%d/3 кристаллов · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
+	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
+		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status
+	]
+
+func _open_inventory() -> void:
+	_refresh_inventory_dialog()
+	inventory_dialog.popup_centered()
+
+func _open_journal() -> void:
+	_refresh_journal_dialog()
+	journal_dialog.popup_centered()
+
 func _setup_audio() -> void:
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.volume_db = -9.0
@@ -343,6 +435,20 @@ func _process(delta: float) -> void:
 	_update_footsteps(delta)
 	_update_clock()
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			player.do_attack()
+			return
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			player.gather()
+			return
+	if event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_START:
+			_toggle_pause()
+			return
+		if event.button_index == JOY_BUTTON_Y:
+			_claim_quests()
+			return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.physical_keycode:
@@ -368,6 +474,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_fullscreen()
 		KEY_G:
 			_start_fishing()
+		KEY_I:
+			_open_inventory()
+		KEY_J:
+			_open_journal()
 		KEY_C:
 			_cook_meal()
 		KEY_V:
