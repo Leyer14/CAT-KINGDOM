@@ -17,6 +17,7 @@ var invulnerable_timer := 0.0
 var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
+var dungeon_floor := 1
 var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 var _camera_dungeon_state := false
@@ -170,7 +171,7 @@ func _physics_process(delta: float) -> void:
 		velocity = direction.normalized() * (SPEED * 1.48 if sprinting else SPEED)
 	move_and_slide()
 	if in_dungeon:
-		position.x = clampf(position.x, 3450, 4070)
+		position.x = clampf(position.x, 3450, 4850)
 		position.y = clampf(position.y, 280, 744)
 	else:
 		position.x = clampf(position.x, 20, 3180)
@@ -192,7 +193,7 @@ func _update_camera_region() -> void:
 		return
 	_camera_dungeon_state = in_dungeon
 	camera.limit_left = 3200 if in_dungeon else 0
-	camera.limit_right = 6400 if in_dungeon else 3200
+	camera.limit_right = 5056 if in_dungeon else 3200
 	camera.limit_top = 0
 	camera.limit_bottom = 3200
 
