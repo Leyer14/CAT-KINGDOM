@@ -343,8 +343,8 @@ func ensure_starting_resources() -> void:
 	# starter nodes so returning players are not stranded without nearby wood.
 	var starters: Array[Dictionary] = [
 		{"position": Vector2(660, 850), "kind": "berry", "amount": 3},
-		{"position": Vector2(870, 790), "kind": "tree", "amount": 3},
-		{"position": Vector2(760, 970), "kind": "rock", "amount": 3},
+		{"position": Vector2(850, 790), "kind": "tree", "amount": 3},
+		{"position": Vector2(760, 950), "kind": "rock", "amount": 3},
 		{"position": Vector2(560, 960), "kind": "herb", "amount": 2},
 		{"position": Vector2(1060, 730), "kind": "tree", "amount": 3},
 		{"position": Vector2(1115, 1010), "kind": "rock", "amount": 3},
@@ -480,9 +480,9 @@ func _draw_resource(node: Dictionary, resource_index: int = -1) -> void:
 			draw_line(p + Vector2(-8, 11), p + Vector2(-3, -13), Color("#4c8b49"), 3.0)
 			draw_line(p + Vector2(0, 11), p + Vector2(2, -17), Color("#6aa65a"), 3.0)
 			draw_line(p + Vector2(7, 11), p + Vector2(6, -9), Color("#4b8e4a"), 3.0)
-			draw_ellipse(Rect2(p.x - 16, p.y - 12, 12, 6), Color("#a7d47b"))
-			draw_ellipse(Rect2(p.x - 2, p.y - 17, 12, 7), Color("#8fc46b"))
-			draw_ellipse(Rect2(p.x + 3, p.y - 5, 12, 6), Color("#b2db7e"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-17, -8), p + Vector2(-7, -13), p + Vector2(-3, -5), p + Vector2(-12, -2)]), Color("#a7d47b"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-2, -15), p + Vector2(7, -19), p + Vector2(10, -10), p + Vector2(2, -7)]), Color("#8fc46b"))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(4, -5), p + Vector2(14, -9), p + Vector2(16, 0), p + Vector2(7, 2)]), Color("#b2db7e"))
 		"crystal":
 			draw_circle(p, 22, Color(0.38, 0.85, 0.94, 0.12 + 0.05 * sin(animation_time * 2.5)))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -22), p + Vector2(13, -3), p + Vector2(7, 15), p + Vector2(-7, 15), p + Vector2(-13, -3)]), Color("#8fe6f2"))
