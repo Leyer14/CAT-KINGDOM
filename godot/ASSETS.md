@@ -20,6 +20,9 @@
 - `data/weather.json` — weighted sunny/cloudy/rainy day definitions.
 - `data/quests.json` — the story outline and four side-quest requirement/reward definitions.
 
+## Data-driven gameplay catalogues
+- `data/recipes.json` — 15 crafting/cooking recipes, required station, ingredient cost and output.
+
 ## Integration rules
 1. Keep the source archive, LICENSE/README and attribution beside imported third-party assets.
 2. Prefer original CAT KINGDOM artwork for all new player-facing characters and props.
