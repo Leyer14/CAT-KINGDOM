@@ -19,6 +19,8 @@ var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
 var show_collision_debug := false
 var highlighted_resource_index := -1
+var built_collision_bodies: Array[StaticBody2D] = []
+var built_collision_rects: Array[Rect2] = []
 var debug_collision_rects: Array[Rect2] = []
 var debug_collision_polygons: Array[PackedVector2Array] = []
 func _ready() -> void:
@@ -237,7 +239,29 @@ func _build_dungeon_map() -> void:
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	dungeon_loaded = true
 	_add_dungeon_walls()
-func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> void:
+func can_place_structure(position: Vector2) -> bool:
+	if position.x < 64.0 or position.y < 64.0 or position.x > 3120.0 or position.y > 3120.0:
+		return false
+	var lake_delta := Vector2((position.x - 1216.0) / 170.0, (position.y - 544.0) / 112.0)
+	if lake_delta.length_squared() < 1.15:
+		return false
+	for rect in debug_collision_rects:
+		if rect.grow(12.0).has_point(position):
+			return false
+	for resource in resources:
+		if bool(resource.get("alive", false)) and position.distance_to(resource.position) < 34.0:
+			return false
+	for structure in structures:
+		if position.distance_to(structure.get("position", Vector2.ZERO)) < 36.0:
+			return false
+	return true
+
+func add_built_structure(kind: String, position: Vector2) -> void:
+	structures.append({"kind": kind, "position": position})
+	rebuild_structure_collisions()
+	queue_redraw()
+
+func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> StaticBody2D:
 	var body := StaticBody2D.new()
 	body.name = obstacle_name
 	body.collision_layer = 1
@@ -250,6 +274,101 @@ func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Ve
 	body.add_child(collision)
 	add_child(body)
 	debug_collision_rects.append(Rect2(position, dimensions))
+	return body
+func rebuild_structure_collisions() -> void:
+	for body in built_collision_bodies:
+		if is_instance_valid(body):
+			body.queue_free()
+	for rect in built_collision_rects:
+		debug_collision_rects.erase(rect)
+	built_collision_bodies.clear()
+	built_collision_rects.clear()
+	for structure in structures:
+		var kind := String(structure.get("kind", ""))
+		var p: Vector2 = structure.get("position", Vector2.ZERO)
+		var obstacle_position := p
+		var dimensions := Vector2.ZERO
+		match kind:
+			"fence", "gate":
+				obstacle_position = p + Vector2(-14, -5)
+				dimensions = Vector2(28, 10)
+			"bench":
+				obstacle_position = p + Vector2(-12, -5)
+				dimensions = Vector2(24, 10)
+			"chest":
+				obstacle_position = p + Vector2(-9, -8)
+				dimensions = Vector2(18, 16)
+			"barrel":
+				obstacle_position = p + Vector2(-8, -9)
+				dimensions = Vector2(16, 18)
+			"stone_statue":
+				obstacle_position = p + Vector2(-8, -10)
+				dimensions = Vector2(16, 20)
+		if dimensions == Vector2.ZERO:
+			continue
+		var body := _add_rect_obstacle("Built_" + kind, obstacle_position, dimensions)
+		built_collision_bodies.append(body)
+		built_collision_rects.append(Rect2(obstacle_position, dimensions))
+
+
+func clear_built_structure_collisions() -> void:
+	for body in built_collision_bodies:
+		if is_instance_valid(body):
+			body.queue_free()
+	for rect in built_collision_rects:
+		debug_collision_rects.erase(rect)
+	built_collision_bodies.clear()
+	built_collision_rects.clear()
+
+func rebuild_structure_collisions() -> void:
+	clear_built_structure_collisions()
+	for structure in structures:
+		var kind := String(structure.get("kind", ""))
+		var p: Vector2 = structure.get("position", Vector2.ZERO)
+		var offset := Vector2.ZERO
+		var dimensions := Vector2.ZERO
+		match kind:
+			"fence", "gate":
+				offset = p + Vector2(-14, -5)
+				dimensions = Vector2(28, 10)
+			"bench":
+				offset = p + Vector2(-12, -5)
+				dimensions = Vector2(24, 10)
+			"chest":
+				offset = p + Vector2(-9, -8)
+				dimensions = Vector2(18, 16)
+			"barrel":
+				offset = p + Vector2(-8, -9)
+				dimensions = Vector2(16, 18)
+			"stone_statue":
+				offset = p + Vector2(-8, -10)
+				dimensions = Vector2(16, 20)
+		if dimensions != Vector2.ZERO:
+			var body := _add_rect_obstacle("Built_" + kind, offset, dimensions)
+			built_collision_bodies.append(body)
+			built_collision_rects.append(Rect2(offset, dimensions))
+
+func can_place_structure(position: Vector2) -> bool:
+	if position.x < 64.0 or position.y < 64.0 or position.x > 3120.0 or position.y > 3120.0:
+		return false
+	var lake_delta := Vector2((position.x - 1216.0) / 170.0, (position.y - 544.0) / 112.0)
+	if lake_delta.length_squared() < 1.15:
+		return false
+	for rect in debug_collision_rects:
+		if rect.grow(12.0).has_point(position):
+			return false
+	for resource in resources:
+		if bool(resource.get("alive", false)) and position.distance_to(resource.position) < 34.0:
+			return false
+	for structure in structures:
+		if position.distance_to(structure.get("position", Vector2.ZERO)) < 36.0:
+			return false
+	return true
+
+func add_built_structure(kind: String, position: Vector2) -> void:
+	structures.append({"kind": kind, "position": position})
+	rebuild_structure_collisions()
+	queue_redraw()
 
 func _add_forest_obstacles() -> void:
 	# The old hand-placed lake and fence colliders were offset from the Tiled
@@ -441,16 +560,103 @@ func _draw_portal(p: Vector2) -> void:
 	if original_atlas != null:
 		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(24, 30), Vector2(48, 48)), Rect2(64, 192, 64, 64))
 func _draw_structure(structure: Dictionary) -> void:
-	if structure.kind != "campfire":
-		return
-	var p: Vector2 = structure.position
-	if original_atlas != null:
-		draw_circle(p, 28, Color(1.0, 0.48, 0.16, 0.16))
-		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 38), Vector2(64, 64)), Rect2(448, 256, 64, 64))
-	else:
-		draw_circle(p, 26, Color(1.0, 0.48, 0.16, 0.13))
-		draw_rect(Rect2(p.x - 15, p.y - 3, 30, 7), Color("#70472f"))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
+	var kind := String(structure.get("kind", ""))
+	var p: Vector2 = structure.get("position", Vector2.ZERO)
+	var outline := Color("#26352F")
+	var wood := Color("#A77C50")
+	var wood_light := Color("#C49A68")
+	var wood_shadow := Color("#704F37")
+	var stone := Color("#7D897A")
+	var stone_light := Color("#AAB09A")
+	match kind:
+		"campfire":
+			draw_circle(p, 28, Color(1.0, 0.48, 0.16, 0.16))
+			if original_atlas != null:
+				draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 38), Vector2(64, 64)), Rect2(448, 256, 64, 64))
+			else:
+				draw_rect(Rect2(p.x - 15, p.y - 3, 30, 7), wood_shadow)
+				draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
+		"fence", "gate":
+			draw_rect(Rect2(p.x - 16, p.y - 3, 32, 6), outline)
+			draw_rect(Rect2(p.x - 15, p.y - 2, 30, 4), wood)
+			for post_x in [-13.0, 0.0, 13.0]:
+				draw_rect(Rect2(p.x + post_x - 3, p.y - 11, 6, 24), outline)
+				draw_rect(Rect2(p.x + post_x - 2, p.y - 10, 4, 21), wood_light)
+			draw_rect(Rect2(p.x - 16, p.y - 9, 32, 5), outline)
+			draw_rect(Rect2(p.x - 15, p.y - 8, 30, 3), wood_light)
+		"wood_path":
+			draw_rect(Rect2(p.x - 16, p.y - 16, 32, 32), outline)
+			draw_rect(Rect2(p.x - 15, p.y - 15, 30, 30), wood)
+			for line_y in [-7.0, 1.0, 9.0]:
+				draw_rect(Rect2(p.x - 14, p.y + line_y, 28, 2), wood_shadow)
+			draw_rect(Rect2(p.x - 8, p.y - 12, 2, 4), wood_light)
+			draw_rect(Rect2(p.x + 7, p.y + 4, 2, 4), wood_light)
+		"stone_path":
+			draw_rect(Rect2(p.x - 16, p.y - 16, 32, 32), outline)
+			draw_rect(Rect2(p.x - 15, p.y - 15, 30, 30), stone)
+			draw_rect(Rect2(p.x - 12, p.y - 11, 11, 9), stone_light)
+			draw_rect(Rect2(p.x + 2, p.y - 10, 10, 8), Color("#929D90"))
+			draw_rect(Rect2(p.x - 10, p.y + 2, 12, 10), Color("#69776B"))
+			draw_rect(Rect2(p.x + 4, p.y + 2, 8, 11), stone_light)
+		"bench":
+			draw_circle(p + Vector2(0, 8), 18, Color(0.08, 0.15, 0.10, 0.28))
+			draw_rect(Rect2(p.x - 12, p.y - 3, 24, 13), outline)
+			draw_rect(Rect2(p.x - 11, p.y - 2, 22, 8), wood_light)
+			draw_rect(Rect2(p.x - 9, p.y + 7, 4, 8), outline)
+			draw_rect(Rect2(p.x + 5, p.y + 7, 4, 8), outline)
+			draw_rect(Rect2(p.x - 12, p.y - 8, 24, 5), outline)
+			draw_rect(Rect2(p.x - 11, p.y - 7, 22, 3), wood)
+		"lantern":
+			draw_circle(p + Vector2(0, -9), 18, Color(1.0, 0.78, 0.35, 0.16))
+			draw_rect(Rect2(p.x - 2, p.y - 2, 4, 22), outline)
+			draw_rect(Rect2(p.x - 1, p.y - 1, 2, 20), wood)
+			draw_rect(Rect2(p.x - 7, p.y - 17, 14, 14), outline)
+			draw_rect(Rect2(p.x - 5, p.y - 15, 10, 10), Color("#F0D17D"))
+			draw_rect(Rect2(p.x - 3, p.y - 13, 6, 6), Color("#FFF0B7"))
+			draw_rect(Rect2(p.x - 9, p.y - 19, 18, 3), wood_shadow)
+			draw_rect(Rect2(p.x - 8, p.y - 20, 16, 2), wood_light)
+		"chest":
+			draw_circle(p + Vector2(0, 8), 15, Color(0.08, 0.15, 0.10, 0.25))
+			draw_rect(Rect2(p.x - 11, p.y - 7, 22, 17), outline)
+			draw_rect(Rect2(p.x - 9, p.y - 5, 18, 13), wood)
+			draw_rect(Rect2(p.x - 11, p.y - 8, 22, 6), outline)
+			draw_rect(Rect2(p.x - 9, p.y - 7, 18, 4), wood_light)
+			draw_rect(Rect2(p.x - 2, p.y - 2, 4, 6), Color("#E3C88E"))
+		"planter":
+			draw_rect(Rect2(p.x - 13, p.y - 5, 26, 15), outline)
+			draw_rect(Rect2(p.x - 11, p.y - 3, 22, 11), wood)
+			draw_rect(Rect2(p.x - 10, p.y - 2, 20, 4), Color("#654B35"))
+			draw_line(p + Vector2(0, -1), p + Vector2(0, -13), Color("#4D8A49"), 2.0)
+			draw_circle(p + Vector2(-5, -10), 4, Color("#91C66C"))
+			draw_circle(p + Vector2(5, -12), 4, Color("#B6D77B"))
+		"signpost":
+			draw_rect(Rect2(p.x - 2, p.y - 3, 4, 22), outline)
+			draw_rect(Rect2(p.x - 1, p.y - 2, 2, 20), wood)
+			draw_rect(Rect2(p.x - 13, p.y - 18, 26, 12), outline)
+			draw_rect(Rect2(p.x - 11, p.y - 16, 22, 8), wood_light)
+			draw_rect(Rect2(p.x - 7, p.y - 13, 14, 2), wood_shadow)
+		"birdhouse":
+			draw_rect(Rect2(p.x - 2, p.y - 8, 4, 28), outline)
+			draw_rect(Rect2(p.x - 1, p.y - 7, 2, 26), wood)
+			draw_rect(Rect2(p.x - 8, p.y - 24, 16, 17), outline)
+			draw_rect(Rect2(p.x - 6, p.y - 22, 12, 13), wood_light)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-10, -21), p + Vector2(0, -30), p + Vector2(10, -21)]), outline)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-7, -21), p + Vector2(0, -27), p + Vector2(7, -21)]), wood)
+			draw_circle(p + Vector2(0, -16), 3, outline)
+		"barrel":
+			draw_rect(Rect2(p.x - 9, p.y - 13, 18, 26), outline)
+			draw_rect(Rect2(p.x - 7, p.y - 11, 14, 22), wood)
+			draw_rect(Rect2(p.x - 8, p.y - 9, 16, 3), wood_shadow)
+			draw_rect(Rect2(p.x - 8, p.y + 6, 16, 3), wood_shadow)
+			draw_rect(Rect2(p.x - 1, p.y - 11, 2, 22), wood_light)
+		"stone_statue":
+			draw_rect(Rect2(p.x - 9, p.y + 5, 18, 8), outline)
+			draw_rect(Rect2(p.x - 7, p.y + 6, 14, 6), stone)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-8, 7), p + Vector2(-7, -13), p + Vector2(-3, -9), p + Vector2(0, -16), p + Vector2(4, -9), p + Vector2(8, -13), p + Vector2(8, 7)]), outline)
+			draw_colored_polygon(PackedVector2Array([p + Vector2(-6, 6), p + Vector2(-5, -10), p + Vector2(-2, -7), p + Vector2(0, -13), p + Vector2(3, -7), p + Vector2(6, -10), p + Vector2(6, 6)]), stone_light)
+			draw_rect(Rect2(p.x - 3, p.y - 4, 2, 2), outline)
+			draw_rect(Rect2(p.x + 2, p.y - 4, 2, 2), outline)
+
 func _draw_resource(node: Dictionary, resource_index: int = -1) -> void:
 	var p: Vector2 = node.position
 	var is_tree: bool = String(node.get("kind", "")) == "tree"
