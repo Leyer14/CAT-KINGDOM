@@ -62,6 +62,8 @@ var gather_claimed := false
 var crystals_gathered_total := 0
 var herbs_gathered_total := 0
 var rare_quest_claimed := false
+var harvest_quest_claimed := false
+var quest_catalog: Array[Dictionary] = []
 var story_stage := 0
 var boss_defeated := false
 var game_day := 1
@@ -75,6 +77,7 @@ func _ready() -> void:
 	add_to_group("game_root")
 	_load_appearance_options()
 	_load_weather_data()
+	_load_quest_data()
 	save_manager = SaveManagerScript.new()
 	save_manager.name = "SaveManager"
 	add_child(save_manager)
@@ -301,6 +304,43 @@ func _load_weather_data() -> void:
 		weather_catalog = parsed
 	else:
 		push_error("CAT KINGDOM weather data is invalid.")
+
+func _load_quest_data() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/quests.json"))
+	if parsed is Dictionary and parsed.get("quests", []) is Array:
+		quest_catalog.clear()
+		for value in parsed.quests:
+			if value is Dictionary:
+				quest_catalog.append(value.duplicate(true))
+	else:
+		push_error("CAT KINGDOM quest data is invalid.")
+
+func _get_quest_progress_value(progress_id: String) -> int:
+	match progress_id:
+		"kills": return kills
+		"wood": return wood_gathered_total
+		"stone": return stone_gathered_total
+		"crystals": return crystals_gathered_total
+		"herbs": return herbs_gathered_total
+		"crops": return farm.harvested_total
+	return 0
+
+func _is_side_quest_claimed(quest_id: String) -> bool:
+	match quest_id:
+		"hunt": return hunt_claimed
+		"gather": return gather_claimed
+		"rare": return rare_quest_claimed
+		"harvest": return harvest_quest_claimed
+	return false
+
+func _set_side_quest_claimed(quest_id: String) -> void:
+	match quest_id:
+		"hunt": hunt_claimed = true
+		"gather": gather_claimed = true
+		"rare": rare_quest_claimed = true
+		"harvest": harvest_quest_claimed = true
+
+
 
 func _get_weather_definition() -> Dictionary:
 	var values: Variant = weather_catalog.get("weather", [])
@@ -762,13 +802,14 @@ func _refresh_journal_dialog() -> void:
 	var season_day := ((game_day - 1) % 28) + 1
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери 10 дерева и 5 камня" if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён — королевство развивается"))
 	var hunt_status := "Выполнено" if hunt_claimed else "%d/5 поверженных врагов" % kills
-	var gather_status := "Выполнено" if gather_claimed else "%d/10 единиц древесины" % wood_gathered_total
+	var gather_status := "Выполнено" if gather_claimed else "%d/10 дерева · %d/5 камня" % [wood_gathered_total, stone_gathered_total]
 	var rare_status := "Выполнено" if rare_quest_claimed else "%d/3 кристаллов · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
+	var harvest_status := "Выполнено" if harvest_quest_claimed else "%d/5 собранных культур" % farm.harvested_total
 	var friendship_text := "Мира %d/10 · Бруно %d/10 · Луна %d/10 · Элли %d/10" % [
 		int(relationships.get("Mira", 0)), int(relationships.get("Bruno", 0)), int(relationships.get("Luna", 0)), int(relationships.get("Ellie", 0))
 	]
-	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\n\nОТНОШЕНИЯ\n%s\nПоговори с жителями и дари им по одному подарку в день через меню действий.\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
-		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status, friendship_text
+	journal_dialog.dialog_text = "ЖУРНАЛ ПУТЕШЕСТВЕННИКА\n\nКАЛЕНДАРЬ\n%s, день %d из 28\nОбщий день: %d\n\nГЛАВНАЯ ИСТОРИЯ\n%s\n\nЗАДАНИЯ\nОхота: %s\nЛесные припасы: %s\nРедкие находки: %s\nПервый урожай: %s\n\nОТНОШЕНИЯ\n%s\nПоговори с жителями и дари им по одному подарку в день через меню действий.\n\nИССЛЕДОВАНИЕ\nЛесная деревня · Морозная роща · Пепельные топи · Древние руины" % [
+		seasons[season_index], season_day, game_day, story_text, hunt_status, gather_status, rare_status, harvest_status, friendship_text
 	]
 
 func _open_inventory() -> void:
@@ -1380,30 +1421,37 @@ func _toggle_fullscreen() -> void:
 func _claim_quests() -> void:
 	var reward_count := 0
 	var coins_awarded := 0
-	if kills >= 5 and not hunt_claimed:
-		hunt_claimed = true
-		coins += 35
-		xp += 40
-		coins_awarded += 35
-		reward_count += 1
-	if wood_gathered_total >= 10 and not gather_claimed:
-		gather_claimed = true
-		coins += 25
-		xp += 30
-		coins_awarded += 25
-		reward_count += 1
-	if crystals_gathered_total >= 3 and herbs_gathered_total >= 5 and not rare_quest_claimed:
-		rare_quest_claimed = true
-		coins += 80
-		xp += 120
-		coins_awarded += 80
+	var xp_awarded := 0
+	for quest in quest_catalog:
+		var quest_id := String(quest.get("id", ""))
+		if quest_id.is_empty() or _is_side_quest_claimed(quest_id):
+			continue
+		var requirements: Variant = quest.get("requirements", {})
+		if not requirements is Dictionary:
+			continue
+		var completed := true
+		for progress_id in requirements.keys():
+			if _get_quest_progress_value(String(progress_id)) < int(requirements[progress_id]):
+				completed = false
+				break
+		if not completed:
+			continue
+		_set_side_quest_claimed(quest_id)
+		var reward: Dictionary = quest.get("reward", {})
+		var coin_reward := int(reward.get("coins", 0))
+		var xp_reward := int(reward.get("xp", 0))
+		coins += coin_reward
+		xp += xp_reward
+		coins_awarded += coin_reward
+		xp_awarded += xp_reward
 		reward_count += 1
 	if reward_count > 0:
-		_show_toast("Награды получены! +%d монет" % coins_awarded)
+		_show_toast("Выполнено поручений: %d · +%d монет · +%d опыта" % [reward_count, coins_awarded, xp_awarded])
 	else:
-		_show_toast("Задания: 5 побед и 10 древесины")
+		_show_toast("Поручения: охота, припасы, редкие находки и урожай")
 	_update_hud()
 	_save_game()
+
 func _update_enemies(delta: float) -> void:
 	for enemy in world.enemies:
 		if not enemy.alive:
@@ -1466,6 +1514,7 @@ func _save_game() -> void:
 	cfg.set_value("progress", "crystals_gathered_total", crystals_gathered_total)
 	cfg.set_value("progress", "herbs_gathered_total", herbs_gathered_total)
 	cfg.set_value("progress", "rare_quest_claimed", rare_quest_claimed)
+	cfg.set_value("progress", "harvest_quest_claimed", harvest_quest_claimed)
 	cfg.set_value("progress", "story_stage", story_stage)
 	cfg.set_value("progress", "boss_defeated", boss_defeated)
 	cfg.set_value("progress", "sound_enabled", sound_enabled)
@@ -1510,6 +1559,7 @@ func _load_game() -> void:
 	crystals_gathered_total = int(cfg.get_value("progress", "crystals_gathered_total", 0))
 	herbs_gathered_total = int(cfg.get_value("progress", "herbs_gathered_total", 0))
 	rare_quest_claimed = bool(cfg.get_value("progress", "rare_quest_claimed", false))
+	harvest_quest_claimed = bool(cfg.get_value("progress", "harvest_quest_claimed", false))
 	story_stage = int(cfg.get_value("progress", "story_stage", 0))
 	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
 	sound_enabled = bool(cfg.get_value("progress", "sound_enabled", true))
