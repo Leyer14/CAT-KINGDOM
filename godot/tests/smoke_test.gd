@@ -42,6 +42,14 @@ func _run_tests() -> void:
 	game._complete_character_creation()
 	if not _expect(not game.character_creator_panel.visible, "character creator confirms and closes"):
 		return
+	if not _expect(game.save_manager.SLOT_COUNT == 3 and game.save_manager.slot_has_save(1), "first character confirmation creates slot one in the three-slot manager"):
+		return
+	game._open_save_menu()
+	if not _expect(game.context_menu.get_item_count() == 3, "save menu exposes three independent slots"):
+		return
+	game._open_load_menu()
+	if not _expect(game.context_menu.get_item_count() == 3 and game.context_menu.is_item_disabled(1), "load menu shows empty slots as unavailable"):
+		return
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
@@ -360,6 +368,19 @@ func _run_tests() -> void:
 	if not _expect(game.world.structures.size() == 1, "built campfire persists"):
 		return
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "all quest claims persist"):
+		return
+	game.active_save_slot = 2
+	game.wood = 3
+	game._save_game()
+	if not _expect(game.save_manager.slot_has_save(2), "second save slot can be created independently"):
+		return
+	game.active_save_slot = 1
+	game._load_game()
+	if not _expect(game.wood == 17, "loading slot one restores its own inventory"):
+		return
+	game.active_save_slot = 2
+	game._load_game()
+	if not _expect(game.wood == 3, "loading slot two restores a different independent inventory"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
 	game.queue_free()
