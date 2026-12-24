@@ -237,6 +237,7 @@ func _build_hud() -> void:
 		{"label": "КРАФТ", "callback": _open_craft_menu, "color": Color("#80633d")},
 		{"label": "РЮКЗАК", "callback": _open_inventory, "color": Color("#425a62")},
 		{"label": "ЖУРНАЛ", "callback": _open_journal, "color": Color("#6b5147")},
+		{"label": "НАГРАДЫ", "callback": _claim_quests, "color": Color("#8c6840")},
 		{"label": "ПАУЗА", "callback": _toggle_pause, "color": Color("#6b5147")}
 	]
 	for item in action_buttons:
@@ -253,25 +254,19 @@ func _build_hud() -> void:
 	var farm_row := HBoxContainer.new()
 	farm_row.add_theme_constant_override("separation", 4)
 	action_stack.add_child(farm_row)
-	for seed_info in [{"id": "turnip", "label": "1 · РЕПА"}, {"id": "carrot", "label": "2 · МОРКОВЬ"}, {"id": "moonberry", "label": "3 · ЛУННАЯ"}]:
+	var crop_ids := farm.get_crop_ids()
+	for seed_index in range(mini(8, crop_ids.size())):
+		var seed_id := crop_ids[seed_index]
+		var short_name := String(farm.CROP_DATA[seed_id].get("short", seed_id.to_upper()))
 		var seed_button := Button.new()
-		seed_button.text = String(seed_info.label)
+		seed_button.text = "%d · %s" % [seed_index + 1, short_name]
 		seed_button.custom_minimum_size = Vector2(0, 24)
 		seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		seed_button.theme = ui_theme
 		seed_button.add_theme_font_size_override("font_size", 7)
 		seed_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
-		seed_button.pressed.connect(_select_seed.bind(String(seed_info.id)))
+		seed_button.pressed.connect(_select_seed.bind(seed_id))
 		farm_row.add_child(seed_button)
-	var reward_button := Button.new()
-	reward_button.text = "НАГРАДЫ"
-	reward_button.custom_minimum_size = Vector2(0, 24)
-	reward_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	reward_button.theme = ui_theme
-	reward_button.add_theme_font_size_override("font_size", 7)
-	reward_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	reward_button.pressed.connect(_claim_quests)
-	farm_row.add_child(reward_button)
 
 	credits_button.custom_minimum_size = Vector2(0, 26)
 	credits_button.add_theme_font_size_override("font_size", 9)
@@ -747,18 +742,14 @@ func _setup_gamepad_controls() -> void:
 func _refresh_inventory_dialog() -> void:
 	if not is_instance_valid(inventory_dialog):
 		return
-	var harvest_text := "Репа %d · Морковь %d · Лунная ягода %d" % [
-		int(farm.harvest.get("turnip", 0)),
-		int(farm.harvest.get("carrot", 0)),
-		int(farm.harvest.get("moonberry", 0))
-	]
-	var seed_text := "Репа %d · Морковь %d · Лунная ягода %d" % [
-		farm.get_seed_count("turnip"),
-		farm.get_seed_count("carrot"),
-		farm.get_seed_count("moonberry")
-	]
-	inventory_dialog.dialog_text = "РЮКЗАК КОРОЛЕВСТВА\n\nРЕСУРСЫ\nДерево: %d\nКамень: %d\nЯгоды: %d\nРыба: %d\nРыбное рагу: %d\nМонеты: %d\n\nФЕРМА\nСемена: %s\nСобранный урожай: %s\n\nСНАРЯЖЕНИЕ\nМеч: уровень %d\nЗдоровье: %d/%d\nВыносливость: %d/%d\nОпыт: %d" % [
-		wood, stone, berries, fish, meals, coins, seed_text, harvest_text,
+	var harvest_text := PackedStringArray()
+	var seed_text := PackedStringArray()
+	for crop_id in farm.get_crop_ids():
+		var crop_label := String(farm.CROP_DATA[crop_id].label)
+		harvest_text.append("%s %d" % [crop_label, int(farm.harvest.get(crop_id, 0))])
+		seed_text.append("%s %d" % [crop_label, farm.get_seed_count(crop_id)])
+	inventory_dialog.dialog_text = "РЮКЗАК КОРОЛЕВСТВА\n\nРЕСУРСЫ\nДерево: %d\nКамень: %d\nЯгоды и травы: %d\nРыба: %d\nРагу: %d\nМонеты: %d\n\nФЕРМА\nСемена: %s\nСобранный урожай: %s\n\nСНАРЯЖЕНИЕ\nМеч: уровень %d\nЗдоровье: %d/%d\nВыносливость: %d/%d\nОпыт: %d" % [
+		wood, stone, berries, fish, meals, coins, " · ".join(seed_text), " · ".join(harvest_text),
 		weapon_level, player.health, player.MAX_HEALTH, roundi(player.stamina),
 		player.MAX_STAMINA, xp
 	]
@@ -958,11 +949,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_ESCAPE:
 			_toggle_pause()
 		KEY_1:
-			_select_seed("turnip")
+			_select_seed_by_index(0)
 		KEY_2:
-			_select_seed("carrot")
+			_select_seed_by_index(1)
 		KEY_3:
-			_select_seed("moonberry")
+			_select_seed_by_index(2)
+		KEY_4:
+			_select_seed_by_index(3)
+		KEY_5:
+			_select_seed_by_index(4)
+		KEY_6:
+			_select_seed_by_index(5)
+		KEY_7:
+			_select_seed_by_index(6)
+		KEY_8:
+			_select_seed_by_index(7)
 		KEY_I:
 			_open_inventory()
 		KEY_J:
@@ -1318,6 +1319,13 @@ func _select_seed(seed_id: String) -> void:
 	farm.select_seed(seed_id)
 	_show_toast("Выбраны семена: %s" % farm.get_selected_seed_name())
 	_update_hud()
+
+func _select_seed_by_index(index: int) -> void:
+	var crop_ids := farm.get_crop_ids()
+	if index >= 0 and index < crop_ids.size():
+		_select_seed(crop_ids[index])
+
+
 
 func _buy_selected_seed() -> void:
 	if trader == null or player.position.distance_to(trader.position) > 120.0:
