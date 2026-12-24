@@ -364,10 +364,16 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.recipe_catalog.size() == 15, "fifteen recipes load from JSON"):
 		return
-	game.player.position = Vector2(3040, 3000)
-	game.player.facing = Vector2.RIGHT
 	game.wood = 3
 	game.stone = 0
+	var campfire_position: Vector2 = game.world.structures[0].position
+	game.player.facing = Vector2.DOWN
+	game.player.position = campfire_position - Vector2(0, 52)
+	game._craft_recipe("fence")
+	if not _expect(game.world.structures.size() == 1 and game.wood == 3, "blocked placement consumes no materials"):
+		return
+	game.player.position = Vector2(3040, 3000)
+	game.player.facing = Vector2.RIGHT
 	game._craft_recipe("fence")
 	if not _expect(game.world.structures.size() == 2 and game.world.structures.back().kind == "fence", "crafting places a wooden fence in a free grid cell"):
 		return
