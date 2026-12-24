@@ -3,6 +3,9 @@ class_name KingdomWorld
 const WORLD_SIZE := Vector2(6400, 3200)
 const FOREST_PORTAL := Vector2(3100, 500)
 const DUNGEON_PORTAL := Vector2(3480, 500)
+const MINE_FLOOR_2_ENTRANCE := Vector2(4040, 500)
+const MINE_FLOOR_1_RETURN := Vector2(4272, 500)
+const MINE_FLOOR_2_ORIGIN := Vector2(4000, 0)
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 const GROUND_COLUMNS := 8
@@ -237,6 +240,27 @@ func _build_dungeon_map() -> void:
 			var atlas_index := gid - 1
 			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
 			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
+
+	# The second mine floor reuses the same tile geometry but receives a cooler,
+	# deeper palette tint. Its authored frame and encounters are unique.
+	for layer_index in range(layers.size()):
+		var layer_info: Dictionary = layers[layer_index]
+		var second_layer := TileMapLayer.new()
+		second_layer.name = "MineFloor2_" + String(layer_info.name).replace("/", "_")
+		second_layer.tile_set = atlas_tile_set
+		second_layer.position = MINE_FLOOR_2_ORIGIN
+		second_layer.scale = Vector2(2, 2)
+		second_layer.z_index = -10 + layer_index
+		second_layer.modulate = Color("#bac8ca")
+		add_child(second_layer)
+		var second_cells: Array = layer_info.data
+		for i in range(second_cells.size()):
+			var gid := int(second_cells[i])
+			if gid <= 0:
+				continue
+			var atlas_index := gid - 1
+			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
+			second_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
 	dungeon_loaded = true
 	_add_dungeon_walls()
 func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> StaticBody2D:
@@ -338,10 +362,21 @@ func _add_forest_obstacles() -> void:
 	_add_rect_obstacle("VillageHouseSouthBase", Vector2(1056, 1120), Vector2(96, 64))
 	_add_rect_obstacle("VillageHouseNorthBase", Vector2(1632, 896), Vector2(96, 64))
 func _add_dungeon_walls() -> void:
+	# Floor 1: the east wall has an intentional central doorway into the mine passage.
 	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
 	_add_rect_obstacle("DungeonWallSouth", Vector2(3424, 748), Vector2(672, 20))
 	_add_rect_obstacle("DungeonWallWest", Vector2(3424, 256), Vector2(20, 512))
-	_add_rect_obstacle("DungeonWallEast", Vector2(4076, 256), Vector2(20, 512))
+	_add_rect_obstacle("DungeonWallEastNorth", Vector2(4076, 256), Vector2(20, 216))
+	_add_rect_obstacle("DungeonWallEastSouth", Vector2(4076, 548), Vector2(20, 220))
+	# Short corridor between the two floors.
+	_add_rect_obstacle("MinePassageNorth", Vector2(4096, 452), Vector2(128, 18))
+	_add_rect_obstacle("MinePassageSouth", Vector2(4096, 548), Vector2(128, 18))
+	# Floor 2: west wall leaves a door opening for the return passage.
+	_add_rect_obstacle("MineFloor2WallNorth", Vector2(4224, 256), Vector2(672, 20))
+	_add_rect_obstacle("MineFloor2WallSouth", Vector2(4224, 748), Vector2(672, 20))
+	_add_rect_obstacle("MineFloor2WallWestNorth", Vector2(4224, 256), Vector2(20, 216))
+	_add_rect_obstacle("MineFloor2WallWestSouth", Vector2(4224, 548), Vector2(20, 220))
+	_add_rect_obstacle("MineFloor2WallEast", Vector2(4876, 256), Vector2(20, 512))
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
@@ -375,6 +410,12 @@ func _generate_world_entities() -> void:
 		var marsh_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(2100, 2880))
 		enemies.append({"position": marsh_enemy_pos, "kind": "boar" if i % 2 == 0 else "slime", "hp": 72 if i % 2 == 0 else 52, "max_hp": 72 if i % 2 == 0 else 52, "alive": true, "respawn": 0.0})
 	enemies.append({"position": Vector2(4000, 500), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
+	# Floor-two deposits, guardian and a single permanent reward chest.
+	resources.append({"position": Vector2(4470, 390), "kind": "crystal", "amount": 3, "max_amount": 3, "alive": true, "respawn": 0.0})
+	resources.append({"position": Vector2(4680, 650), "kind": "rock", "amount": 3, "max_amount": 3, "alive": true, "respawn": 0.0})
+	resources.append({"position": Vector2(4530, 650), "kind": "crystal", "amount": 2, "max_amount": 2, "alive": true, "respawn": 0.0})
+	enemies.append({"position": Vector2(4660, 500), "kind": "mine_guardian", "hp": 130, "max_hp": 130, "alive": true, "respawn": 60.0})
+	structures.append({"kind": "loot_chest", "position": Vector2(4570, 610), "opened": false})
 
 func _build_biome_regions() -> void:
 	biome_regions = [
@@ -493,9 +534,25 @@ func _draw_dungeon_frame() -> void:
 	var room := Rect2(3424, 256, 672, 512)
 	draw_rect(room, Color("#adad8b"), false, 14.0)
 	draw_rect(Rect2(3430, 262, 660, 500), Color("#4c5750"), false, 3.0)
+	var second_room := Rect2(4224, 256, 672, 512)
+	draw_rect(second_room, Color("#8d9d9c"), false, 14.0)
+	draw_rect(Rect2(4230, 262, 660, 500), Color("#3d4d50"), false, 3.0)
 	for x in range(3440, 4080, 64):
 		draw_line(Vector2(x, 256), Vector2(x, 270), Color("#d0c29a"), 3.0)
 		draw_line(Vector2(x, 754), Vector2(x, 768), Color("#d0c29a"), 3.0)
+	for x in range(4240, 4880, 64):
+		draw_line(Vector2(x, 256), Vector2(x, 270), Color("#a8baba"), 3.0)
+		draw_line(Vector2(x, 754), Vector2(x, 768), Color("#a8baba"), 3.0)
+	# Amber ore veins and lanterns distinguish the deeper mine floor.
+	for ore_pos in [Vector2(4380, 360), Vector2(4780, 680), Vector2(4460, 680)]:
+		draw_circle(ore_pos, 20, Color(0.46, 0.74, 0.72, 0.12))
+		draw_colored_polygon(PackedVector2Array([ore_pos + Vector2(0, -12), ore_pos + Vector2(8, -2), ore_pos + Vector2(5, 10), ore_pos + Vector2(-5, 10), ore_pos + Vector2(-8, -2)]), Color("#87d3d0"))
+	for lamp_pos in [Vector2(4340, 300), Vector2(4760, 300), Vector2(4340, 720), Vector2(4760, 720)]:
+		draw_circle(lamp_pos, 22, Color(1.0, 0.74, 0.32, 0.09))
+		draw_circle(lamp_pos, 5, Color("#f0d17d"))
+	_draw_portal(MINE_FLOOR_2_ENTRANCE)
+	_draw_portal(MINE_FLOOR_1_RETURN)
+
 
 func _draw_portal(p: Vector2) -> void:
 	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
@@ -558,7 +615,7 @@ func _draw_structure(structure: Dictionary) -> void:
 			draw_rect(Rect2(p.x - 3, p.y - 13, 6, 6), Color("#FFF0B7"))
 			draw_rect(Rect2(p.x - 9, p.y - 19, 18, 3), wood_shadow)
 			draw_rect(Rect2(p.x - 8, p.y - 20, 16, 2), wood_light)
-		"chest":
+		"chest", "loot_chest":
 			draw_circle(p + Vector2(0, 8), 15, Color(0.08, 0.15, 0.10, 0.25))
 			draw_rect(Rect2(p.x - 11, p.y - 7, 22, 17), outline)
 			draw_rect(Rect2(p.x - 9, p.y - 5, 18, 13), wood)
@@ -658,7 +715,19 @@ func _draw_enemy(enemy: Dictionary) -> void:
 	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
 	draw_circle(p + Vector2(0, 12), 22 if enemy.kind == "boss" else 16, Color("#1b2b2588"))
 	var regions := {"slime": Vector2(0, 128), "wolf": Vector2(64, 128), "boar": Vector2(128, 128), "wraith": Vector2(192, 128), "boss": Vector2(256, 128)}
-	if original_atlas != null and regions.has(enemy.kind):
+	if enemy.kind == "mine_guardian":
+		# Distinct bulky ore golem silhouette with readable orange eye slits.
+		var rock_points := PackedVector2Array([
+			p + Vector2(-25, 16), p + Vector2(-28, -10), p + Vector2(-15, -29),
+			p + Vector2(-5, -24), p + Vector2(10, -31), p + Vector2(27, -12),
+			p + Vector2(24, 16), p + Vector2(12, 27), p + Vector2(-14, 26)
+		])
+		draw_colored_polygon(rock_points, Color("#626f74"))
+		draw_polyline(rock_points, Color("#34444a"), 4.0, true)
+		draw_rect(Rect2(p.x - 15, p.y - 7, 9, 5), Color("#f0b65c"))
+		draw_rect(Rect2(p.x + 6, p.y - 7, 9, 5), Color("#f0b65c"))
+		draw_rect(Rect2(p.x - 7, p.y + 5, 14, 4), Color("#34444a"))
+	elif original_atlas != null and regions.has(enemy.kind):
 		var sprite_size := Vector2(76, 76) if enemy.kind == "boss" else Vector2(64, 64)
 		var tint := Color("#ffb2a1") if float(enemy.get("hit_flash", 0.0)) > 0.0 else Color.WHITE
 		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(sprite_size.x * 0.5, sprite_size.y * 0.72), sprite_size), Rect2(regions[enemy.kind], Vector2(64, 64)), tint)
