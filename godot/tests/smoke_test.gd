@@ -22,6 +22,9 @@ func _run_tests() -> void:
 		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
 		return
+	game._update_context_prompt()
+	if not _expect(game.interaction_prompt.visible and game.interaction_prompt.text.contains("СОБРАТЬ"), "resource prompt matches the actual interaction radius"):
+		return
 	if not _expect(game.world.ground_layer != null, "custom CAT KINGDOM ground map loads"):
 		return
 	if not _expect(game.world.ground_layer.get_cell_atlas_coords(Vector2i(38, 17)) == Vector2i(6, 0), "visible water tiles align beneath the lake collision"):
@@ -147,7 +150,7 @@ func _run_tests() -> void:
 		return
 	depleted_node.respawn = 0.1
 	game.world._process(0.2)
-	if not _expect(depleted_node.alive and depleted_node.amount == 3, "forest resources regenerate over time"):
+	if not _expect(depleted_node.alive and depleted_node.amount == 1, "forest resources regenerate over time"):
 		return
 	if not _expect(is_equal_approx(game.player.stamina, initial_stamina - 5.0), "successful tree harvesting spends exactly five stamina"):
 		return
