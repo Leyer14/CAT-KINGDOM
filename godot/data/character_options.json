@@ -121,22 +121,26 @@
     {
       "id": "classic_long",
       "name": "Классические уши · длинный хвост",
-      "shader_id": 0
+      "shader_id": 0,
+      "asset": "res://assets/humanoid_cat.svg"
     },
     {
       "id": "tall_bushy",
       "name": "Высокие уши · пушистый хвост",
-      "shader_id": 1
+      "shader_id": 1,
+      "asset": "res://assets/humanoid_cat_tall_bushy.svg"
     },
     {
       "id": "round_short",
       "name": "Круглые уши · короткий хвост",
-      "shader_id": 2
+      "shader_id": 2,
+      "asset": "res://assets/humanoid_cat_round_short.svg"
     },
     {
       "id": "tuft_ringed",
       "name": "Кисточки · полосатый хвост",
-      "shader_id": 3
+      "shader_id": 3,
+      "asset": "res://assets/humanoid_cat_tuft_ringed.svg"
     }
   ],
   "outfits": [
