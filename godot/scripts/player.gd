@@ -18,6 +18,8 @@ var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
 var hero_sprite: AnimatedSprite2D
+var camera: Camera2D
+var _camera_dungeon_state := false
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
@@ -28,9 +30,15 @@ func _ready() -> void:
 	shape.shape = capsule
 	add_child(shape)
 	_setup_animated_cat()
-	var camera := Camera2D.new()
+	camera = Camera2D.new()
+	camera.name = "PlayerCamera"
 	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 6.0
+	camera.position_smoothing_speed = 10.0
+	camera.zoom = Vector2(1.28, 1.28)
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 3200
+	camera.limit_bottom = 3200
 	add_child(camera)
 func _setup_animated_cat() -> void:
 	var sprite_frames := SpriteFrames.new()
@@ -76,9 +84,10 @@ func _setup_animated_cat() -> void:
 	hero_sprite = AnimatedSprite2D.new()
 	hero_sprite.name = "AnimatedCat"
 	hero_sprite.sprite_frames = sprite_frames
-	hero_sprite.scale = Vector2(0.9, 0.9)
-	hero_sprite.position = Vector2(0, -10)
+	hero_sprite.scale = Vector2(0.74, 0.74)
+	hero_sprite.position = Vector2(0, -8)
 	hero_sprite.z_index = 1
+	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(hero_sprite)
 	hero_sprite.play("idle")
 func _direction_index(direction: Vector2) -> int:
@@ -110,10 +119,26 @@ func _physics_process(delta: float) -> void:
 	else:
 		position.x = clampf(position.x, 20, 3180)
 		position.y = clampf(position.y, 20, 3180)
+	_update_camera_region()
 	attack_timer = maxf(0.0, attack_timer - delta)
 	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
 	_update_cat_animation(direction)
 	queue_redraw()
+func _update_camera_region() -> void:
+	if camera == null or _camera_dungeon_state == in_dungeon:
+		return
+	_camera_dungeon_state = in_dungeon
+	camera.limit_left = 3200 if in_dungeon else 0
+	camera.limit_right = 6400 if in_dungeon else 3200
+	camera.limit_top = 0
+	camera.limit_bottom = 3200
+
+func face_towards(world_position: Vector2) -> void:
+	var aim := world_position - global_position
+	if aim.length() > 8.0:
+		facing = aim.normalized()
+		_update_cat_animation(Vector2.ZERO)
+
 func _update_cat_animation(direction: Vector2) -> void:
 	if hero_sprite == null:
 		return

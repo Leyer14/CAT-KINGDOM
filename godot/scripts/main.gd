@@ -21,6 +21,7 @@ var resource_label: Label
 var quest_label: Label
 var farm_label: Label
 var clock_label: Label
+var interaction_prompt: Label
 var toast_label: Label
 var pause_panel: PanelContainer
 var inventory_dialog: AcceptDialog
@@ -83,107 +84,77 @@ func _build_hud() -> void:
 	layer.name = "HUD"
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(330, 350)
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	layer.add_child(panel)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 3)
-	panel.add_child(stack)
+
+	# Compact status panel: the playfield stays open and readable.
+	var info_panel := PanelContainer.new()
+	info_panel.name = "StatusPanel"
+	info_panel.position = Vector2(16, 16)
+	info_panel.custom_minimum_size = Vector2(292, 0)
+	info_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(info_panel)
+	var info_stack := VBoxContainer.new()
+	info_stack.add_theme_constant_override("separation", 2)
+	info_panel.add_child(info_stack)
+
 	var title := Label.new()
-	title.text = "CAT KINGDOM  ·  WILDWOOD"
+	title.text = "CAT KINGDOM"
 	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 15)
-	stack.add_child(title)
+	title.add_theme_font_size_override("font_size", 17)
+	info_stack.add_child(title)
+
 	clock_label = Label.new()
-	stack.add_child(clock_label)
+	clock_label.add_theme_font_size_override("font_size", 11)
+	info_stack.add_child(clock_label)
 	hp_label = Label.new()
-	stack.add_child(hp_label)
+	hp_label.add_theme_font_size_override("font_size", 11)
+	info_stack.add_child(hp_label)
 	stamina_label = Label.new()
-	stack.add_child(stamina_label)
+	stamina_label.add_theme_font_size_override("font_size", 11)
+	info_stack.add_child(stamina_label)
 	resource_label = Label.new()
-	resource_label.add_theme_font_size_override("font_size", 11)
-	stack.add_child(resource_label)
+	resource_label.add_theme_font_size_override("font_size", 10)
+	resource_label.add_theme_color_override("font_color", Color("#e8d9b2"))
+	info_stack.add_child(resource_label)
 	quest_label = Label.new()
-	quest_label.add_theme_font_size_override("font_size", 11)
+	quest_label.add_theme_font_size_override("font_size", 10)
 	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(quest_label)
+	quest_label.custom_minimum_size = Vector2(0, 42)
+	info_stack.add_child(quest_label)
 	farm_label = Label.new()
-	farm_label.add_theme_font_size_override("font_size", 11)
+	farm_label.add_theme_font_size_override("font_size", 10)
 	farm_label.add_theme_color_override("font_color", Color("#cde6b7"))
-	stack.add_child(farm_label)
-	var seed_row := HBoxContainer.new()
-	for seed_info in [{"id": "turnip", "label": "1 РЕПА"}, {"id": "carrot", "label": "2 МОРКОВЬ"}, {"id": "moonberry", "label": "3 ЛУННАЯ"}]:
-		var seed_button := Button.new()
-		seed_button.text = seed_info.label
-		seed_button.custom_minimum_size = Vector2(0, 29)
-		seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		seed_button.add_theme_font_size_override("font_size", 9)
-		seed_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
-		seed_button.pressed.connect(_select_seed.bind(String(seed_info.id)))
-		seed_row.add_child(seed_button)
-	stack.add_child(seed_row)
-	var farm_actions := HBoxContainer.new()
-	var buy_seed_button := Button.new()
-	buy_seed_button.text = "КУПИТЬ СЕМЕНА"
-	buy_seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buy_seed_button.add_theme_font_size_override("font_size", 9)
-	buy_seed_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	buy_seed_button.pressed.connect(_buy_selected_seed)
-	farm_actions.add_child(buy_seed_button)
-	var sell_crop_button := Button.new()
-	sell_crop_button.text = "ПРОДАТЬ УРОЖАЙ"
-	sell_crop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sell_crop_button.add_theme_font_size_override("font_size", 9)
-	sell_crop_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	sell_crop_button.pressed.connect(_sell_crops)
-	farm_actions.add_child(sell_crop_button)
-	stack.add_child(farm_actions)
-	var utility_row := HBoxContainer.new()
-	var fishing_button := Button.new()
-	fishing_button.text = "🎣 РЫБАЛКА"
-	fishing_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fishing_button.custom_minimum_size = Vector2(0, 30)
-	fishing_button.add_theme_font_size_override("font_size", 9)
-	fishing_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	fishing_button.pressed.connect(_start_fishing)
-	utility_row.add_child(fishing_button)
-	var cooking_button := Button.new()
-	cooking_button.text = "🍲 ГОТОВИТЬ"
-	cooking_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cooking_button.custom_minimum_size = Vector2(0, 30)
-	cooking_button.add_theme_font_size_override("font_size", 9)
-	cooking_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	cooking_button.pressed.connect(_cook_meal)
-	utility_row.add_child(cooking_button)
-	stack.add_child(utility_row)
-	var quest_button := Button.new()
-	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
-	quest_button.custom_minimum_size = Vector2(0, 30)
-	quest_button.add_theme_font_size_override("font_size", 11)
-	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	quest_button.pressed.connect(_claim_quests)
-	stack.add_child(quest_button)
-	var eat_button := Button.new()
-	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
-	eat_button.custom_minimum_size = Vector2(0, 28)
-	eat_button.add_theme_font_size_override("font_size", 10)
-	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
-	eat_button.pressed.connect(eat_berry)
-	stack.add_child(eat_button)
-	var credits_button := Button.new()
-	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
-	credits_button.custom_minimum_size = Vector2(0, 26)
-	credits_button.add_theme_font_size_override("font_size", 9)
-	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	var credits_dialog := AcceptDialog.new()
-	credits_dialog.title = "Авторы и лицензии"
-	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\n\nТайлы, окружение и звуки: Kenney, CC0 1.0.\nhttps://kenney.nl\n\nОригинальные враги и предметы: CAT KINGDOM."
-	layer.add_child(credits_dialog)
-	credits_button.pressed.connect(credits_dialog.popup_centered)
-	stack.add_child(credits_button)
+	info_stack.add_child(farm_label)
+
+	# Context prompt is centered above the character and only appears when useful.
+	interaction_prompt = Label.new()
+	interaction_prompt.name = "InteractionPrompt"
+	interaction_prompt.anchor_left = 0.5
+	interaction_prompt.anchor_right = 0.5
+	interaction_prompt.offset_left = -290
+	interaction_prompt.offset_right = 290
+	interaction_prompt.offset_top = 142
+	interaction_prompt.offset_bottom = 178
+	interaction_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	interaction_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	interaction_prompt.add_theme_font_size_override("font_size", 13)
+	interaction_prompt.add_theme_color_override("font_color", Color("#fff1c8"))
+	interaction_prompt.visible = false
+	layer.add_child(interaction_prompt)
+
+	toast_label = Label.new()
+	toast_label.anchor_left = 0.5
+	toast_label.anchor_right = 0.5
+	toast_label.offset_left = -310
+	toast_label.offset_right = 310
+	toast_label.offset_top = 54
+	toast_label.offset_bottom = 92
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.add_theme_font_size_override("font_size", 18)
+	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
+	layer.add_child(toast_label)
+
+	# Inventory and journal are separate full-size PC windows.
 	inventory_dialog = AcceptDialog.new()
 	inventory_dialog.title = "Рюкзак королевства"
 	inventory_dialog.dialog_text = ""
@@ -194,132 +165,106 @@ func _build_hud() -> void:
 	journal_dialog.dialog_text = ""
 	journal_dialog.min_size = Vector2i(480, 440)
 	layer.add_child(journal_dialog)
-	var notebook_row := HBoxContainer.new()
-	var inventory_button := Button.new()
-	inventory_button.text = "РЮКЗАК  [I]"
-	inventory_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inventory_button.add_theme_font_size_override("font_size", 9)
-	inventory_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	inventory_button.pressed.connect(_open_inventory)
-	notebook_row.add_child(inventory_button)
-	var journal_button := Button.new()
-	journal_button.text = "ЖУРНАЛ  [J]"
-	journal_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	journal_button.add_theme_font_size_override("font_size", 9)
-	journal_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
-	journal_button.pressed.connect(_open_journal)
-	notebook_row.add_child(journal_button)
-	stack.add_child(notebook_row)
-	var pause_button := Button.new()
-	pause_button.text = "Ⅱ  ПАУЗА"
-	pause_button.custom_minimum_size = Vector2(0, 26)
-	pause_button.add_theme_font_size_override("font_size", 9)
-	pause_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
-	pause_button.pressed.connect(_toggle_pause)
-	stack.add_child(pause_button)
-	var help := Label.new()
-	help.text = "WASD/стик · ЛКМ/F атака · ПКМ/E действие · I рюкзак · J журнал · H подарок · G рыбалка · C готовить · V блюдо · Space/B dodge · 1–3 семена · T купить · N сон · U меч · Esc пауза"
-	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help.add_theme_font_size_override("font_size", 9)
-	help.add_theme_color_override("font_color", Color("#cbd9c5"))
-	stack.add_child(help)
-	toast_label = Label.new()
-	toast_label.position = Vector2(320, 24)
-	toast_label.add_theme_font_size_override("font_size", 20)
-	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
-	layer.add_child(toast_label)
+
+	var credits_button := Button.new()
+	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
+	credits_button.add_theme_font_size_override("font_size", 10)
+	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	var credits_dialog := AcceptDialog.new()
+	credits_dialog.title = "Авторы и лицензии"
+	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\n\nТайлы, окружение и звуки: Kenney, CC0 1.0.\nhttps://kenney.nl\n\nОригинальные враги и предметы: CAT KINGDOM."
+	layer.add_child(credits_dialog)
+	credits_button.pressed.connect(credits_dialog.popup_centered)
+
+	# Bottom quickbar keeps all important actions visible without hiding half the world.
+	var action_panel := PanelContainer.new()
+	action_panel.name = "Quickbar"
+	action_panel.anchor_left = 0.5
+	action_panel.anchor_right = 0.5
+	action_panel.anchor_top = 1.0
+	action_panel.anchor_bottom = 1.0
+	action_panel.offset_left = -560
+	action_panel.offset_right = 560
+	action_panel.offset_top = -112
+	action_panel.offset_bottom = -12
+	action_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(action_panel)
+	var action_stack := VBoxContainer.new()
+	action_stack.add_theme_constant_override("separation", 4)
+	action_panel.add_child(action_stack)
+
+	var quick_row := HBoxContainer.new()
+	quick_row.add_theme_constant_override("separation", 5)
+	action_stack.add_child(quick_row)
+	var action_buttons := [
+		{"label": "G  РЫБАЛКА", "callback": _start_fishing, "color": Color("#426b72")},
+		{"label": "C  ГОТОВИТЬ", "callback": _cook_meal, "color": Color("#8c6840")},
+		{"label": "Q  НАГРАДЫ", "callback": _claim_quests, "color": Color("#80633d")},
+		{"label": "V  СЪЕСТЬ", "callback": _eat_meal, "color": Color("#527448")},
+		{"label": "I  РЮКЗАК", "callback": _open_inventory, "color": Color("#425a62")},
+		{"label": "J  ЖУРНАЛ", "callback": _open_journal, "color": Color("#6b5147")},
+		{"label": "Ⅱ  ПАУЗА", "callback": _toggle_pause, "color": Color("#6b5147")}
+	]
+	for item in action_buttons:
+		var action_button := Button.new()
+		action_button.text = String(item.label)
+		action_button.custom_minimum_size = Vector2(0, 34)
+		action_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		action_button.add_theme_font_size_override("font_size", 9)
+		action_button.add_theme_stylebox_override("normal", _button_style(item.color))
+		action_button.pressed.connect(item.callback)
+		quick_row.add_child(action_button)
+
+	var farm_row := HBoxContainer.new()
+	farm_row.add_theme_constant_override("separation", 5)
+	action_stack.add_child(farm_row)
+	for seed_info in [{"id": "turnip", "label": "1  РЕПА"}, {"id": "carrot", "label": "2  МОРКОВЬ"}, {"id": "moonberry", "label": "3  ЛУННАЯ"}]:
+		var seed_button := Button.new()
+		seed_button.text = String(seed_info.label)
+		seed_button.custom_minimum_size = Vector2(0, 30)
+		seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seed_button.add_theme_font_size_override("font_size", 9)
+		seed_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
+		seed_button.pressed.connect(_select_seed.bind(String(seed_info.id)))
+		farm_row.add_child(seed_button)
+	var buy_seed_button := Button.new()
+	buy_seed_button.text = "T  СЕМЕНА"
+	buy_seed_button.custom_minimum_size = Vector2(0, 30)
+	buy_seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	buy_seed_button.add_theme_font_size_override("font_size", 9)
+	buy_seed_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	buy_seed_button.pressed.connect(_buy_selected_seed)
+	farm_row.add_child(buy_seed_button)
+	var sell_crop_button := Button.new()
+	sell_crop_button.text = "ПРОДАТЬ"
+	sell_crop_button.custom_minimum_size = Vector2(0, 30)
+	sell_crop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sell_crop_button.add_theme_font_size_override("font_size", 9)
+	sell_crop_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	sell_crop_button.pressed.connect(_sell_crops)
+	farm_row.add_child(sell_crop_button)
+	var give_gift_button := Button.new()
+	give_gift_button.text = "H  ПОДАРОК"
+	give_gift_button.custom_minimum_size = Vector2(0, 30)
+	give_gift_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	give_gift_button.add_theme_font_size_override("font_size", 9)
+	give_gift_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
+	give_gift_button.pressed.connect(_give_villager_gift)
+	farm_row.add_child(give_gift_button)
+
+	credits_button.custom_minimum_size = Vector2(0, 26)
+	credits_button.add_theme_font_size_override("font_size", 9)
+	# Keep credits accessible from the pause panel instead of adding another HUD row.
+	_build_pause_menu(layer)
+	var pause_stack := pause_panel.get_child(0) as VBoxContainer
+	pause_stack.add_child(credits_button)
+
 	virtual_controls = ControlsScript.new()
 	virtual_controls.name = "VirtualControls"
 	layer.add_child(virtual_controls)
 	var mini_map := MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
-	_build_pause_menu(layer)
-func _create_villagers() -> void:
-	var definitions: Array[Dictionary] = [
-		{"id": "Mira", "display": "МИРА · ТРАВНИЦА", "position": Vector2(1510, 1370), "color": Color("#a5d19b"), "dialogue": "Лесные травы лечат тело, а забота лечит сердце."},
-		{"id": "Bruno", "display": "БРУНО · КУЗНЕЦ", "position": Vector2(700, 1235), "color": Color("#a8b7ce"), "dialogue": "Принеси редкий кристалл — покажу, как закалять клинок."},
-		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."}
-	]
-	for definition in definitions:
-		var villager_sprite := AnimatedSprite2D.new()
-		villager_sprite.name = "Villager_" + String(definition.id)
-		villager_sprite.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
-		villager_sprite.position = definition.position
-		villager_sprite.scale = Vector2(0.78, 0.78)
-		villager_sprite.modulate = definition.color
-		villager_sprite.z_index = 2
-		if villager_sprite.sprite_frames != null:
-			villager_sprite.play("idle")
-		add_child(villager_sprite)
-		var name_tag := Label.new()
-		name_tag.text = String(definition.display)
-		name_tag.position = villager_sprite.position + Vector2(-58, -42)
-		name_tag.add_theme_font_size_override("font_size", 9)
-		name_tag.add_theme_color_override("font_color", Color("#f7e6bd"))
-		add_child(name_tag)
-		villagers.append({
-			"id": String(definition.id),
-			"display": String(definition.display),
-			"sprite": villager_sprite,
-			"dialogue": String(definition.dialogue)
-		})
-
-func _find_nearby_villager() -> Dictionary:
-	for villager in villagers:
-		var villager_sprite: AnimatedSprite2D = villager.sprite
-		if player.position.distance_to(villager_sprite.position) < 88.0:
-			return villager
-	return {}
-
-func _talk_to_villager() -> bool:
-	var villager := _find_nearby_villager()
-	if villager.is_empty():
-		return false
-	var npc_id := String(villager.id)
-	var friendship := int(relationships.get(npc_id, 0))
-	_show_toast("%s: %s Дружба %d/10 · H — подарить предмет" % [
-		String(villager.display), String(villager.dialogue), friendship
-	])
-	return true
-
-func _give_villager_gift() -> void:
-	var villager := _find_nearby_villager()
-	if villager.is_empty():
-		_show_toast("Подойди к жителю деревни, чтобы вручить подарок")
-		return
-	var npc_id := String(villager.id)
-	if int(gifts_today.get(npc_id, -1)) == game_day:
-		_show_toast("Сегодня ты уже дарил подарок этому жителю")
-		return
-	var gift_name := ""
-	if fish > 0:
-		fish -= 1
-		gift_name = "свежую рыбу"
-	elif berries > 0:
-		berries -= 1
-		gift_name = "лесную ягоду"
-	else:
-		for crop_id in ["moonberry", "carrot", "turnip"]:
-			if int(farm.harvest.get(crop_id, 0)) > 0:
-				farm.harvest[crop_id] = int(farm.harvest[crop_id]) - 1
-				gift_name = String(farm.CROP_DATA[crop_id].label)
-				break
-	if gift_name.is_empty():
-		_show_toast("Нужен подарок: рыба, ягода или собранный урожай")
-		return
-	var new_friendship: int = mini(10, int(relationships.get(npc_id, 0)) + 1)
-	relationships[npc_id] = new_friendship
-	gifts_today[npc_id] = game_day
-	var reward_text := ""
-	if new_friendship == 3 or new_friendship == 6 or new_friendship == 9:
-		coins += 25
-		xp += 20
-		reward_text = " Бонус доверия: +25 монет и +20 опыта!"
-	_show_toast("Подарок принят: %s · дружба %d/10.%s" % [gift_name, new_friendship, reward_text])
-	_update_hud()
-	_save_game()
-
 func _setup_gamepad_controls() -> void:
 	var motion_bindings: Array[Dictionary] = [
 		{"action": "move_left", "axis": JOY_AXIS_LEFT_X, "value": -1.0},
@@ -526,8 +471,10 @@ func _process(delta: float) -> void:
 	_update_enemies(delta)
 	_update_footsteps(delta)
 	_update_clock()
+	_update_context_prompt()
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
+		player.face_towards(get_global_mouse_position())
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			player.do_attack()
 			return
@@ -576,6 +523,45 @@ func _unhandled_input(event: InputEvent) -> void:
 			_cook_meal()
 		KEY_V:
 			_eat_meal()
+		KEY_F3:
+			world.set_collision_debug(not world.show_collision_debug)
+			_show_toast("Отладка коллизий: ВКЛ" if world.show_collision_debug else "Отладка коллизий: ВЫКЛ")
+func _update_context_prompt() -> void:
+	if not is_instance_valid(interaction_prompt) or not is_instance_valid(player):
+		return
+	var prompt := ""
+	var portal_position: Vector2 = world.DUNGEON_PORTAL if player.in_dungeon else world.FOREST_PORTAL
+	if player.position.distance_to(portal_position) < 112.0:
+		prompt = "E / ПКМ  —  " + ("ВЕРНУТЬСЯ В ЛЕС" if player.in_dungeon else "ВОЙТИ В ДРЕВНИЕ РУИНЫ")
+	elif fishing_state == "bite":
+		prompt = "E / ПКМ  —  ВЫТАЩИТЬ РЫБУ"
+	elif fishing_state == "waiting":
+		prompt = "ЖДИ ПОКЛЁВКУ  ·  ДВИГАТЬСЯ НЕЛЬЗЯ"
+	elif not _find_nearby_villager().is_empty():
+		prompt = "E / ПКМ  —  ПОГОВОРИТЬ     H  —  ПОДАРИТЬ"
+	elif trader != null and player.position.distance_to(trader.position) < 92.0:
+		prompt = "E / ПКМ  —  ТОРГОВЕЦ МАРС"
+	else:
+		for plot in farm.plots:
+			if player.position.distance_to(plot.position) < 46.0:
+				prompt = "E / ПКМ  —  ГРЯДКА: ВСКОПАТЬ · ПОСАДИТЬ · ПОЛИТЬ · СОБРАТЬ"
+				break
+		if prompt.is_empty():
+			for structure in world.structures:
+				if structure.kind == "campfire" and player.position.distance_to(structure.position) < 94.0:
+					prompt = "E / ПКМ  —  ОТДОХНУТЬ У КОСТРА     C  —  ГОТОВИТЬ"
+					break
+		if prompt.is_empty():
+			var nearest_distance := 72.0
+			for node in world.resources:
+				if node.alive:
+					var distance: float = player.position.distance_to(node.position)
+					if distance < nearest_distance:
+						nearest_distance = distance
+						prompt = "E / ПКМ  —  СОБРАТЬ " + String(node.kind).to_upper()
+	interaction_prompt.text = prompt
+	interaction_prompt.visible = not prompt.is_empty()
+
 func _update_clock() -> void:
 	if not is_instance_valid(clock_label):
 		return

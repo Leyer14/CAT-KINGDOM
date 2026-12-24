@@ -14,6 +14,9 @@ var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
+var show_collision_debug := false
+var debug_collision_rects: Array[Rect2] = []
+var debug_collision_polygons: Array[PackedVector2Array] = []
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
 	_build_kenney_map()
@@ -148,25 +151,32 @@ func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Ve
 	collision.position = position + dimensions * 0.5
 	body.add_child(collision)
 	add_child(body)
+	debug_collision_rects.append(Rect2(position, dimensions))
+
 func _add_forest_obstacles() -> void:
+	# The old hand-placed lake and fence colliders were offset from the Tiled
+	# artwork and created large invisible walls across the village paths.
+	# This pond collider now follows the visible water basin in sample_map.json.
+	var lake_polygon := PackedVector2Array([
+		Vector2(1088, 448), Vector2(1216, 448), Vector2(1312, 448),
+		Vector2(1376, 480), Vector2(1376, 544), Vector2(1344, 592),
+		Vector2(1312, 640), Vector2(1184, 640), Vector2(1120, 608),
+		Vector2(1088, 560), Vector2(1056, 512)
+	])
 	var lake := StaticBody2D.new()
 	lake.name = "LakeCollision"
 	lake.collision_layer = 1
 	lake.collision_mask = 0
 	var water_shape := CollisionPolygon2D.new()
-	water_shape.polygon = PackedVector2Array([
-		Vector2(1088, 640), Vector2(1280, 640), Vector2(1376, 704),
-		Vector2(1440, 800), Vector2(1408, 960), Vector2(1312, 1056),
-		Vector2(1152, 1088), Vector2(1024, 1024), Vector2(960, 896), Vector2(960, 768)
-	])
+	water_shape.polygon = lake_polygon
 	lake.add_child(water_shape)
 	add_child(lake)
-	_add_rect_obstacle("VillageHouseWest", Vector2(544, 960), Vector2(224, 256))
-	_add_rect_obstacle("VillageHouseSouth", Vector2(832, 960), Vector2(192, 256))
-	_add_rect_obstacle("VillageHouseNorth", Vector2(1120, 480), Vector2(256, 288))
-	_add_rect_obstacle("VillageHouseEast", Vector2(1536, 480), Vector2(256, 416))
-	_add_rect_obstacle("FarmFenceNorth", Vector2(1408, 960), Vector2(512, 24))
-	_add_rect_obstacle("FarmFenceSouth", Vector2(1408, 1248), Vector2(512, 24))
+	debug_collision_polygons.append(lake_polygon)
+	# Only the lower wall/base of each visible village building blocks movement.
+	# The roof and yard stay walkable, so no oversized invisible rectangles remain.
+	_add_rect_obstacle("VillageHouseEastBase", Vector2(800, 1088), Vector2(128, 64))
+	_add_rect_obstacle("VillageHouseSouthBase", Vector2(1056, 1120), Vector2(96, 64))
+	_add_rect_obstacle("VillageHouseNorthBase", Vector2(1632, 896), Vector2(96, 64))
 func _add_dungeon_walls() -> void:
 	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
 	_add_rect_obstacle("DungeonWallSouth", Vector2(3424, 748), Vector2(672, 20))
@@ -231,6 +241,9 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
+	# A readable ground shadow keeps the forest/dungeon transition from exposing
+	# the viewport clear colour outside sparse tilemap regions.
+	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#263f2e"), true)
 	for biome in biome_regions:
 		draw_colored_polygon(biome.polygon, biome.color)
 		var center := Vector2.ZERO
@@ -248,6 +261,24 @@ func _draw() -> void:
 	for enemy in enemies:
 		if enemy.alive:
 			_draw_enemy(enemy)
+	if dungeon_loaded:
+		_draw_dungeon_frame()
+	if show_collision_debug:
+		for rect in debug_collision_rects:
+			draw_rect(rect, Color(1.0, 0.15, 0.12, 0.20), true)
+			draw_rect(rect, Color("#ff5e55"), false, 3.0)
+		for polygon in debug_collision_polygons:
+			draw_colored_polygon(polygon, Color(1.0, 0.15, 0.12, 0.18))
+			draw_polyline(polygon, Color("#ff5e55"), 3.0, true)
+
+func _draw_dungeon_frame() -> void:
+	var room := Rect2(3424, 256, 672, 512)
+	draw_rect(room, Color("#adad8b"), false, 14.0)
+	draw_rect(Rect2(3430, 262, 660, 500), Color("#4c5750"), false, 3.0)
+	for x in range(3440, 4080, 64):
+		draw_line(Vector2(x, 256), Vector2(x, 270), Color("#d0c29a"), 3.0)
+		draw_line(Vector2(x, 754), Vector2(x, 768), Color("#d0c29a"), 3.0)
+
 func _draw_portal(p: Vector2) -> void:
 	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
 	draw_arc(p, 30, 0.0, TAU, 48, Color("#a88be8"), 4.0)
@@ -306,3 +337,7 @@ func _draw_enemy(enemy: Dictionary) -> void:
 		draw_rect(Rect2(p.x - 15, p.y - 23, 30.0 * float(enemy.hp) / float(enemy.max_hp), 4), Color("#e45d5d"))
 func get_spawn_point() -> Vector2:
 	return Vector2(760, 850)
+
+func set_collision_debug(enabled: bool) -> void:
+	show_collision_debug = enabled
+	queue_redraw()

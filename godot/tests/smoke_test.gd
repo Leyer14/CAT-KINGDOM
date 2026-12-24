@@ -50,6 +50,10 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.pause_panel != null, "pause menu is available"):
 		return
+	if not _expect(game.get_node_or_null("HUD/Quickbar") != null, "desktop quickbar is visible"):
+		return
+	if not _expect(game.interaction_prompt != null, "contextual interaction hint is available"):
+		return
 	if not _expect(game.inventory_dialog != null and game.journal_dialog != null, "PC inventory and quest journal windows are available"):
 		return
 	if not _expect(game.villagers.size() == 3, "three named villagers are present in the village"):
@@ -83,6 +87,23 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
 		return
+	if not _expect(game.world.get_node_or_null("FarmFenceNorth") == null and game.world.get_node_or_null("FarmFenceSouth") == null and game.world.get_node_or_null("VillageHouseWest") == null, "misaligned invisible village barriers are removed"):
+		return
+	if not _expect(game.player.camera.zoom.x > 1.0, "desktop camera uses readable close-up framing"):
+		return
+	game.player.position = Vector2(930, 850)
+	for step in range(45):
+		await physics_frame
+		game.player.velocity = Vector2(220, 0)
+		game.player.move_and_slide()
+	if not _expect(game.player.position.x > 1040, "player can walk through the previously blocked village route"):
+		return
+	game.player.position = game.world.get_spawn_point()
+	game.player.velocity = Vector2.ZERO
+	game.world.set_collision_debug(true)
+	if not _expect(game.world.show_collision_debug, "collision debug overlay can be enabled"):
+		return
+	game.world.set_collision_debug(false)
 	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
 		return
 	if not _expect(load("res://assets/audio/kenney/chop.ogg") != null, "harvesting audio loads"):

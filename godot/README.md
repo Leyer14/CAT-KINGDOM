@@ -16,7 +16,7 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 ## Desktop controls
 
 - WASD / arrow keys or left gamepad stick — move.
-- F or left mouse button — attack; gamepad X — attack.
+- F or left mouse button — attack toward the mouse pointer; gamepad X — attack in the current facing direction.
 - E or right mouse button — interact, gather, use portals and work farm plots; gamepad A — interact.
 - Gamepad B — dodge; gamepad Start — pause.
 - Space — dodge.
@@ -45,7 +45,8 @@ The native Godot branch preserves the existing CAT KINGDOM exploration/combat fo
 - Campfire cooking: combine fish and berries into a restorative stew that restores health and stamina.
 - Sleeping by a campfire to advance the day, restore health/stamina and progress watered crops.
 - Persistent farm plots, seeds, harvest, fish and meals in the save file.
-- Dedicated PC inventory and quest-journal windows, mouse combat/interactions and Xbox-style gamepad bindings.
+- Compact status panel, bottom quickbar, contextual interaction prompts, mouse-aimed combat and Xbox-style gamepad bindings.
+- Camera zoom/smoothing tuned for desktop readability; corrected village collision footprints and an F3 collision-debug overlay.
 - Three named village residents with dialogue, daily gifts, friendship levels and milestone rewards.
 - Windows x86_64 export and CI smoke tests.
 
