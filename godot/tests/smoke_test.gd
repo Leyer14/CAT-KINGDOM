@@ -52,11 +52,29 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
+	if not _expect(game.interior_catalog.get("rooms", []).size() == 3 and game.world.exterior_doors.size() == 3, "three data-driven village buildings have matching exterior doors"):
+		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
 		return
 	game._update_context_prompt()
 	if not _expect(game.interaction_prompt.visible and game.interaction_prompt.text.contains("СОБРАТЬ"), "resource prompt matches the actual interaction radius"):
 		return
+	# Exercise every exterior doorway, room tiles, furniture and the safe return path.
+	for door in game.world.exterior_doors:
+		var raw_door_position: Array = door.position
+		game.player.position = Vector2(float(raw_door_position[0]), float(raw_door_position[1]))
+		game.player.gather()
+		if not _expect(game.player.in_interior and game.interior_room != null, "exterior doorway enters " + String(door.id)):
+			return
+		if not _expect(not game.world.visible and not game.farm.visible and game.interior_room.tile_layer != null, "interior hides outdoor layers and builds its tile room"):
+			return
+		if not _expect(game.interior_room.furniture_count >= 5 and game.interior_room.exit_position.y > 280.0, "interior contains authored furniture and a clear exit"):
+			return
+		game.player.position = game.interior_room.exit_position
+		game.player.gather()
+		if not _expect(not game.player.in_interior and game.world.visible and game.farm.visible and game.interior_room == null, "interior exit restores the outdoor world"):
+			return
+
 	if not _expect(game.world.ground_layer != null, "custom CAT KINGDOM ground map loads"):
 		return
 	if not _expect(game.world.ground_layer.get_cell_atlas_coords(Vector2i(38, 17)) == Vector2i(6, 0), "visible water tiles align beneath the lake collision"):
