@@ -75,6 +75,8 @@ func _run_tests() -> void:
 			return
 		if not _expect(game.interaction_prompt.text.contains("ВХОДНОЙ ДВЕРИ"), "interior prompt guides the player toward the exit while away from it"):
 			return
+		if not _expect(game.player.position.distance_to(game.interior_room.exit_position) > 58.0, String(door.id) + " room spawn starts away from the exit trigger"):
+			return
 		game._update_context_prompt()
 		game.player.position = game.interior_room.exit_position
 		game._update_context_prompt()
@@ -82,6 +84,8 @@ func _run_tests() -> void:
 			return
 		game.player.position = game.interior_room.spawn_position
 		if not _expect(game.interior_room.furniture_count >= 5 and game.interior_room.exit_position.y > 280.0, String(door.id) + " interior contains authored furniture and a clear exit"):
+			return
+		if not _expect(game.interior_room._is_room_inside(game.player.position), String(door.id) + " spawn point is inside the room bounds"):
 			return
 		game.player.position = game.interior_room.exit_position
 		game.player.gather()
