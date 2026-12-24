@@ -29,7 +29,10 @@ Actions are contextual: talk/give gifts at a villager, trade at Mars, rest/cook/
 
 - Forest exploration, resource gathering and respawning, combat, dodge i-frames, enemy respawn, boss encounter and story progression.
 - Starter gathering patch near the village with a shared 112-pixel collection radius, target highlight, durability pips and stamina costs only on successful harvesting.
-- 5×4 farm field, three crops, till/plant/water/growth/harvest, seed purchase and crop sales.
+- 5×4 farm field, eight JSON-defined crops, till/plant/water/growth/harvest, eight-slot seed selection, seed purchase and crop sales.
+- Four resident NPCs use JSON-defined home/work/social destinations; rain sends them home.
+- Sunny, cloudy and rainy weather is rolled by day; rain has a pixel overlay and waters crop plots automatically.
+- Four data-driven side quests plus the main story; crop harvest progress persists even after selling the produce.
 - Fishing with timed bite/reel loop; campfire cooking and restorative meal.
 - Campfire building, rest/sleep and weapon upgrade.
 - Four named villagers plus trader Mars, dialogue, gifts and friendship progression.
