@@ -20,6 +20,7 @@ var in_dungeon := false
 var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 var _camera_dungeon_state := false
+var _last_stamina_display := -1
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
@@ -34,62 +35,64 @@ func _ready() -> void:
 	camera.name = "PlayerCamera"
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 10.0
-	camera.zoom = Vector2(1.28, 1.28)
+	camera.zoom = Vector2.ONE
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = 3200
 	camera.limit_bottom = 3200
 	add_child(camera)
 func _setup_animated_cat() -> void:
+	var sprite_sheet := load("res://assets/humanoid_cat.svg") as Texture2D
+	if sprite_sheet == null:
+		push_error("Original CAT KINGDOM humanoid cat sprite sheet is missing.")
+		return
 	var sprite_frames := SpriteFrames.new()
 	if sprite_frames.has_animation("default"):
 		sprite_frames.remove_animation("default")
-	sprite_frames.add_animation("idle")
-	sprite_frames.set_animation_loop("idle", true)
-	sprite_frames.set_animation_speed("idle", 1.0)
-	var idle_texture := load("res://assets/vendor/skristi/64x64/top-down/walk_5.png") as Texture2D
-	if idle_texture == null:
-		push_warning("Top-down cat sprite pack is missing; using the original fallback cat.")
-		return
-	var idle_frame := AtlasTexture.new()
-	idle_frame.atlas = idle_texture
-	idle_frame.region = Rect2(0, 0, 64, 64)
-	sprite_frames.add_frame("idle", idle_frame)
+	var direction_rows: Array[int] = [2, 2, 1, 0, 0, 0, 3, 2]
 	for direction_index in range(1, 9):
-		var walk_path := "res://assets/vendor/skristi/64x64/top-down/walk_%d.png" % direction_index
-		var walk_texture := load(walk_path) as Texture2D
-		if walk_texture == null:
-			continue
+		var row: int = direction_rows[direction_index - 1]
+		var idle_name := "idle_%d" % direction_index
+		sprite_frames.add_animation(idle_name)
+		sprite_frames.set_animation_loop(idle_name, true)
+		sprite_frames.set_animation_speed(idle_name, 1.0)
+		var idle_frame := AtlasTexture.new()
+		idle_frame.atlas = sprite_sheet
+		idle_frame.region = Rect2(0, row * 48, 32, 48)
+		sprite_frames.add_frame(idle_name, idle_frame)
 		var walk_name := "walk_%d" % direction_index
 		sprite_frames.add_animation(walk_name)
 		sprite_frames.set_animation_loop(walk_name, true)
-		sprite_frames.set_animation_speed(walk_name, 10.0)
-		for frame_index in range(8):
-			var frame := AtlasTexture.new()
-			frame.atlas = walk_texture
-			frame.region = Rect2(frame_index * 64, 0, 64, 64)
-			sprite_frames.add_frame(walk_name, frame)
-		var attack_path := "res://assets/vendor/skristi/64x64/top-down/attack_%d.png" % direction_index
-		var attack_texture := load(attack_path) as Texture2D
-		if attack_texture != null:
-			var attack_name := "attack_%d" % direction_index
-			sprite_frames.add_animation(attack_name)
-			sprite_frames.set_animation_loop(attack_name, false)
-			sprite_frames.set_animation_speed(attack_name, 14.0)
-			for frame_index in range(4):
-				var attack_frame := AtlasTexture.new()
-				attack_frame.atlas = attack_texture
-				attack_frame.region = Rect2(frame_index * 64, 0, 64, 64)
-				sprite_frames.add_frame(attack_name, attack_frame)
+		sprite_frames.set_animation_speed(walk_name, 9.0)
+		var attack_name := "attack_%d" % direction_index
+		sprite_frames.add_animation(attack_name)
+		sprite_frames.set_animation_loop(attack_name, false)
+		sprite_frames.set_animation_speed(attack_name, 15.0)
+		for frame_index in range(4):
+			var walk_frame := AtlasTexture.new()
+			walk_frame.atlas = sprite_sheet
+			walk_frame.region = Rect2(frame_index * 32, row * 48, 32, 48)
+			sprite_frames.add_frame(walk_name, walk_frame)
+			var attack_frame := AtlasTexture.new()
+			attack_frame.atlas = sprite_sheet
+			attack_frame.region = Rect2((frame_index + 4) * 32, row * 48, 32, 48)
+			sprite_frames.add_frame(attack_name, attack_frame)
+	sprite_frames.add_animation("idle")
+	sprite_frames.set_animation_loop("idle", true)
+	sprite_frames.set_animation_speed("idle", 1.0)
+	var default_idle := AtlasTexture.new()
+	default_idle.atlas = sprite_sheet
+	default_idle.region = Rect2(0, 0, 32, 48)
+	sprite_frames.add_frame("idle", default_idle)
 	hero_sprite = AnimatedSprite2D.new()
 	hero_sprite.name = "AnimatedCat"
 	hero_sprite.sprite_frames = sprite_frames
-	hero_sprite.scale = Vector2(0.74, 0.74)
-	hero_sprite.position = Vector2(0, -8)
+	hero_sprite.scale = Vector2.ONE
+	hero_sprite.position = Vector2(0, -24)
 	hero_sprite.z_index = 1
 	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(hero_sprite)
-	hero_sprite.play("idle")
+	hero_sprite.play("idle_5")
 func _direction_index(direction: Vector2) -> int:
 	var octant := int(round(atan2(direction.y, direction.x) / (PI / 4.0)))
 	return posmod(octant + 2, 8) + 1
@@ -107,11 +110,12 @@ func _physics_process(delta: float) -> void:
 	if direction.length() > 0.12:
 		facing = direction.normalized()
 		walk_phase += delta * (18.0 if dodge_timer > 0.0 else 11.0)
+	var sprinting := Input.is_action_pressed("sprint") and direction.length() > 0.12 and stamina > 0.0 and dodge_timer <= 0.0
 	if dodge_timer > 0.0:
 		velocity = facing * 460.0
 		dodge_timer = maxf(0.0, dodge_timer - delta)
 	else:
-		velocity = direction.normalized() * SPEED
+		velocity = direction.normalized() * (SPEED * 1.48 if sprinting else SPEED)
 	move_and_slide()
 	if in_dungeon:
 		position.x = clampf(position.x, 3450, 4070)
@@ -121,7 +125,14 @@ func _physics_process(delta: float) -> void:
 		position.y = clampf(position.y, 20, 3180)
 	_update_camera_region()
 	attack_timer = maxf(0.0, attack_timer - delta)
-	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
+	if sprinting:
+		stamina = maxf(0.0, stamina - delta * 8.0)
+	else:
+		stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
+	var stamina_display := roundi(stamina)
+	if stamina_display != _last_stamina_display:
+		_last_stamina_display = stamina_display
+		stamina_changed.emit(stamina)
 	_update_cat_animation(direction)
 	queue_redraw()
 func _update_camera_region() -> void:
@@ -145,15 +156,16 @@ func _update_cat_animation(direction: Vector2) -> void:
 	var index := _direction_index(facing)
 	if attack_timer > 0.0:
 		var attack_name := "attack_%d" % index
-		if hero_sprite.sprite_frames.has_animation(attack_name) and not String(hero_sprite.animation).begins_with("attack_"):
+		if hero_sprite.sprite_frames.has_animation(attack_name) and hero_sprite.animation != attack_name:
 			hero_sprite.play(attack_name)
 	elif direction.length() > 0.12:
 		var walk_name := "walk_%d" % index
 		if hero_sprite.sprite_frames.has_animation(walk_name) and hero_sprite.animation != walk_name:
 			hero_sprite.play(walk_name)
 	else:
-		if hero_sprite.animation != "idle":
-			hero_sprite.play("idle")
+		var idle_name := "idle_%d" % index
+		if hero_sprite.sprite_frames.has_animation(idle_name) and hero_sprite.animation != idle_name:
+			hero_sprite.play(idle_name)
 func do_dodge() -> void:
 	if dodge_cooldown > 0.0 or stamina < 18.0:
 		return
