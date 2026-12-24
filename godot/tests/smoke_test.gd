@@ -35,6 +35,8 @@ func _run_tests() -> void:
 		return
 	game._cycle_appearance("pattern", 1)
 	game._cycle_appearance("features", 1)
+	if not _expect(game.player._current_appearance_asset.ends_with("humanoid_cat_tall_bushy.svg"), "ear and tail preset swaps to its own silhouette sheet"):
+		return
 	game._cycle_appearance("outfit", 1)
 	game._cycle_appearance("eyes", 1)
 	game._complete_character_creation()
