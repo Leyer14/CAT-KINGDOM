@@ -4,6 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
 const MiniMapScript = preload("res://scripts/minimap.gd")
 const FarmingScript = preload("res://scripts/farming.gd")
+const WeatherScript = preload("res://scripts/weather_overlay.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
 var player: KingdomPlayer
 var world: KingdomWorld
@@ -36,6 +37,10 @@ var appearance_options: Dictionary = {}
 var character_appearance: Dictionary = {"coat": "ginger", "pattern": "tabby", "features": "classic_long", "outfit": "traveler", "eyes": "amber"}
 var character_creator_panel: PanelContainer
 var character_creator_labels: Dictionary = {}
+var weather_overlay: KingdomWeatherOverlay
+var weather_catalog: Dictionary = {}
+var weather_type := ""
+var npc_schedule_timer := 0.0
 var save_manager: KingdomSaveManager
 var active_save_slot := 1
 var sound_enabled := true
@@ -69,6 +74,7 @@ const RESOURCE_INTERACTION_RANGE := 112.0
 func _ready() -> void:
 	add_to_group("game_root")
 	_load_appearance_options()
+	_load_weather_data()
 	save_manager = SaveManagerScript.new()
 	save_manager.name = "SaveManager"
 	add_child(save_manager)
@@ -94,6 +100,10 @@ func _ready() -> void:
 	_setup_audio()
 	_build_hud()
 	_load_game()
+	if weather_type.is_empty():
+		_roll_weather()
+	else:
+		_apply_weather()
 	_apply_character_appearance()
 	_update_hud()
 	if not existing_save:
@@ -104,6 +114,9 @@ func _build_hud() -> void:
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
 	ui_theme = load("res://assets/ui/catkingdom_theme.tres") as Theme
+	weather_overlay = WeatherScript.new()
+	weather_overlay.name = "WeatherOverlay"
+	layer.add_child(weather_overlay)
 
 	# Compact status panel: the playfield stays open and readable.
 	var info_panel := PanelContainer.new()
@@ -286,6 +299,82 @@ func _load_appearance_options() -> void:
 		appearance_options = parsed
 	else:
 		push_error("Character customization option data is invalid.")
+
+func _load_weather_data() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/weather.json"))
+	if parsed is Dictionary:
+		weather_catalog = parsed
+	else:
+		push_error("CAT KINGDOM weather data is invalid.")
+
+func _get_weather_definition() -> Dictionary:
+	var values: Variant = weather_catalog.get("weather", [])
+	if values is Array:
+		for value in values:
+			if value is Dictionary and String(value.get("id", "")) == weather_type:
+				return value
+	return {"id": "sunny", "name": "Ясно", "rain": false, "modulate": "#FFFFFF"}
+
+func _roll_weather() -> void:
+	var values: Variant = weather_catalog.get("weather", [])
+	if not values is Array or values.is_empty():
+		weather_type = "sunny"
+		_apply_weather()
+		return
+	var total_weight := 0
+	for value in values:
+		if value is Dictionary:
+			total_weight += maxi(0, int(value.get("weight", 1)))
+	if total_weight <= 0:
+		weather_type = "sunny"
+		_apply_weather()
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 241226 + game_day * 7919
+	var roll := rng.randi_range(1, total_weight)
+	for value in values:
+		if not value is Dictionary:
+			continue
+		roll -= maxi(0, int(value.get("weight", 1)))
+		if roll <= 0:
+			weather_type = String(value.get("id", "sunny"))
+			break
+	_apply_weather()
+
+func _apply_weather() -> void:
+	var definition := _get_weather_definition()
+	if is_instance_valid(weather_overlay):
+		weather_overlay.set_rain_enabled(bool(definition.get("rain", false)))
+	if is_instance_valid(clock_label):
+		_update_clock()
+
+func _get_villager_schedule_target(villager: Dictionary) -> Vector2:
+	var hour := int(game_minutes / 60.0) % 24
+	if weather_type == "rainy" and hour >= 6 and hour < 19:
+		return villager.get("home_position", villager.sprite.position)
+	if hour >= 19 or hour < 6:
+		return villager.get("home_position", villager.sprite.position)
+	if hour < 13:
+		return villager.get("work_position", villager.sprite.position)
+	return villager.get("hangout_position", villager.sprite.position)
+
+func _update_villager_schedules(delta: float) -> void:
+	npc_schedule_timer -= delta
+	if npc_schedule_timer <= 0.0:
+		npc_schedule_timer = 5.0
+		for villager in villagers:
+			villager.schedule_target = _get_villager_schedule_target(villager)
+	for villager in villagers:
+		var actor := villager.sprite as AnimatedSprite2D
+		if not is_instance_valid(actor):
+			continue
+		var target: Vector2 = villager.get("schedule_target", actor.position)
+		actor.position = actor.position.move_toward(target, delta * 42.0)
+		actor.z_index = clampi(int(actor.position.y / 32.0), 0, 100)
+		var tag := villager.get("name_tag") as Label
+		if is_instance_valid(tag):
+			tag.position = actor.position + Vector2(-58, -42)
+
 
 func _build_character_creator(layer: CanvasLayer) -> void:
 	character_creator_panel = PanelContainer.new()
@@ -533,35 +622,49 @@ func _sell_all_goods() -> void:
 	_save_game()
 
 func _create_villagers() -> void:
-	var definitions: Array[Dictionary] = [
-		{"id": "Mira", "display": "МИРА · ТРАВНИЦА", "position": Vector2(1510, 1370), "color": Color("#a5d19b"), "dialogue": "Лесные травы лечат тело, а забота лечит сердце."},
-		{"id": "Bruno", "display": "БРУНО · КУЗНЕЦ", "position": Vector2(700, 1235), "color": Color("#a8b7ce"), "dialogue": "Принеси редкий кристалл — покажу, как закалять клинок."},
-		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."},
-		{"id": "Ellie", "display": "ЭЛЛИ · ПЕКАРЬ", "position": Vector2(1160, 1190), "color": Color("#d9a36f"), "dialogue": "Пахнет хлебом? Значит, день удался. Заглядывай в пекарню!"}
-	]
-	for definition in definitions:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/npcs.json"))
+	if not parsed is Dictionary or not parsed.get("npcs", []) is Array:
+		push_error("CAT KINGDOM NPC data is invalid.")
+		return
+	for definition in parsed.npcs:
+		if not definition is Dictionary:
+			continue
+		var start_data: Array = definition.get("position", [800, 900])
+		var home_data: Array = definition.get("home", start_data)
+		var work_data: Array = definition.get("work", start_data)
+		var hangout_data: Array = definition.get("hangout", start_data)
+		var start_position := Vector2(float(start_data[0]), float(start_data[1]))
+		var home_position := Vector2(float(home_data[0]), float(home_data[1]))
+		var work_position := Vector2(float(work_data[0]), float(work_data[1]))
+		var hangout_position := Vector2(float(hangout_data[0]), float(hangout_data[1]))
 		var villager_sprite := AnimatedSprite2D.new()
 		villager_sprite.name = "Villager_" + String(definition.id)
 		villager_sprite.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
-		villager_sprite.position = definition.position
+		villager_sprite.position = start_position
 		villager_sprite.scale = Vector2.ONE
 		villager_sprite.offset = Vector2(0, -24)
-		villager_sprite.modulate = definition.color
-		villager_sprite.z_index = clampi(int(villager_sprite.position.y / 32.0), 0, 100)
+		villager_sprite.modulate = Color(String(definition.get("color", "#FFFFFF")))
+		villager_sprite.z_index = clampi(int(start_position.y / 32.0), 0, 100)
 		if villager_sprite.sprite_frames != null:
-			villager_sprite.play("idle")
+			villager_sprite.play("idle_5")
 		add_child(villager_sprite)
 		var name_tag := Label.new()
 		name_tag.text = String(definition.display)
 		name_tag.position = villager_sprite.position + Vector2(-58, -42)
-		name_tag.add_theme_font_size_override("font_size", 9)
+		name_tag.add_theme_font_size_override("font_size", 8)
 		name_tag.add_theme_color_override("font_color", Color("#f7e6bd"))
 		add_child(name_tag)
 		villagers.append({
 			"id": String(definition.id),
 			"display": String(definition.display),
 			"sprite": villager_sprite,
-			"dialogue": String(definition.dialogue)
+			"name_tag": name_tag,
+			"dialogue": String(definition.dialogue),
+			"home_position": home_position,
+			"work_position": work_position,
+			"hangout_position": hangout_position,
+			"schedule_target": start_position,
+			"work_name": String(definition.get("work_name", "Работа"))
 		})
 
 func _find_nearby_villager() -> Dictionary:
@@ -826,7 +929,8 @@ func _process(delta: float) -> void:
 	while game_minutes >= 1440.0:
 		game_minutes -= 1440.0
 		game_day += 1
-		var matured: int = farm.advance_day()
+		_roll_weather()
+		var matured: int = farm.advance_day(weather_type == "rainy")
 		if matured > 0:
 			_show_toast("Новый день! Созрело культур: %d" % matured)
 	if Input.is_action_just_pressed("attack"):
@@ -835,6 +939,7 @@ func _process(delta: float) -> void:
 		player.gather()
 	_update_fishing(delta)
 	_update_enemies(delta)
+	_update_villager_schedules(delta)
 	_update_footsteps(delta)
 	_update_clock()
 	_update_context_prompt()
@@ -954,12 +1059,13 @@ func _update_clock() -> void:
 	var seasons := ["Весна", "Лето", "Осень", "Зима"]
 	var season_index := int((game_day - 1) / 28) % seasons.size()
 	var season_day := ((game_day - 1) % 28) + 1
-	clock_label.text = "%s %s · День %d · %02d:%02d" % [sun, seasons[season_index], season_day, hour, minute]
-	var tint := Color("#ffffff")
+	var weather_name := String(_get_weather_definition().get("name", "Ясно"))
+	clock_label.text = "%s %s · День %d · %02d:%02d · %s" % [sun, seasons[season_index], season_day, hour, minute, weather_name]
+	var tint := Color("#d5dfe7") if weather_type == "rainy" else Color.WHITE
 	if hour >= 20 or hour < 5:
-		tint = Color("#8794c4")
+		tint = tint * Color("#8794c4")
 	elif hour >= 18:
-		tint = Color("#e9b18a")
+		tint = tint * Color("#e9b18a")
 	world.modulate = tint
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
@@ -1247,7 +1353,8 @@ func _sleep_at_campfire() -> void:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
 			game_day += 1
 			game_minutes = 8.0 * 60.0
-			var matured: int = farm.advance_day()
+			_roll_weather()
+			var matured: int = farm.advance_day(weather_type == "rainy")
 			player.heal(player.MAX_HEALTH)
 			player.stamina = player.MAX_STAMINA
 			player.stamina_changed.emit(player.stamina)
@@ -1356,6 +1463,7 @@ func _save_game() -> void:
 	cfg.set_value("progress", "sound_enabled", sound_enabled)
 	cfg.set_value("progress", "game_day", game_day)
 	cfg.set_value("progress", "game_minutes", game_minutes)
+	cfg.set_value("progress", "weather_type", weather_type)
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
@@ -1401,6 +1509,7 @@ func _load_game() -> void:
 		sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
+	weather_type = String(cfg.get_value("progress", "weather_type", ""))
 	for key in ["structures", "resources", "enemies"]:
 		var saved: Array = cfg.get_value("world", key, [])
 		var target: Array = world.structures if key == "structures" else (world.resources if key == "resources" else world.enemies)
