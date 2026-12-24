@@ -13,6 +13,7 @@ var plots: Array[Dictionary] = []
 var seeds: Dictionary = {}
 var harvest: Dictionary = {}
 var selected_seed := "turnip"
+var harvested_total := 0
 
 func _ready() -> void:
 	_load_crop_data()
@@ -137,6 +138,7 @@ func interact_at(world_position: Vector2) -> String:
 	if bool(plot.get("mature", false)):
 		var crop_id := String(plot.crop)
 		harvest[crop_id] = int(harvest.get(crop_id, 0)) + 1
+		harvested_total += 1
 		plot.crop = ""
 		plot.days_left = 0
 		plot.watered = false
@@ -174,7 +176,8 @@ func get_save_data() -> Dictionary:
 		"plots": plots.duplicate(true),
 		"seeds": seeds.duplicate(true),
 		"harvest": harvest.duplicate(true),
-		"selected_seed": selected_seed
+		"selected_seed": selected_seed,
+		"harvested_total": harvested_total
 	}
 
 func load_save_data(data: Dictionary) -> void:
@@ -193,6 +196,7 @@ func load_save_data(data: Dictionary) -> void:
 	if saved_harvest is Dictionary:
 		for key in CROP_DATA.keys():
 			harvest[key] = maxi(0, int(saved_harvest.get(key, 0)))
+	harvested_total = maxi(0, int(data.get("harvested_total", get_total_harvest())))
 	var saved_selected := String(data.get("selected_seed", "turnip"))
 	if CROP_DATA.has(saved_selected):
 		selected_seed = saved_selected
