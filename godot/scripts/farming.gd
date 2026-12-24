@@ -125,7 +125,7 @@ func interact_at(world_position: Vector2) -> String:
 	queue_redraw()
 	return "Грядка полита. Урожай растёт!"
 
-func advance_day() -> int:
+func advance_day(is_raining: bool = false) -> int:
 	var matured := 0
 	for index in range(plots.size()):
 		var plot: Dictionary = plots[index]
@@ -135,7 +135,7 @@ func advance_day() -> int:
 				if plot.days_left == 0:
 					plot.mature = true
 					matured += 1
-			plot.watered = false
+			plot.watered = is_raining
 			plots[index] = plot
 	changed.emit()
 	queue_redraw()
