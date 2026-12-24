@@ -55,6 +55,7 @@ var toast_time := 0.0
 var enemy_hit_cooldown := 0.0
 const LAKE_FISHING_CENTER := Vector2(1200, 850)
 const LAKE_FISHING_RADIUS := 360.0
+const RESOURCE_INTERACTION_RANGE := 112.0
 func _ready() -> void:
 	add_to_group("game_root")
 	_setup_gamepad_controls()
@@ -611,9 +612,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F3:
 			world.set_collision_debug(not world.show_collision_debug)
 			_show_toast("Отладка коллизий: ВКЛ" if world.show_collision_debug else "Отладка коллизий: ВЫКЛ")
+func _get_nearest_resource_index(max_distance: float = RESOURCE_INTERACTION_RANGE) -> int:
+	var target_index := -1
+	var best_distance := max_distance
+	for i in range(world.resources.size()):
+		var node: Dictionary = world.resources[i]
+		if not bool(node.get("alive", true)):
+			continue
+		var distance: float = player.position.distance_to(node.position)
+		if distance <= best_distance:
+			best_distance = distance
+			target_index = i
+	return target_index
+
+func _resource_stamina_cost(kind: String) -> float:
+	match kind:
+		"tree":
+			return 5.0
+		"rock", "crystal":
+			return 6.0
+		"berry", "herb":
+			return 3.0
+	return 4.0
+
 func _update_context_prompt() -> void:
 	if not is_instance_valid(interaction_prompt) or not is_instance_valid(player):
 		return
+	world.highlighted_resource_index = -1
 	var prompt := ""
 	var portal_position: Vector2 = world.DUNGEON_PORTAL if player.in_dungeon else world.FOREST_PORTAL
 	if player.position.distance_to(portal_position) < 112.0:
@@ -637,13 +662,16 @@ func _update_context_prompt() -> void:
 					prompt = "E / ПКМ  —  ОТДОХНУТЬ У КОСТРА     C  —  ГОТОВИТЬ"
 					break
 		if prompt.is_empty():
-			var nearest_distance := 72.0
-			for node in world.resources:
-				if node.alive:
-					var distance: float = player.position.distance_to(node.position)
-					if distance < nearest_distance:
-						nearest_distance = distance
-						prompt = "E / ПКМ  —  СОБРАТЬ " + String(node.kind).to_upper()
+			var target_index := _get_nearest_resource_index()
+			world.highlighted_resource_index = target_index
+			if target_index >= 0:
+				var resource: Dictionary = world.resources[target_index]
+				var labels := {"tree": "ДЕРЕВО", "rock": "КАМЕНЬ", "berry": "ЯГОДЫ", "herb": "ТРАВУ", "crystal": "КРИСТАЛЛ"}
+				var kind := String(resource.kind)
+				prompt = "E / ПКМ  —  СОБРАТЬ %s  ·  %d ВЫНОСЛИВОСТИ" % [
+					String(labels.get(kind, "РЕСУРС")),
+					int(_resource_stamina_cost(kind))
+				]
 	interaction_prompt.text = prompt
 	interaction_prompt.visible = not prompt.is_empty()
 
@@ -777,49 +805,47 @@ func _on_gather_requested() -> void:
 		return
 	if _talk_to_villager():
 		return
-	var target_index := -1
-	var best_distance := 64.0
-	for i in range(world.resources.size()):
-		var node: Dictionary = world.resources[i]
-		if not node.alive:
-			continue
-		var distance: float = player.position.distance_to(node.position)
-		if distance < best_distance:
-			best_distance = distance
-			target_index = i
+	var target_index := _get_nearest_resource_index()
 	if target_index < 0:
-		_show_toast("Подойди ближе к дереву, камню или кусту")
+		_show_toast("Рядом нет ресурсов — подойди к дереву, камню или кусту")
 		return
 	var node: Dictionary = world.resources[target_index]
-	node.amount -= 1
-	match node.kind:
+	var kind := String(node.kind)
+	var stamina_cost := _resource_stamina_cost(kind)
+	if not player.spend_stamina(stamina_cost):
+		_show_toast("Не хватает выносливости: нужно %d" % int(stamina_cost))
+		return
+	node.amount = int(node.amount) - 1
+	node.hit_flash = 0.24
+	world.highlighted_resource_index = target_index
+	match kind:
 		"tree":
 			wood += 1
-			_play_sfx("chop.ogg")
 			wood_gathered_total += 1
-			_show_toast("Получено: древесина")
+			_play_sfx("chop.ogg")
+			_show_toast("Древесина +1  ·  ударов осталось: %d" % int(node.amount))
 		"rock":
 			stone += 1
 			stone_gathered_total += 1
 			_play_sfx("metalClick.ogg")
-			_show_toast("Получен: камень")
+			_show_toast("Камень +1  ·  ударов осталось: %d" % int(node.amount))
 		"berry":
 			berries += 1
 			_play_sfx("handleCoins.ogg")
-			_show_toast("Получены: ягоды")
+			_show_toast("Ягоды +1  ·  осталось собрать: %d" % int(node.amount))
 		"herb":
 			berries += 1
 			herbs_gathered_total += 1
 			xp += 3
 			_play_sfx("handleCoins.ogg")
-			_show_toast("Собрана целебная трава: +3 опыта")
+			_show_toast("Целебная трава +1  ·  +3 опыта")
 		"crystal":
 			crystals_gathered_total += 1
 			coins += 6
 			xp += 8
 			_play_sfx("metalClick.ogg")
-			_show_toast("Редкий кристалл: +6 монет и 8 опыта")
-	if node.amount <= 0:
+			_show_toast("Кристалл +1  ·  +6 монет и 8 опыта")
+	if int(node.amount) <= 0:
 		node.alive = false
 		node.respawn = 90.0
 	world.queue_redraw()
@@ -1115,6 +1141,7 @@ func _load_game() -> void:
 		for entry in saved:
 			if entry is Dictionary:
 				target.append(entry)
+	world.ensure_starting_resources()
 	var farm_data: Variant = cfg.get_value("farm", "state", {})
 	if farm_data is Dictionary:
 		farm.load_save_data(farm_data)
