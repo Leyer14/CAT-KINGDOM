@@ -17,10 +17,12 @@ var invulnerable_timer := 0.0
 var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
+var in_interior := false
 var dungeon_floor := 1
 var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 var _camera_dungeon_state := false
+var _camera_interior_state := false
 var _last_stamina_display := -1
 var is_sprinting := false
 var _current_appearance_asset := "res://assets/humanoid_cat.svg"
@@ -189,7 +191,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = direction.normalized() * (SPEED * 1.48 if sprinting else SPEED)
 	move_and_slide()
-	if in_dungeon:
+	if in_interior:
+		position.x = clampf(position.x, 26, 614)
+		position.y = clampf(position.y, 28, 330)
+	elif in_dungeon:
 		position.x = clampf(position.x, 3450, 4850)
 		position.y = clampf(position.y, 280, 744)
 	else:
@@ -208,13 +213,27 @@ func _physics_process(delta: float) -> void:
 	_update_cat_animation(direction)
 	queue_redraw()
 func _update_camera_region() -> void:
-	if camera == null or _camera_dungeon_state == in_dungeon:
+	if camera == null:
+		return
+	if _camera_dungeon_state == in_dungeon and _camera_interior_state == in_interior:
 		return
 	_camera_dungeon_state = in_dungeon
-	camera.limit_left = 3200 if in_dungeon else 0
-	camera.limit_right = 5056 if in_dungeon else 3200
-	camera.limit_top = 0
-	camera.limit_bottom = 3200
+	_camera_interior_state = in_interior
+	if in_interior:
+		camera.limit_left = 0
+		camera.limit_top = 0
+		camera.limit_right = 640
+		camera.limit_bottom = 360
+	elif in_dungeon:
+		camera.limit_left = 3200
+		camera.limit_right = 5056
+		camera.limit_top = 0
+		camera.limit_bottom = 3200
+	else:
+		camera.limit_left = 0
+		camera.limit_right = 3200
+		camera.limit_top = 0
+		camera.limit_bottom = 3200
 
 func face_towards(world_position: Vector2) -> void:
 	var aim := world_position - global_position
