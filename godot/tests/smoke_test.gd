@@ -29,8 +29,9 @@ func _run_tests() -> void:
 	if not _expect(game.farm.plots[0].watered and game.farm.seeds.turnip == 7, "player can till, plant and water a crop"):
 		return
 	game.farm.advance_day()
+	game.farm.interact_at(first_plot)
 	game.farm.advance_day()
-	if not _expect(game.farm.plots[0].mature, "watered turnip grows over two in-game days"):
+	if not _expect(game.farm.plots[0].mature, "turnip matures after two watered in-game days"):
 		return
 	game.farm.interact_at(first_plot)
 	if not _expect(game.farm.harvest.turnip == 1, "mature crop can be harvested into inventory"):
