@@ -265,6 +265,91 @@ func _build_hud() -> void:
 	var mini_map := MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
+func _create_villagers() -> void:
+	var definitions: Array[Dictionary] = [
+		{"id": "Mira", "display": "МИРА · ТРАВНИЦА", "position": Vector2(1510, 1370), "color": Color("#a5d19b"), "dialogue": "Лесные травы лечат тело, а забота лечит сердце."},
+		{"id": "Bruno", "display": "БРУНО · КУЗНЕЦ", "position": Vector2(700, 1235), "color": Color("#a8b7ce"), "dialogue": "Принеси редкий кристалл — покажу, как закалять клинок."},
+		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."}
+	]
+	for definition in definitions:
+		var villager_sprite := AnimatedSprite2D.new()
+		villager_sprite.name = "Villager_" + String(definition.id)
+		villager_sprite.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
+		villager_sprite.position = definition.position
+		villager_sprite.scale = Vector2(0.78, 0.78)
+		villager_sprite.modulate = definition.color
+		villager_sprite.z_index = 2
+		if villager_sprite.sprite_frames != null:
+			villager_sprite.play("idle")
+		add_child(villager_sprite)
+		var name_tag := Label.new()
+		name_tag.text = String(definition.display)
+		name_tag.position = villager_sprite.position + Vector2(-58, -42)
+		name_tag.add_theme_font_size_override("font_size", 9)
+		name_tag.add_theme_color_override("font_color", Color("#f7e6bd"))
+		add_child(name_tag)
+		villagers.append({
+			"id": String(definition.id),
+			"display": String(definition.display),
+			"sprite": villager_sprite,
+			"dialogue": String(definition.dialogue)
+		})
+
+func _find_nearby_villager() -> Dictionary:
+	for villager in villagers:
+		var villager_sprite: AnimatedSprite2D = villager.sprite
+		if player.position.distance_to(villager_sprite.position) < 88.0:
+			return villager
+	return {}
+
+func _talk_to_villager() -> bool:
+	var villager := _find_nearby_villager()
+	if villager.is_empty():
+		return false
+	var npc_id := String(villager.id)
+	var friendship := int(relationships.get(npc_id, 0))
+	_show_toast("%s: %s Дружба %d/10 · H — подарить предмет" % [
+		String(villager.display), String(villager.dialogue), friendship
+	])
+	return true
+
+func _give_villager_gift() -> void:
+	var villager := _find_nearby_villager()
+	if villager.is_empty():
+		_show_toast("Подойди к жителю деревни, чтобы вручить подарок")
+		return
+	var npc_id := String(villager.id)
+	if int(gifts_today.get(npc_id, -1)) == game_day:
+		_show_toast("Сегодня ты уже дарил подарок этому жителю")
+		return
+	var gift_name := ""
+	if fish > 0:
+		fish -= 1
+		gift_name = "свежую рыбу"
+	elif berries > 0:
+		berries -= 1
+		gift_name = "лесную ягоду"
+	else:
+		for crop_id in ["moonberry", "carrot", "turnip"]:
+			if int(farm.harvest.get(crop_id, 0)) > 0:
+				farm.harvest[crop_id] = int(farm.harvest[crop_id]) - 1
+				gift_name = String(farm.CROP_DATA[crop_id].label)
+				break
+	if gift_name.is_empty():
+		_show_toast("Нужен подарок: рыба, ягода или собранный урожай")
+		return
+	var new_friendship: int = mini(10, int(relationships.get(npc_id, 0)) + 1)
+	relationships[npc_id] = new_friendship
+	gifts_today[npc_id] = game_day
+	var reward_text := ""
+	if new_friendship == 3 or new_friendship == 6 or new_friendship == 9:
+		coins += 25
+		xp += 20
+		reward_text = " Бонус доверия: +25 монет и +20 опыта!"
+	_show_toast("Подарок принят: %s · дружба %d/10.%s" % [gift_name, new_friendship, reward_text])
+	_update_hud()
+	_save_game()
+
 func _setup_gamepad_controls() -> void:
 	var motion_bindings: Array[Dictionary] = [
 		{"action": "move_left", "axis": JOY_AXIS_LEFT_X, "value": -1.0},
