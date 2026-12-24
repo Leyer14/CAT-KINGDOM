@@ -3,6 +3,7 @@
 ## Original project assets
 - `assets/catkingdom_ground.svg` — original 16×16 ground atlas authored for this project; used at 2× to create 32×32 world tiles.
 - `assets/village/interior_tiles.svg` — original 32×32 interior atlas: timber and stone floors, walls, windows, doors, bed, tables, chairs, storage, plants, counter, forge and work furniture.
+- `assets/village/exterior_facades.svg` — original pixel-art atlas for the central market and the Mira/Bruno resident cottages (three 160×112 facades).
 - `assets/humanoid_cat.svg` — original 32×48 upright cat-person sprite sheet; four cardinal directions, walk and attack frame groups.
 - `assets/humanoid_cat_tall_bushy.svg`, `assets/humanoid_cat_round_short.svg`, `assets/humanoid_cat_tuft_ringed.svg` — original alternate ears/tail silhouettes used by the four character feature presets.
 - `assets/app_icon.svg` — original CAT KINGDOM application icon.
@@ -16,7 +17,7 @@
 
 ## Data-driven gameplay catalogues
 - `data/character_options.json` — coat colours, patterns, ear/tail silhouettes, outfit palettes and eye colours.
-- `data/interiors.json` — building entrance positions, room layouts, floor/wall tiles, furniture placement, collision footprints and spawn/exit positions.
+- `data/interiors.json` — eight enterable buildings: player home, tavern, smithy, herbalist, bakery, central market, Mira home and Bruno home; includes entrances, furniture, collision footprints and room spawn/exit points.
 - `data/crops.json` — eight crop growth, pricing, palette and starting-seed definitions.
 - `data/npcs.json` — four village resident profiles with home, work and social destinations.
 - `data/weather.json` — weighted sunny/cloudy/rainy day definitions.

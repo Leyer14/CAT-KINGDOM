@@ -12,14 +12,14 @@ The Windows branch is a playable Godot foundation with a pixel-grid target and a
 - A 5×4 farm, weather (sunny/cloudy/rainy), rain watering, fishing, cooking, trader economy, four side quests plus the story, and three versioned save slots with legacy migration.
 - Four resident NPCs plus trader Mars. Their current schedule model uses time/weather-driven target positions and direct movement; it is not yet NavigationAgent2D pathfinding.
 - A connected two-floor mine with ore, a guardian miniboss, return passages and a persistent reward chest.
-- Three enterable, data-driven buildings: player home, tavern and smithy. They use an original 32×32 interior atlas, per-room furniture and collision shapes, contextual entry/exit and safe return positions.
+- Eight enterable, data-driven buildings: player home, tavern, smithy, herbalist, bakery, central market and two resident cottages. They use the original 32×32 interior atlas, per-room furniture and collision shapes, contextual entry/exit and safe return positions.
 - Headless regression tests and an automated Windows x86_64 export workflow.
 
 The current implementation is still not a finished P0 release. Key gaps and technical debt:
 
 - `main.gd` remains a large coordinator; the interior renderer is extracted, but world state, UI, quests, economy and save orchestration still need smaller components.
 - The outdoor village is not yet a cohesive, hand-authored 100×70 location. Several facades/landmarks still come from a transitional Kenney map and legacy prop atlas.
-- Only three buildings are enterable. Market, bakery, additional NPC homes and unique resident interiors remain to be authored.
+- Eight buildings are enterable, including the central market and two distinct resident homes. The town still needs its final hand-authored 100×70 layout, additional facades for the other existing buildings and unique resident schedules/events.
 - NPC movement uses direct `move_toward` targets, not NavigationAgent2D; schedules and interactions need pathfinding and richer role-specific behaviour.
 - The onboarding/tutorial loop, language-keyed RU/EN text, settings and input rebinding remain incomplete.
 - Tool tiers, skill perks, fuller item/equipment/chest UX and combat telegraphs/hit-stop need additional depth.
@@ -30,8 +30,8 @@ The current implementation is still not a finished P0 release. Key gaps and tech
 
 1. **Foundation — implemented:** art bible, decisions, collision rules, 640×360 pixel grid, original humanoid cat art, themed UI, context-first controls, separate Windows branch.
 2. **Character and persistence — foundation implemented:** first-run creator, saved appearance, three slots and migration from the earlier Windows ConfigFile. Still add wardrobe unlocks, fuller settings and key rebinding.
-3. **Building interiors — first slice implemented:** player home, tavern and smithy with original tiles, furniture, door interaction, collision and safe return. Next add market/bakery and NPC homes, then roof hiding and interior NPC schedules.
-4. **Village — in progress:** make the outdoor settlement a unified authored 100×70 map, replace transitional mixed tiles/props, add readable facades, market square, garden, signage and route landmarks.
+3. **Building interiors — first town slice implemented:** player home, tavern, smithy, herbalist, bakery, central market, Mira home and Bruno home with original room tiles, furniture, door interaction, collision and safe return. Next add roof hiding, interior NPC schedules and business-specific interactions.
+4. **Village — in progress:** connect the new market and resident cottages with walkable paths and original facades. Still make the outdoor settlement a unified authored 100×70 map, replace transitional mixed tiles/props, and add garden, signage and route landmarks.
 5. **People and story — foundation implemented:** four residents plus trader Mars, simple day/weather schedules, dialogue, gifts, four data-driven side quests and the main story. Next add NavigationAgent2D paths, richer schedules, personal events and a fifth quest if needed.
 6. **Core loop — foundation implemented:** eight crops, 15 recipes, construction placement, fishing, cooking, gathering, combat and economy. Next add tool tiers, better tool animations, crafting filters and balance/perk progression.
 7. **Mine — foundation implemented:** two floors, ore, reward chest, guardian miniboss and return path. Next add hazards, destructible ore/rock interaction and broader room variety.

@@ -31,7 +31,7 @@ Actions are contextual: enter and leave buildings, talk/give gifts at a villager
 - Forest exploration, resource gathering and respawning, combat, dodge i-frames, enemy respawn, boss encounter and story progression.
 - Starter gathering patch near the village with a shared 112-pixel collection radius, target highlight, durability pips and stamina costs only on successful harvesting.
 - 5×4 farm field, eight JSON-defined crops, till/plant/water/growth/harvest, eight-slot seed selection, seed purchase and crop sales.
-- Four resident NPCs use JSON-defined home/work/social destinations; simple time-of-day schedules move them between those points, and rain sends them home.
+- Four resident NPCs use JSON-defined home/work/social destinations; Mira and Bruno now have distinct enterable homes, and their day schedules point to their real home/work entrances.
 - Sunny, cloudy and rainy weather is rolled by day; rain has a pixel overlay and waters crop plots automatically.
 - Four data-driven side quests plus the main story; crop harvest progress persists even after selling the produce.
 - Fifteen JSON-driven crafting/cooking recipes; grid-snapped buildables validate placement and rebuild their collision bodies on load.
@@ -39,8 +39,8 @@ Actions are contextual: enter and leave buildings, talk/give gifts at a villager
 - Fishing with timed bite/reel loop; campfire cooking and restorative meals.
 - Campfire building, rest/sleep and weapon upgrade.
 - Four named villagers plus trader Mars, dialogue, gifts and friendship progression.
-- Three enterable, data-driven interiors: the player home, tavern «Тёплый ус» and Bruno's smithy. Each has an original 32×32 tile-based floor, a doorway, furniture and blocking furniture/wall shapes.
-- Interior transitions hide the outdoor world and its collision shapes, preserve the return point, and restore the village when the player exits.
+- Eight enterable, data-driven interiors: player home, tavern «Тёплый ус», Bruno's smithy, Mira's herbalist shop, Ellie's bakery, the central market, Mira's cottage and Bruno's cottage. Each has a 32×32 tile floor, authored furniture, doorway and blocking geometry.
+- Interior transitions hide the outdoor world and its collision shapes, preserve the return point, and restore the village when the player exits. The market and two new cottage facades use original CAT KINGDOM pixel art and connected footpaths.
 - Frost Grove / Ember Marsh resource pockets, minimap, collision-debug overlay and three versioned save slots with migration from the earlier single-file Windows save.
 
 ## Art and architecture documents
@@ -58,11 +58,11 @@ Actions are contextual: enter and leave buildings, talk/give gifts at a villager
 
 ## Development status
 
-This is an active prototype-to-vertical-slice conversion, not a finished release candidate. The three interiors are a first reusable slice, not a complete town. Remaining work includes the authored 100×70 village layout and distinct exterior facades, two NPC homes and more interiors, pathfinding-based NPC movement, richer schedules and personal events, a short interactive onboarding sequence, language-keyed RU/EN text, options and key rebinding, tool tiers, more polished combat feedback, full route/interior collision coverage, and a 20–40 minute guided play-loop pass. The active Kenney environment tiles and the legacy CAT KINGDOM prop atlas are transitional and still need area-by-area replacement with the original art direction. See `docs/ROADMAP_P0.md`.
+This is an active prototype-to-vertical-slice conversion, not a finished release candidate. The eight interiors are a first reusable building slice, not a complete town. Remaining work includes the fully hand-authored 100×70 village layout, replacing transitional environmental tiles, pathfinding-based NPC movement, richer schedules and personal events, a short interactive onboarding sequence, language-keyed RU/EN text, options and key rebinding, tool tiers, more polished combat feedback, full route/interior collision coverage, and a 20–40 minute guided play-loop pass. The active Kenney environment tiles and the legacy CAT KINGDOM prop atlas are transitional and still need area-by-area replacement with the original art direction. See `docs/ROADMAP_P0.md`.
 
 ## Validation
 
-The Windows workflow imports resources, parses all GDScript, runs headless gameplay smoke tests, exports a Windows x86_64 executable and uploads a ZIP artifact. Current interior tests cover all three doors, room tile construction, furniture presence, outdoor layer hiding and restoration on exit. A green CI run does not replace a manual playtest on a real Windows desktop.
+The Windows workflow imports resources, parses all GDScript, runs headless gameplay smoke tests, exports a Windows x86_64 executable and uploads a ZIP artifact. Current interior tests cover all eight doors, room tile construction, furniture presence, outdoor layer hiding and restoration on exit; additional assertions cover the three new facades, wall shells and resident schedule destinations. A green CI run does not replace a manual playtest on a real Windows desktop.
 
 ## Build locally
 

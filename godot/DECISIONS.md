@@ -34,3 +34,6 @@ A green headless CI build proves parsing, smoke tests and export, not that a dev
 
 ### D-009 — Data-driven, reusable room interiors
 The first enterable buildings are the player home, village tavern and smithy. Room dimensions, door positions, furniture, collision footprints and spawn/exit points live in `data/interiors.json`; all rooms use the original 32×32 `assets/village/interior_tiles.svg` atlas and the reusable `KingdomInteriorRoom` component. Exterior collision is disabled while inside and restored when exiting. Saves made indoors record the exterior return position to avoid loading into a hidden scene.
+
+### D-010 — A functional village needs distinct public and private spaces
+The authored town slice includes a central market and separate resident cottages for Mira and Bruno. Their exterior facades, door openings and walkable approach paths are part of the village layout; NPC home/work schedule targets must point to the matching authored doorstep rather than arbitrary nearby coordinates.

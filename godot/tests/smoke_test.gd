@@ -52,7 +52,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
-	if not _expect(game.interior_catalog.get("rooms", []).size() == 5 and game.world.exterior_doors.size() == 5, "five data-driven village buildings have matching exterior doors"):
+	if not _expect(game.interior_catalog.get("rooms", []).size() == 8 and game.world.exterior_doors.size() == 8, "eight data-driven village buildings have matching exterior doors"):
 		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
 		return
@@ -63,6 +63,8 @@ func _run_tests() -> void:
 	for door in game.world.exterior_doors:
 		available_ids.append(String(door.id))
 	if not _expect(available_ids.has("herbalist") and available_ids.has("bakery"), "herbalist shop and bakery entrances are registered"):
+		return
+	if not _expect(available_ids.has("market") and available_ids.has("mira_home") and available_ids.has("bruno_home"), "market and both resident home entrances are registered"):
 		return
 	# Exercise every exterior doorway, room tiles, furniture and the safe return path.
 	for door in game.world.exterior_doors:
@@ -165,6 +167,12 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.villagers.size() == 4, "four named village residents are present"):
 		return
+	var mira_record: Dictionary = game.villagers.filter(func(npc): return npc.id == "Mira")[0]
+	var bruno_record: Dictionary = game.villagers.filter(func(npc): return npc.id == "Bruno")[0]
+	if not _expect(mira_record.home_position.distance_to(Vector2(1420, 1448)) < 1.0 and bruno_record.home_position.distance_to(Vector2(648, 1320)) < 1.0, "Mira and Bruno schedules point to their authored home doorsteps"):
+		return
+	if not _expect(bruno_record.work_position.distance_to(Vector2(1680, 1004)) < 1.0, "Bruno's work schedule leads to the smithy entrance"):
+		return
 	if not _expect(game.weather_overlay != null and game.weather_catalog.get("weather", []).size() == 3, "sunny, cloudy and rainy weather data loads with a rain overlay"):
 		return
 	var scheduled_npc: Dictionary = game.villagers[0]
@@ -234,6 +242,10 @@ func _run_tests() -> void:
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
+		return
+	if not _expect(game.world.get_node_or_null("MarketNorthWall") != null and game.world.get_node_or_null("MiraHomeNorthWall") != null and game.world.get_node_or_null("BrunoHomeNorthWall") != null, "market and resident homes have collision shells"):
+		return
+	if not _expect(game.world.village_facade_atlas != null, "original market and resident-home facade atlas loads"):
 		return
 	if not _expect(game.world.get_node_or_null("FarmFenceNorth") == null and game.world.get_node_or_null("FarmFenceSouth") == null and game.world.get_node_or_null("VillageHouseWest") == null, "misaligned invisible village barriers are removed"):
 		return

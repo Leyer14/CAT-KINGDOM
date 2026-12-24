@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — Central market and two resident homes
+- Added three new data-driven, enterable rooms: the central market, Mira's cottage and Bruno's cottage.
+- Authored three original pixel-art exterior facades for the market and resident homes.
+- Added separate wall collision shells with door openings and resource-free building footprints.
+- Connected both homes and the market square with walkable village paths.
+- Aligned Mira and Bruno's daily home/work destinations to the new doorsteps and the smithy.
+- Expanded the doorway regression suite from five to eight rooms, including art, collision and schedule assertions.
+
 ## 2026-12-24 — Three enterable village interiors
 - Added an original 32×32 pixel-art interior atlas for home, tavern and smithy furniture.
 - Added a data-driven interior catalog and reusable TileMapLayer room component.

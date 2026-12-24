@@ -20,6 +20,7 @@ var map_loaded := false
 var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
+var village_facade_atlas: Texture2D
 var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
 var show_collision_debug := false
@@ -32,6 +33,7 @@ var debug_collision_rects: Array[Rect2] = []
 var debug_collision_polygons: Array[PackedVector2Array] = []
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
+	village_facade_atlas = load("res://assets/village/exterior_facades.svg") as Texture2D
 	_build_kenney_map()
 	_build_dungeon_map()
 	_generate_world_entities()
@@ -147,6 +149,10 @@ func _build_custom_ground() -> void:
 	_paint_path(Vector2i(55, 53), Vector2i(72, 67), 1)
 	_paint_path(Vector2i(72, 67), Vector2i(82, 76), 1)
 	_paint_path(Vector2i(55, 53), Vector2i(58, 38), 1)
+
+	# The market square connects the new market hall with two resident homes.
+	_paint_path(Vector2i(40, 36), Vector2i(44, 45), 1)
+	_paint_path(Vector2i(40, 36), Vector2i(20, 41), 1)
 
 func _near_main_path(cell: Vector2i) -> bool:
 	var protected_zones := [
@@ -392,6 +398,24 @@ func _add_forest_obstacles() -> void:
 	_add_rect_obstacle("BakeryEastWall", Vector2(1124, 1272), Vector2(12, 28))
 	_add_rect_obstacle("BakerySouthWallLeft", Vector2(1040, 1300), Vector2(24, 12))
 	_add_rect_obstacle("BakerySouthWallRight", Vector2(1112, 1300), Vector2(24, 12))
+	# Central market hall; the front wall is split around the south doorway.
+	_add_rect_obstacle("MarketNorthWall", Vector2(1216, 1036), Vector2(160, 12))
+	_add_rect_obstacle("MarketWestWall", Vector2(1216, 1048), Vector2(12, 84))
+	_add_rect_obstacle("MarketEastWall", Vector2(1364, 1048), Vector2(12, 84))
+	_add_rect_obstacle("MarketSouthWallLeft", Vector2(1216, 1132), Vector2(40, 12))
+	_add_rect_obstacle("MarketSouthWallRight", Vector2(1336, 1132), Vector2(40, 12))
+	# Mira's cottage, one short path east of her herbalist shop.
+	_add_rect_obstacle("MiraHomeNorthWall", Vector2(1352, 1344), Vector2(136, 12))
+	_add_rect_obstacle("MiraHomeWestWall", Vector2(1352, 1356), Vector2(12, 84))
+	_add_rect_obstacle("MiraHomeEastWall", Vector2(1476, 1356), Vector2(12, 84))
+	_add_rect_obstacle("MiraHomeSouthWallLeft", Vector2(1352, 1440), Vector2(48, 12))
+	_add_rect_obstacle("MiraHomeSouthWallRight", Vector2(1440, 1440), Vector2(48, 12))
+	# Bruno's cottage uses the same open-front collision rule as the shops.
+	_add_rect_obstacle("BrunoHomeNorthWall", Vector2(584, 1216), Vector2(128, 12))
+	_add_rect_obstacle("BrunoHomeWestWall", Vector2(584, 1228), Vector2(12, 84))
+	_add_rect_obstacle("BrunoHomeEastWall", Vector2(700, 1228), Vector2(12, 84))
+	_add_rect_obstacle("BrunoHomeSouthWallLeft", Vector2(584, 1312), Vector2(42, 12))
+	_add_rect_obstacle("BrunoHomeSouthWallRight", Vector2(674, 1312), Vector2(38, 12))
 func set_exterior_doors(doors: Array) -> void:
 	exterior_doors.clear()
 	for value in doors:
@@ -485,7 +509,10 @@ func _is_resource_spot_valid(p: Vector2) -> bool:
 		Rect2(1038, 1100, 132, 100),
 		Rect2(1614, 876, 132, 104),
 		Rect2(1396, 1248, 128, 88),
-		Rect2(1028, 1248, 120, 88)
+		Rect2(1028, 1248, 120, 88),
+		Rect2(1208, 1028, 176, 132),
+		Rect2(1344, 1336, 152, 124),
+		Rect2(576, 1208, 144, 124)
 	]
 	for footprint in building_footprints:
 		if footprint.has_point(p):
@@ -562,6 +589,7 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font, center + Vector2(-72, 0), biome.name, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, biome.accent)
 	_draw_portal(FOREST_PORTAL)
 	_draw_portal(DUNGEON_PORTAL)
+	_draw_authored_exterior_facades()
 	_draw_exterior_doors()
 	for structure in structures:
 		_draw_structure(structure)
@@ -620,6 +648,27 @@ func _draw_dungeon_frame() -> void:
 	_draw_portal(MINE_FLOOR_2_ENTRANCE)
 	_draw_portal(MINE_FLOOR_1_RETURN)
 
+
+func _draw_authored_exterior_facades() -> void:
+	if village_facade_atlas == null:
+		return
+	for door in exterior_doors:
+		var id := String(door.get("id", ""))
+		var source := Rect2()
+		match id:
+			"market":
+				source = Rect2(0, 0, 160, 112)
+			"mira_home":
+				source = Rect2(160, 0, 160, 112)
+			"bruno_home":
+				source = Rect2(320, 0, 160, 112)
+			_:
+				continue
+		var raw_position: Variant = door.get("position", [0, 0])
+		if not raw_position is Array or raw_position.size() < 2:
+			continue
+		var p := Vector2(float(raw_position[0]), float(raw_position[1]))
+		draw_texture_rect_region(village_facade_atlas, Rect2(p - Vector2(80, 112), Vector2(160, 112)), source)
 
 func _draw_exterior_doors() -> void:
 	for door in exterior_doors:
