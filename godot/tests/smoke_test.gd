@@ -79,6 +79,16 @@ func _run_tests() -> void:
 	game.farm.interact_at(first_plot)
 	if not _expect(game.farm.harvest.turnip == 1, "mature crop can be harvested into inventory"):
 		return
+	var rain_plot: Dictionary = game.farm.plots[1]
+	rain_plot.tilled = true
+	rain_plot.crop = "turnip"
+	rain_plot.days_left = 2
+	rain_plot.watered = false
+	rain_plot.mature = false
+	game.farm.plots[1] = rain_plot
+	game.farm.advance_day(true)
+	if not _expect(game.farm.plots[1].watered, "rainy day automatically waters the next crop growth cycle"):
+		return
 	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
 	if not _expect(game.world.biome_regions.size() == 2, "frost grove and ember marsh regions are registered"):
@@ -101,6 +111,28 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.villagers.size() == 4, "four named village residents are present"):
 		return
+	if not _expect(game.weather_overlay != null and game.weather_catalog.get("weather", []).size() == 3, "sunny, cloudy and rainy weather data loads with a rain overlay"):
+		return
+	var scheduled_npc: Dictionary = game.villagers[0]
+	game.game_minutes = 8.0 * 60.0
+	game.weather_type = "sunny"
+	if not _expect(game._get_villager_schedule_target(scheduled_npc) == scheduled_npc.work_position, "villager goes to work in the morning"):
+		return
+	game.game_minutes = 14.0 * 60.0
+	if not _expect(game._get_villager_schedule_target(scheduled_npc) == scheduled_npc.hangout_position, "villager visits the shared place in the afternoon"):
+		return
+	game.game_minutes = 21.0 * 60.0
+	if not _expect(game._get_villager_schedule_target(scheduled_npc) == scheduled_npc.home_position, "villager returns home at night"):
+		return
+	game.game_minutes = 10.0 * 60.0
+	game.weather_type = "rainy"
+	game._apply_weather()
+	if not _expect(game._get_villager_schedule_target(scheduled_npc) == scheduled_npc.home_position and game.weather_overlay.raining, "rain sends villagers indoors and enables the rain overlay"):
+		return
+	game.weather_type = "sunny"
+	game._apply_weather()
+	game.game_minutes = 8.0 * 60.0
+
 	if not _expect(game.context_menu != null, "context action menu is available"):
 		return
 	game._open_context_menu("campfire")
