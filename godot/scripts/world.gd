@@ -6,6 +6,8 @@ const DUNGEON_PORTAL := Vector2(3480, 500)
 const MINE_FLOOR_2_ENTRANCE := Vector2(4040, 500)
 const MINE_FLOOR_1_RETURN := Vector2(4272, 500)
 const MINE_FLOOR_2_ORIGIN := Vector2(4000, 0)
+const MINE_TREASURE_CHEST := Vector2(4570, 610)
+var loot_chest_opened := false
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 const GROUND_COLUMNS := 8
@@ -543,6 +545,19 @@ func _draw_dungeon_frame() -> void:
 	for x in range(4240, 4880, 64):
 		draw_line(Vector2(x, 256), Vector2(x, 270), Color("#a8baba"), 3.0)
 		draw_line(Vector2(x, 754), Vector2(x, 768), Color("#a8baba"), 3.0)
+	# A sealed reward chest waits behind the ore golem on the second floor.
+	var chest_position := MINE_TREASURE_CHEST
+	draw_circle(chest_position + Vector2(0, 9), 20, Color(0.08, 0.12, 0.15, 0.35))
+	draw_rect(Rect2(chest_position.x - 13, chest_position.y - 7, 26, 19), Color("#26352F"))
+	draw_rect(Rect2(chest_position.x - 11, chest_position.y - 5, 22, 15), Color("#8C603E"))
+	if loot_chest_opened:
+		draw_rect(Rect2(chest_position.x - 13, chest_position.y - 12, 26, 6), Color("#26352F"))
+		draw_colored_polygon(PackedVector2Array([chest_position + Vector2(-11, -7), chest_position + Vector2(-9, -15), chest_position + Vector2(11, -18), chest_position + Vector2(13, -7)]), Color("#B68B5B"))
+		draw_circle(chest_position + Vector2(0, -2), 8, Color(1.0, 0.82, 0.4, 0.24))
+	else:
+		draw_rect(Rect2(chest_position.x - 13, chest_position.y - 11, 26, 7), Color("#26352F"))
+		draw_rect(Rect2(chest_position.x - 11, chest_position.y - 10, 22, 5), Color("#C49A68"))
+		draw_rect(Rect2(chest_position.x - 2, chest_position.y - 3, 4, 7), Color("#F0D17D"))
 	# Amber ore veins and lanterns distinguish the deeper mine floor.
 	for ore_pos in [Vector2(4380, 360), Vector2(4780, 680), Vector2(4460, 680)]:
 		draw_circle(ore_pos, 20, Color(0.46, 0.74, 0.72, 0.12))
