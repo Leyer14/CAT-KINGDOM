@@ -64,6 +64,8 @@ var herbs_gathered_total := 0
 var rare_quest_claimed := false
 var harvest_quest_claimed := false
 var quest_catalog: Array[Dictionary] = []
+var recipe_catalog: Array[Dictionary] = []
+var craft_menu_recipe_ids: Dictionary = {}
 var story_stage := 0
 var boss_defeated := false
 var game_day := 1
@@ -78,6 +80,7 @@ func _ready() -> void:
 	_load_appearance_options()
 	_load_weather_data()
 	_load_quest_data()
+	_load_recipe_data()
 	save_manager = SaveManagerScript.new()
 	save_manager.name = "SaveManager"
 	add_child(save_manager)
@@ -314,6 +317,16 @@ func _load_quest_data() -> void:
 				quest_catalog.append(value.duplicate(true))
 	else:
 		push_error("CAT KINGDOM quest data is invalid.")
+
+func _load_recipe_data() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/recipes.json"))
+	if parsed is Dictionary and parsed.get("recipes", []) is Array:
+		recipe_catalog.clear()
+		for value in parsed.recipes:
+			if value is Dictionary:
+				recipe_catalog.append(value.duplicate(true))
+	else:
+		push_error("CAT KINGDOM recipe data is invalid.")
 
 func _get_quest_progress_value(progress_id: String) -> int:
 	match progress_id:
@@ -580,6 +593,7 @@ func _open_context_menu(mode: String) -> void:
 			context_menu.add_item("Приготовить рыбное рагу", 2)
 			context_menu.add_item("Съесть рагу", 3)
 			context_menu.add_item("Спать до утра", 4)
+			context_menu.add_item("Рецепты и строительство", 5)
 		"trader":
 			context_menu.add_item("Купить выбранные семена", 1)
 			context_menu.add_item("Продать товары и урожай", 2)
@@ -587,8 +601,17 @@ func _open_context_menu(mode: String) -> void:
 			context_menu.add_item("Поговорить", 1)
 			context_menu.add_item("Подарить предмет", 2)
 		"craft":
-			context_menu.add_item("Построить костёр · 5 дерева / 3 камня", 1)
-			context_menu.add_item("Улучшить меч · 8 дерева / 6 камня", 2)
+			craft_menu_recipe_ids.clear()
+			for index in range(recipe_catalog.size()):
+				var recipe: Dictionary = recipe_catalog[index]
+				var recipe_id := String(recipe.get("id", ""))
+				var recipe_name := String(recipe.get("name", recipe_id))
+				var cost: Dictionary = recipe.get("cost", {})
+				var cost_text := _recipe_cost_text(cost)
+				var item_id := index + 1
+				craft_menu_recipe_ids[item_id] = recipe_id
+				context_menu.add_item("%s · %s" % [recipe_name, cost_text], item_id)
+
 	var mouse_position := get_viewport().get_mouse_position()
 	context_menu.position = Vector2i(mouse_position.round())
 	context_menu.popup()
@@ -612,6 +635,9 @@ func _on_context_action_selected(action_id: int) -> void:
 				2: _cook_meal()
 				3: _eat_meal()
 				4: _sleep_at_campfire()
+				5:
+					context_menu.hide()
+					_open_context_menu("craft")
 		"trader":
 			match action_id:
 				1: _buy_selected_seed()
@@ -621,10 +647,78 @@ func _on_context_action_selected(action_id: int) -> void:
 				1: _talk_to_villager()
 				2: _give_villager_gift()
 		"craft":
-			match action_id:
-				1: build_campfire()
-				2: upgrade_weapon()
+			var recipe_id := String(craft_menu_recipe_ids.get(action_id, ""))
+			if not recipe_id.is_empty():
+				_craft_recipe(recipe_id)
 	context_menu_mode = ""
+
+func _recipe_cost_text(cost: Dictionary) -> String:
+	var labels := {"wood": "д", "stone": "к", "berries": "я", "fish": "р"}
+	var parts := PackedStringArray()
+	for key in ["wood", "stone", "berries", "fish"]:
+		var amount := int(cost.get(key, 0))
+		if amount > 0:
+			parts.append("%s%d" % [String(labels[key]), amount])
+	return " ".join(parts) if not parts.is_empty() else "бесплатно"
+
+func _has_recipe_ingredients(cost: Dictionary) -> bool:
+	return (
+		wood >= int(cost.get("wood", 0))
+		and stone >= int(cost.get("stone", 0))
+		and berries >= int(cost.get("berries", 0))
+		and fish >= int(cost.get("fish", 0))
+	)
+
+func _craft_recipe(recipe_id: String) -> void:
+	var recipe: Dictionary = {}
+	for value in recipe_catalog:
+		if String(value.get("id", "")) == recipe_id:
+			recipe = value
+			break
+	if recipe.is_empty():
+		_show_toast("Рецепт не найден")
+		return
+	var station := String(recipe.get("station", "any"))
+	if station == "campfire" and not _is_near_campfire():
+		_show_toast("Этот рецепт можно приготовить только у костра")
+		return
+	var cost: Dictionary = recipe.get("cost", {})
+	if not _has_recipe_ingredients(cost):
+		_show_toast("Не хватает ресурсов: %s" % _recipe_cost_text(cost))
+		return
+	var output: Dictionary = recipe.get("output", {})
+	var output_type := String(output.get("type", ""))
+	var place_position := (player.position + player.facing * 52.0).snapped(Vector2(32, 32))
+	if output_type == "structure" and not world.can_place_structure(place_position):
+		_show_toast("Здесь нельзя разместить предмет — выбери свободное место")
+		return
+	wood -= int(cost.get("wood", 0))
+	stone -= int(cost.get("stone", 0))
+	berries -= int(cost.get("berries", 0))
+	fish -= int(cost.get("fish", 0))
+	match output_type:
+		"structure":
+			var structure_kind := String(output.get("kind", ""))
+			world.structures.append({"kind": structure_kind, "position": place_position})
+			world.queue_redraw()
+			_show_toast("Создано: %s" % String(recipe.get("name", structure_kind)))
+		"meal":
+			meals += maxi(1, int(output.get("amount", 1)))
+			_show_toast("Приготовлено: %s" % String(recipe.get("name", "блюдо")))
+		"upgrade":
+			weapon_level += 1
+			_show_toast("Оружие улучшено: уровень %d" % weapon_level)
+		_:
+			_show_toast("Рецепт пока недоступен")
+	_play_sfx("chop.ogg")
+	_update_hud()
+	_save_game()
+
+func _is_near_campfire() -> bool:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
+			return true
+	return false
 
 func _open_craft_menu() -> void:
 	_open_context_menu("craft")
