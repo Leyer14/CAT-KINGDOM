@@ -18,6 +18,8 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 - WASD / arrow keys or left gamepad stick — move.
 - F or left mouse button — attack toward the mouse pointer; gamepad X — attack in the current facing direction.
 - E or right mouse button — interact, gather, use portals and work farm plots; gamepad A — interact.
+- Harvesting works within 112 world pixels; the nearby node is outlined and its remaining hits are shown above it.
+- Resource gathering only spends stamina when a resource is actually harvested (3–6 stamina depending on the node); failed attempts and ordinary interactions are free.
 - Gamepad B — dodge; gamepad Start — pause.
 - Space — dodge.
 - 1 / 2 / 3 — select turnip, carrot or moonberry seeds.
@@ -38,6 +40,7 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 The native Godot branch preserves the existing CAT KINGDOM exploration/combat foundation and adds a first farm-life progression loop:
 
 - Custom 16×16 pixel-art ground atlas with varied grass, flowers, dirt roads, stone village plaza, farmyard and a visible lake aligned to its collider.
+- A starter gathering patch around the village, denser forest resource placement, reachable-node filtering, harvest outlines, hit feedback and durability pips.
 - 5×4 farm field near the village with tilling, planting, watering, multi-day growth and harvesting.
 - Three crop types with different growth times, seed prices and sale values.
 - Seed purchasing and crop sales through the village trader.
