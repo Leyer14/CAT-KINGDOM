@@ -4,7 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
 const MiniMapScript = preload("res://scripts/minimap.gd")
 const FarmingScript = preload("res://scripts/farming.gd")
-const SAVE_PATH := "user://cat_kingdom.save"
+const SaveManagerScript = preload("res://scripts/save_manager.gd")
 var player: KingdomPlayer
 var world: KingdomWorld
 var farm
@@ -36,6 +36,8 @@ var appearance_options: Dictionary = {}
 var character_appearance: Dictionary = {"coat": "ginger", "pattern": "tabby", "features": "classic_long", "outfit": "traveler", "eyes": "amber"}
 var character_creator_panel: PanelContainer
 var character_creator_labels: Dictionary = {}
+var save_manager: KingdomSaveManager
+var active_save_slot := 1
 var sound_enabled := true
 var wood := 0
 var wood_gathered_total := 0
@@ -67,7 +69,10 @@ const RESOURCE_INTERACTION_RANGE := 112.0
 func _ready() -> void:
 	add_to_group("game_root")
 	_load_appearance_options()
-	var existing_save := FileAccess.file_exists(SAVE_PATH)
+	save_manager = SaveManagerScript.new()
+	save_manager.name = "SaveManager"
+	add_child(save_manager)
+	var existing_save := save_manager.slot_has_save(active_save_slot)
 	_setup_gamepad_controls()
 	world = WorldScript.new()
 	world.name = "World"
@@ -263,7 +268,7 @@ func _build_hud() -> void:
 	pause_stack.add_child(credits_button)
 	var appearance_button := Button.new()
 	appearance_button.text = "ИЗМЕНИТЬ ВНЕШНОСТЬ"
-	appearance_button.custom_minimum_size = Vector2(260, 28)
+	appearance_button.custom_minimum_size = Vector2(260, 24)
 	appearance_button.pressed.connect(_open_character_creator)
 	pause_stack.add_child(appearance_button)
 
@@ -409,6 +414,30 @@ func _complete_character_creation() -> void:
 	_save_game()
 	_show_toast("Добро пожаловать в CAT KINGDOM!")
 
+func _open_save_menu() -> void:
+	if context_menu == null or save_manager == null:
+		return
+	context_menu_mode = "save_slots"
+	context_menu.clear()
+	for slot in range(1, save_manager.SLOT_COUNT + 1):
+		var summary := save_manager.get_slot_summary(slot)
+		context_menu.add_item("СОХРАНИТЬ В СЛОТ %d · %s" % [slot, summary], slot)
+	context_menu.position = Vector2i((get_viewport().get_visible_rect().size * 0.5).round())
+	context_menu.popup()
+
+func _open_load_menu() -> void:
+	if context_menu == null or save_manager == null:
+		return
+	context_menu_mode = "load_slots"
+	context_menu.clear()
+	for slot in range(1, save_manager.SLOT_COUNT + 1):
+		var summary := save_manager.get_slot_summary(slot)
+		var label := "ЗАГРУЗИТЬ СЛОТ %d · %s" % [slot, summary]
+		context_menu.add_item(label, slot)
+		context_menu.set_item_disabled(context_menu.get_item_count() - 1, not save_manager.slot_has_save(slot))
+	context_menu.position = Vector2i((get_viewport().get_visible_rect().size * 0.5).round())
+	context_menu.popup()
+
 func _setup_context_menu(layer: CanvasLayer) -> void:
 	context_menu = PopupMenu.new()
 	context_menu.name = "ContextActions"
@@ -442,6 +471,17 @@ func _open_context_menu(mode: String) -> void:
 
 func _on_context_action_selected(action_id: int) -> void:
 	match context_menu_mode:
+		"save_slots":
+			active_save_slot = action_id
+			_save_game()
+			_show_toast("Игра сохранена в слот %d" % active_save_slot)
+			_update_hud()
+		"load_slots":
+			active_save_slot = action_id
+			_load_game()
+			_apply_character_appearance()
+			_update_hud()
+			_show_toast("Загружен слот %d" % active_save_slot)
 		"campfire":
 			match action_id:
 				1: _rest_at_campfire()
@@ -695,41 +735,46 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_panel.anchor_right = 0.5
 	pause_panel.anchor_top = 0.5
 	pause_panel.anchor_bottom = 0.5
-	pause_panel.offset_left = -135
-	pause_panel.offset_right = 135
-	pause_panel.offset_top = -112
-	pause_panel.offset_bottom = 112
+	pause_panel.offset_left = -148
+	pause_panel.offset_right = 148
+	pause_panel.offset_top = -158
+	pause_panel.offset_bottom = 158
 	pause_panel.theme = ui_theme
 	pause_panel.add_theme_stylebox_override("panel", _panel_style())
 	pause_panel.visible = false
 	layer.add_child(pause_panel)
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 10)
+	stack.add_theme_constant_override("separation", 4)
 	pause_panel.add_child(stack)
 	var title := Label.new()
 	title.text = "ПАУЗА"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_font_size_override("font_size", 14)
 	stack.add_child(title)
 	var resume := Button.new()
 	resume.text = "ПРОДОЛЖИТЬ"
-	resume.custom_minimum_size = Vector2(260, 42)
+	resume.custom_minimum_size = Vector2(260, 25)
 	resume.pressed.connect(_toggle_pause)
 	stack.add_child(resume)
 	var save_button := Button.new()
 	save_button.text = "СОХРАНИТЬ ИГРУ"
-	save_button.custom_minimum_size = Vector2(260, 42)
-	save_button.pressed.connect(_save_from_pause)
+	save_button.custom_minimum_size = Vector2(260, 25)
+	save_button.pressed.connect(_open_save_menu)
 	stack.add_child(save_button)
 	sound_button = Button.new()
 	sound_button.text = "ЗВУК: ВКЛ"
-	sound_button.custom_minimum_size = Vector2(260, 42)
+	sound_button.custom_minimum_size = Vector2(260, 25)
 	sound_button.pressed.connect(_toggle_sound)
 	stack.add_child(sound_button)
+	var load_button := Button.new()
+	load_button.text = "ЗАГРУЗИТЬ СЛОТ"
+	load_button.custom_minimum_size = Vector2(260, 24)
+	load_button.pressed.connect(_open_load_menu)
+	stack.add_child(load_button)
 	var exit_button := Button.new()
 	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
-	exit_button.custom_minimum_size = Vector2(260, 42)
+	exit_button.custom_minimum_size = Vector2(260, 25)
 	exit_button.pressed.connect(_exit_game)
 	stack.add_child(exit_button)
 func _toggle_pause() -> void:
@@ -1275,7 +1320,7 @@ func _update_hud(_value = null) -> void:
 		return
 	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
 	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
-	resource_label.text = "Дерево %d · Камень %d · Ягоды %d\nРыба %d · Рагу %d · 🪙 %d · Меч %d" % [wood, stone, berries, fish, meals, coins, weapon_level]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d\nРыба %d · Рагу %d · 🪙 %d · Меч %d · Слот %d" % [wood, stone, berries, fish, meals, coins, weapon_level, active_save_slot]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
@@ -1317,10 +1362,13 @@ func _save_game() -> void:
 	cfg.set_value("farm", "state", farm.get_save_data())
 	cfg.set_value("relationships", "levels", relationships)
 	cfg.set_value("relationships", "gifts_today", gifts_today)
-	cfg.save(SAVE_PATH)
+	save_manager.save_config(active_save_slot, cfg)
 func _load_game() -> void:
-	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK:
+	if save_manager == null or not save_manager.slot_has_save(active_save_slot):
+		return
+	var cfg: ConfigFile = save_manager.load_config(active_save_slot)
+	if save_manager.last_error != "" or cfg.get_sections().is_empty():
+		_show_toast(save_manager.last_error if save_manager.last_error != "" else "Слот сохранения пуст")
 		return
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
