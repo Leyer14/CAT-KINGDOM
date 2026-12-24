@@ -231,6 +231,10 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("attack_5"), "cat attack animation is registered"):
 		return
+	if not _expect(game.player.hero_sprite.sprite_frames.get_frame_count("idle_5") == 4, "cat idle animation contains four expressive frames"):
+		return
+	if not _expect(game.player.hero_sprite.sprite_frames.has_animation("run_5"), "cat sprint animation is registered"):
+		return
 	var cat_idle_texture: Texture2D = game.player.hero_sprite.sprite_frames.get_frame_texture("idle_5", 0)
 	if not _expect(cat_idle_texture != null and cat_idle_texture.get_size() == Vector2(32, 48), "original humanoid cat sprite uses the 32x48 feet-pivot frame"):
 		return
