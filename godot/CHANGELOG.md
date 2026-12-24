@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Three enterable village interiors
+- Added an original 32×32 pixel-art interior atlas for home, tavern and smithy furniture.
+- Added a data-driven interior catalog and reusable TileMapLayer room component.
+- Added visible exterior door markers, segmented house-wall colliders with clear openings, contextual entry and a return point.
+- Outdoor layers and collision shapes are disabled while indoors and restored on exit.
+- Added headless tests for all three entrances, room furniture, exit hints and return to the village.
+- Godot 4.8 CI passed: import, GDScript parsing, smoke tests, Windows x64 export and package upload.
+
 ## 2026-12-24 — Vertical slice foundation
 - Audited the Windows Godot branch and documented the current gaps against the P0 brief.
 - Added the CAT KINGDOM Art Bible, implementation decisions, roadmap and collision-layer specification.
