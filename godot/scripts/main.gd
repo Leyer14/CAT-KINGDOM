@@ -6,10 +6,16 @@ const MiniMapScript = preload("res://scripts/minimap.gd")
 const FarmingScript = preload("res://scripts/farming.gd")
 const WeatherScript = preload("res://scripts/weather_overlay.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
+const InteriorRoomScript = preload("res://scripts/interior_room.gd")
 var player: KingdomPlayer
 var world: KingdomWorld
 var farm
 var trader: AnimatedSprite2D
+var trader_name_tag: Label
+var interior_catalog: Dictionary = {}
+var interior_room: KingdomInteriorRoom
+var interior_return_position := Vector2.ZERO
+var interior_map_was_visible := true
 var villagers: Array[Dictionary] = []
 var relationships: Dictionary = {"Mira": 0, "Bruno": 0, "Luna": 0, "Ellie": 0}
 var gifts_today: Dictionary = {}
@@ -81,6 +87,7 @@ func _ready() -> void:
 	_load_weather_data()
 	_load_quest_data()
 	_load_recipe_data()
+	_load_interior_data()
 	save_manager = SaveManagerScript.new()
 	save_manager.name = "SaveManager"
 	add_child(save_manager)
@@ -89,6 +96,9 @@ func _ready() -> void:
 	world = WorldScript.new()
 	world.name = "World"
 	add_child(world)
+	var exterior_doors: Variant = interior_catalog.get("exterior_doors", [])
+	if exterior_doors is Array:
+		world.set_exterior_doors(exterior_doors)
 	farm = FarmingScript.new()
 	farm.name = "Farm"
 	add_child(farm)
@@ -327,6 +337,13 @@ func _load_recipe_data() -> void:
 				recipe_catalog.append(value.duplicate(true))
 	else:
 		push_error("CAT KINGDOM recipe data is invalid.")
+
+func _load_interior_data() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/interiors.json"))
+	if parsed is Dictionary and parsed.get("rooms", []) is Array and parsed.get("exterior_doors", []) is Array:
+		interior_catalog = parsed
+	else:
+		push_error("CAT KINGDOM interior data is invalid.")
 
 func _get_quest_progress_value(progress_id: String) -> int:
 	match progress_id:
@@ -950,12 +967,12 @@ func _create_trader() -> void:
 	if trader.sprite_frames != null:
 		trader.play("idle")
 	add_child(trader)
-	var name_tag := Label.new()
-	name_tag.text = "МАРС · ТОРГОВЕЦ"
-	name_tag.position = trader.position + Vector2(-50, -42)
-	name_tag.add_theme_font_size_override("font_size", 10)
-	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
-	add_child(name_tag)
+	trader_name_tag = Label.new()
+	trader_name_tag.text = "МАРС · ТОРГОВЕЦ"
+	trader_name_tag.position = trader.position + Vector2(-50, -42)
+	trader_name_tag.add_theme_font_size_override("font_size", 10)
+	trader_name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
+	add_child(trader_name_tag)
 func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_panel = PanelContainer.new()
 	pause_panel.name = "PauseMenu"
@@ -1058,14 +1075,15 @@ func _process(delta: float) -> void:
 		var matured: int = farm.advance_day(weather_type == "rainy")
 		if matured > 0:
 			_show_toast("Новый день! Созрело культур: %d" % matured)
-	if Input.is_action_just_pressed("attack"):
-		player.do_attack()
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
+	if not player.in_interior:
+		if Input.is_action_just_pressed("attack"):
+			player.do_attack()
+		_update_enemies(delta)
+		_update_villager_schedules(delta)
+		_update_footsteps(delta)
 	_update_fishing(delta)
-	_update_enemies(delta)
-	_update_villager_schedules(delta)
-	_update_footsteps(delta)
 	_update_clock()
 	_update_context_prompt()
 func _unhandled_input(event: InputEvent) -> void:
@@ -1142,52 +1160,150 @@ func _resource_stamina_cost(kind: String) -> float:
 			return 3.0
 	return 4.0
 
+func _get_nearest_exterior_door(max_distance: float = 68.0) -> Dictionary:
+	if player.in_interior or player.in_dungeon:
+		return {}
+	var nearest: Dictionary = {}
+	var best_distance := max_distance
+	for door in world.exterior_doors:
+		var raw_position: Variant = door.get("position", [])
+		if not raw_position is Array or raw_position.size() < 2:
+			continue
+		var door_position := Vector2(float(raw_position[0]), float(raw_position[1]))
+		var distance := player.position.distance_to(door_position)
+		if distance <= best_distance:
+			best_distance = distance
+			nearest = door
+	return nearest
+
+func _set_exterior_visuals_enabled(enabled: bool) -> void:
+	world.set_exterior_enabled(enabled)
+	farm.visible = enabled
+	if is_instance_valid(trader):
+		trader.visible = enabled
+	if is_instance_valid(trader_name_tag):
+		trader_name_tag.visible = enabled
+	for villager in villagers:
+		var actor := villager.get("sprite") as CanvasItem
+		var name_tag := villager.get("name_tag") as CanvasItem
+		if is_instance_valid(actor):
+			actor.visible = enabled
+		if is_instance_valid(name_tag):
+			name_tag.visible = enabled
+	if is_instance_valid(weather_overlay):
+		weather_overlay.visible = enabled
+	if is_instance_valid(mini_map):
+		mini_map.visible = enabled and interior_map_was_visible
+
+func _enter_interior(door: Dictionary) -> void:
+	if player.in_interior:
+		return
+	var room_id := String(door.get("id", ""))
+	var room_data: Dictionary = {}
+	var room_values: Variant = interior_catalog.get("rooms", [])
+	if room_values is Array:
+		for value in room_values:
+			if value is Dictionary and String(value.get("id", "")) == room_id:
+				room_data = value.duplicate(true)
+				break
+	if room_data.is_empty():
+		_show_toast("Интерьер этого здания ещё не открыт")
+		return
+	var raw_door_position: Variant = door.get("position", [])
+	var raw_return_offset: Variant = door.get("return_offset", [0, 40])
+	if not raw_door_position is Array or raw_door_position.size() < 2:
+		_show_toast("У двери нет корректной точки входа")
+		return
+	var door_position := Vector2(float(raw_door_position[0]), float(raw_door_position[1]))
+	var return_offset := Vector2.ZERO
+	if raw_return_offset is Array and raw_return_offset.size() >= 2:
+		return_offset = Vector2(float(raw_return_offset[0]), float(raw_return_offset[1]))
+	interior_return_position = door_position + return_offset
+	interior_map_was_visible = mini_map.visible if is_instance_valid(mini_map) else true
+	_set_exterior_visuals_enabled(false)
+	interior_room = InteriorRoomScript.new()
+	interior_room.configure(room_data)
+	interior_room.z_index = -10
+	add_child(interior_room)
+	player.in_dungeon = false
+	player.in_interior = true
+	player.position = interior_room.spawn_position
+	player.velocity = Vector2.ZERO
+	if is_instance_valid(player.camera):
+		player.camera.reset_smoothing()
+	_show_toast("Ты вошёл: %s" % String(room_data.get("title", room_id)))
+	_update_context_prompt()
+	_save_game()
+
+func _exit_interior() -> void:
+	if not player.in_interior:
+		return
+	if is_instance_valid(interior_room):
+		interior_room.queue_free()
+	interior_room = null
+	player.in_interior = false
+	player.position = interior_return_position
+	player.velocity = Vector2.ZERO
+	_set_exterior_visuals_enabled(true)
+	if is_instance_valid(player.camera):
+		player.camera.reset_smoothing()
+	_show_toast("Ты вышел из здания")
+	_update_context_prompt()
+	_save_game()
+
 func _update_context_prompt() -> void:
 	if not is_instance_valid(interaction_prompt) or not is_instance_valid(player):
 		return
+	if player.in_interior:
+		interaction_prompt.text = "E / ПКМ  —  ВЫЙТИ ИЗ ЗДАНИЯ"
+		interaction_prompt.visible = true
+		return
 	world.highlighted_resource_index = -1
 	var prompt := ""
-	var portal_position: Vector2 = world.DUNGEON_PORTAL if player.in_dungeon else world.FOREST_PORTAL
-	if player.position.distance_to(portal_position) < 112.0:
-		prompt = "E / ПКМ  —  " + ("ВЕРНУТЬСЯ В ЛЕС" if player.in_dungeon else "ВОЙТИ В ШАХТУ")
-	elif player.in_dungeon and player.dungeon_floor == 1 and player.position.distance_to(world.MINE_FLOOR_2_ENTRANCE) < 80.0:
-		prompt = "E / ПКМ  —  СПУСТИТЬСЯ НА 2-Й ЭТАЖ"
-	elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_FLOOR_1_RETURN) < 80.0:
-		prompt = "E / ПКМ  —  ВЕРНУТЬСЯ НА 1-Й ЭТАЖ"
-	elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_TREASURE_CHEST) < 72.0 and not world.loot_chest_opened:
-		prompt = "E / ПКМ  —  ОТКРЫТЬ СОКРОВИЩНИЦУ"
-
-	elif fishing_state == "bite":
-		prompt = "E / ПКМ  —  ВЫТАЩИТЬ РЫБУ"
-	elif fishing_state == "waiting":
-		prompt = "ЖДИ ПОКЛЁВКУ  ·  ДВИГАТЬСЯ НЕЛЬЗЯ"
-	elif fishing_state == "idle" and _is_at_lake_shore():
-		prompt = "E / ПКМ  —  ЗАБРОСИТЬ УДОЧКУ"
-	elif not _find_nearby_villager().is_empty():
-		prompt = "E / ПКМ  —  ДЕЙСТВИЯ С ЖИТЕЛЕМ"
-	elif trader != null and player.position.distance_to(trader.position) < 92.0:
-		prompt = "E / ПКМ  —  ТОРГОВЛЯ И ЗАДАНИЯ"
+	var door := _get_nearest_exterior_door()
+	if not door.is_empty():
+		prompt = "E / ПКМ  —  ВОЙТИ: " + String(door.get("label", "ДОМ")).to_upper()
 	else:
-		for plot in farm.plots:
-			if player.position.distance_to(plot.position) < 46.0:
-				prompt = "E / ПКМ  —  ГРЯДКА: ВСКОПАТЬ · ПОСАДИТЬ · ПОЛИТЬ · СОБРАТЬ"
-				break
-		if prompt.is_empty():
-			for structure in world.structures:
-				if structure.kind == "campfire" and player.position.distance_to(structure.position) < 94.0:
-					prompt = "E / ПКМ  —  ДЕЙСТВИЯ У КОСТРА"
+		var portal_position: Vector2 = world.DUNGEON_PORTAL if player.in_dungeon else world.FOREST_PORTAL
+		if player.position.distance_to(portal_position) < 112.0:
+			prompt = "E / ПКМ  —  " + ("ВЕРНУТЬСЯ В ЛЕС" if player.in_dungeon else "ВОЙТИ В ШАХТУ")
+		elif player.in_dungeon and player.dungeon_floor == 1 and player.position.distance_to(world.MINE_FLOOR_2_ENTRANCE) < 80.0:
+			prompt = "E / ПКМ  —  СПУСТИТЬСЯ НА 2-Й ЭТАЖ"
+		elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_FLOOR_1_RETURN) < 80.0:
+			prompt = "E / ПКМ  —  ВЕРНУТЬСЯ НА 1-Й ЭТАЖ"
+		elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_TREASURE_CHEST) < 72.0 and not world.loot_chest_opened:
+			prompt = "E / ПКМ  —  ОТКРЫТЬ СОКРОВИЩНИЦУ"
+		elif fishing_state == "bite":
+			prompt = "E / ПКМ  —  ВЫТАЩИТЬ РЫБУ"
+		elif fishing_state == "waiting":
+			prompt = "ЖДИ ПОКЛЁВКУ  ·  ДВИГАТЬСЯ НЕЛЬЗЯ"
+		elif fishing_state == "idle" and _is_at_lake_shore():
+			prompt = "E / ПКМ  —  ЗАБРОСИТЬ УДОЧКУ"
+		elif not _find_nearby_villager().is_empty():
+			prompt = "E / ПКМ  —  ДЕЙСТВИЯ С ЖИТЕЛЕМ"
+		elif trader != null and player.position.distance_to(trader.position) < 92.0:
+			prompt = "E / ПКМ  —  ТОРГОВЛЯ И ЗАДАНИЯ"
+		else:
+			for plot in farm.plots:
+				if player.position.distance_to(plot.position) < 46.0:
+					prompt = "E / ПКМ  —  ГРЯДКА: ВСКОПАТЬ · ПОСАДИТЬ · ПОЛИТЬ · СОБРАТЬ"
 					break
-		if prompt.is_empty():
-			var target_index := _get_nearest_resource_index()
-			world.highlighted_resource_index = target_index
-			if target_index >= 0:
-				var resource: Dictionary = world.resources[target_index]
-				var labels := {"tree": "ДЕРЕВО", "rock": "КАМЕНЬ", "berry": "ЯГОДЫ", "herb": "ТРАВУ", "crystal": "КРИСТАЛЛ"}
-				var kind := String(resource.kind)
-				prompt = "E / ПКМ  —  СОБРАТЬ %s  ·  %d ЭНЕРГИИ" % [
-					String(labels.get(kind, "РЕСУРС")),
-					int(_resource_stamina_cost(kind))
-				]
+			if prompt.is_empty():
+				for structure in world.structures:
+					if structure.kind == "campfire" and player.position.distance_to(structure.position) < 94.0:
+						prompt = "E / ПКМ  —  ДЕЙСТВИЯ У КОСТРА"
+						break
+			if prompt.is_empty():
+				var target_index := _get_nearest_resource_index()
+				world.highlighted_resource_index = target_index
+				if target_index >= 0:
+					var resource: Dictionary = world.resources[target_index]
+					var labels := {"tree": "ДЕРЕВО", "rock": "КАМЕНЬ", "berry": "ЯГОДЫ", "herb": "ТРАВУ", "crystal": "КРИСТАЛЛ"}
+					var kind := String(resource.kind)
+					prompt = "E / ПКМ  —  СОБРАТЬ %s  ·  %d ЭНЕРГИИ" % [
+						String(labels.get(kind, "РЕСУРС")),
+						int(_resource_stamina_cost(kind))
+					]
 	interaction_prompt.text = prompt
 	interaction_prompt.visible = not prompt.is_empty()
 
@@ -1210,6 +1326,8 @@ func _update_clock() -> void:
 	elif hour >= 18:
 		tint = tint * Color("#e9b18a")
 	world.modulate = tint
+	if is_instance_valid(interior_room):
+		interior_room.modulate = tint
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
 	var target_index := -1
@@ -1247,6 +1365,16 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	if player.in_interior:
+		if is_instance_valid(interior_room) and player.position.distance_to(interior_room.exit_position) < 58.0:
+			_exit_interior()
+		else:
+			_show_toast("Подойди к входной двери, чтобы выйти")
+		return
+	var nearest_door := _get_nearest_exterior_door()
+	if not nearest_door.is_empty():
+		_enter_interior(nearest_door)
+		return
 	if fishing_state == "bite":
 		fishing_state = "idle"
 		fish += 1
@@ -1618,7 +1746,8 @@ func _update_hud(_value = null) -> void:
 		farm_label.text = "ФЕРМА · %s: %d семян · урожай %d" % [farm.get_selected_seed_name(), farm.get_seed_count(farm.selected_seed), farm.get_total_harvest()]
 func _save_game() -> void:
 	var cfg := ConfigFile.new()
-	cfg.set_value("player", "position", player.position)
+	var save_position: Vector2 = interior_return_position if player.in_interior else player.position
+	cfg.set_value("player", "position", save_position)
 	cfg.set_value("player", "health", player.health)
 	cfg.set_value("player", "in_dungeon", player.in_dungeon)
 	cfg.set_value("player", "dungeon_floor", player.dungeon_floor)
@@ -1662,6 +1791,12 @@ func _load_game() -> void:
 	if save_manager.last_error != "" or cfg.get_sections().is_empty():
 		_show_toast(save_manager.last_error if save_manager.last_error != "" else "Слот сохранения пуст")
 		return
+	if player.in_interior:
+		if is_instance_valid(interior_room):
+			interior_room.queue_free()
+		interior_room = null
+		player.in_interior = false
+		_set_exterior_visuals_enabled(true)
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
 	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
