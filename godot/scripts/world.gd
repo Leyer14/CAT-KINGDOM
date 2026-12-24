@@ -18,6 +18,7 @@ var original_atlas: Texture2D
 var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
 var show_collision_debug := false
+var highlighted_resource_index := -1
 var debug_collision_rects: Array[Rect2] = []
 var debug_collision_polygons: Array[PackedVector2Array] = []
 func _ready() -> void:
@@ -282,12 +283,14 @@ func _add_dungeon_walls() -> void:
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
-	for i in range(36):
+	for i in range(52):
 		var p := Vector2(rng.randf_range(250, 3000), rng.randf_range(250, 3000))
-		if _inside_clearing(p):
+		if not _is_resource_spot_valid(p):
 			continue
 		var kind: String = ["tree", "rock", "berry"][rng.randi_range(0, 2)]
-		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true, "respawn": 0.0})
+		var amount := 3 if kind == "tree" else 2
+		resources.append({"position": p, "kind": kind, "amount": amount, "max_amount": amount, "alive": true, "respawn": 0.0})
+	ensure_starting_resources()
 	for i in range(12):
 		var p := Vector2(rng.randf_range(1000, 3000), rng.randf_range(500, 3000))
 		if _inside_clearing(p):
@@ -299,10 +302,10 @@ func _generate_world_entities() -> void:
 	for i in range(8):
 		var frost_pos := Vector2(rng.randf_range(2180, 2920), rng.randf_range(380, 1120))
 		var frost_kind: String = "crystal" if i % 3 == 0 else ("rock" if i % 3 == 1 else "herb")
-		resources.append({"position": frost_pos, "kind": frost_kind, "amount": 2, "alive": true, "respawn": 0.0})
+		resources.append({"position": frost_pos, "kind": frost_kind, "amount": 2, "max_amount": 2, "alive": true, "respawn": 0.0})
 		var marsh_pos := Vector2(rng.randf_range(2150, 2920), rng.randf_range(2050, 2860))
 		var marsh_kind: String = "herb" if i % 2 == 0 else "berry"
-		resources.append({"position": marsh_pos, "kind": marsh_kind, "amount": 2, "alive": true, "respawn": 0.0})
+		resources.append({"position": marsh_pos, "kind": marsh_kind, "amount": 2, "max_amount": 2, "alive": true, "respawn": 0.0})
 	for i in range(6):
 		var frost_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(420, 1080))
 		var frost_hp := 82 if i % 2 == 0 else 65
@@ -318,14 +321,68 @@ func _build_biome_regions() -> void:
 	]
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
+func _is_resource_spot_valid(p: Vector2) -> bool:
+	if _inside_clearing(p):
+		return false
+	# Do not create harvest nodes in the pond or inside visible house footprints.
+	var lake_delta := Vector2((p.x - 1216.0) / 170.0, (p.y - 544.0) / 112.0)
+	if lake_delta.length_squared() < 1.05:
+		return false
+	var building_footprints: Array[Rect2] = [
+		Rect2(780, 1068, 170, 100),
+		Rect2(1038, 1100, 132, 100),
+		Rect2(1614, 876, 132, 104)
+	]
+	for footprint in building_footprints:
+		if footprint.has_point(p):
+			return false
+	return true
+
+func ensure_starting_resources() -> void:
+	# Old save files replaced the generated world array. Recreate only missing
+	# starter nodes so returning players are not stranded without nearby wood.
+	var starters: Array[Dictionary] = [
+		{"position": Vector2(660, 850), "kind": "berry", "amount": 3},
+		{"position": Vector2(870, 790), "kind": "tree", "amount": 3},
+		{"position": Vector2(760, 970), "kind": "rock", "amount": 3},
+		{"position": Vector2(560, 960), "kind": "herb", "amount": 2},
+		{"position": Vector2(1060, 730), "kind": "tree", "amount": 3},
+		{"position": Vector2(1115, 1010), "kind": "rock", "amount": 3},
+		{"position": Vector2(1460, 940), "kind": "berry", "amount": 3},
+		{"position": Vector2(1700, 1270), "kind": "tree", "amount": 3}
+	]
+	for starter in starters:
+		var exists := false
+		for node in resources:
+			if node.has("position"):
+				var existing_position: Vector2 = node["position"]
+				if existing_position.distance_to(starter["position"]) < 20.0:
+					exists = true
+					break
+		if not exists:
+			var amount := int(starter["amount"])
+			resources.append({
+				"position": starter["position"],
+				"kind": starter["kind"],
+				"amount": amount,
+				"max_amount": amount,
+				"alive": true,
+				"respawn": 0.0
+			})
+
 func _process(delta: float) -> void:
+	animation_time += delta
 	var changed := false
 	for node in resources:
+		var hit_flash := float(node.get("hit_flash", 0.0))
+		if hit_flash > 0.0:
+			node.hit_flash = maxf(0.0, hit_flash - delta)
+			changed = true
 		if not node.alive:
 			node.respawn = maxf(0.0, float(node.get("respawn", 0.0)) - delta)
 			if node.respawn <= 0.0:
 				node.alive = true
-				node.amount = 3 if node.kind == "tree" else 2
+				node.amount = int(node.get("max_amount", 3 if node.kind == "tree" else 2))
 				changed = true
 	for enemy in enemies:
 		if not enemy.alive:
@@ -334,7 +391,11 @@ func _process(delta: float) -> void:
 				enemy.alive = true
 				enemy.hp = enemy.max_hp
 				changed = true
-	if changed:
+		elif float(enemy.get("hit_flash", 0.0)) > 0.0:
+			enemy.hit_flash = maxf(0.0, float(enemy.hit_flash) - delta)
+			changed = true
+	# The world contains gentle idle motion, resource highlights and floating enemies.
+	if changed or highlighted_resource_index >= 0 or not enemies.is_empty():
 		queue_redraw()
 
 func _draw() -> void:
@@ -349,9 +410,10 @@ func _draw() -> void:
 	_draw_portal(DUNGEON_PORTAL)
 	for structure in structures:
 		_draw_structure(structure)
-	for node in resources:
+	for resource_index in range(resources.size()):
+		var node: Dictionary = resources[resource_index]
 		if node.alive:
-			_draw_resource(node)
+			_draw_resource(node, resource_index)
 	for enemy in enemies:
 		if enemy.alive:
 			_draw_enemy(enemy)
@@ -389,8 +451,12 @@ func _draw_structure(structure: Dictionary) -> void:
 		draw_circle(p, 26, Color(1.0, 0.48, 0.16, 0.13))
 		draw_rect(Rect2(p.x - 15, p.y - 3, 30, 7), Color("#70472f"))
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
-func _draw_resource(node: Dictionary) -> void:
+func _draw_resource(node: Dictionary, resource_index: int = -1) -> void:
 	var p: Vector2 = node.position
+	var is_tree := node.kind == "tree"
+	var hit_flash := float(node.get("hit_flash", 0.0))
+	# Ground shadows make every harvestable object read clearly against the grass.
+	draw_circle(p + Vector2(0, 13), 19.0 if is_tree else 13.0, Color(0.08, 0.15, 0.10, 0.30))
 	match node.kind:
 		"tree":
 			if original_atlas != null:
@@ -399,18 +465,45 @@ func _draw_resource(node: Dictionary) -> void:
 				draw_rect(Rect2(p.x - 5, p.y - 2, 10, 25), Color("#755039"))
 				draw_circle(p + Vector2(0, -9), 20, Color("#31583b"))
 		"rock":
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-15, 8), p + Vector2(-10, -9), p + Vector2(4, -15), p + Vector2(17, -2), p + Vector2(12, 10)]), Color("#a0aaa0"))
-		"berry", "herb":
-			if original_atlas != null and node.kind == "berry":
+			var rock_points := PackedVector2Array([p + Vector2(-17, 8), p + Vector2(-12, -9), p + Vector2(4, -17), p + Vector2(18, -4), p + Vector2(14, 10)])
+			draw_colored_polygon(rock_points, Color("#929f99"))
+			draw_polyline(rock_points, Color("#53635d"), 2.0, true)
+			draw_line(p + Vector2(-7, -5), p + Vector2(2, -13), Color("#c6d1c4"), 2.0)
+		"berry":
+			if original_atlas != null:
 				draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 42), Vector2(64, 64)), Rect2(128, 192, 64, 64))
 			else:
-				var herb_color := Color("#a7d47b") if node.kind == "herb" else Color("#316b3c")
-				draw_circle(p, 12, herb_color)
+				draw_circle(p, 12, Color("#316b3c"))
 				draw_circle(p + Vector2(-6, -7), 5, Color("#c85d78"))
 				draw_circle(p + Vector2(5, -5), 5, Color("#d96c86"))
+		"herb":
+			draw_line(p + Vector2(-8, 11), p + Vector2(-3, -13), Color("#4c8b49"), 3.0)
+			draw_line(p + Vector2(0, 11), p + Vector2(2, -17), Color("#6aa65a"), 3.0)
+			draw_line(p + Vector2(7, 11), p + Vector2(6, -9), Color("#4b8e4a"), 3.0)
+			draw_ellipse(Rect2(p.x - 16, p.y - 12, 12, 6), Color("#a7d47b"))
+			draw_ellipse(Rect2(p.x - 2, p.y - 17, 12, 7), Color("#8fc46b"))
+			draw_ellipse(Rect2(p.x + 3, p.y - 5, 12, 6), Color("#b2db7e"))
 		"crystal":
-			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(12, -3), p + Vector2(7, 14), p + Vector2(-7, 14), p + Vector2(-12, -3)]), Color("#8fe6f2"))
-			draw_line(p + Vector2(0, -15), p + Vector2(0, 8), Color("#e1fbff"), 2.0)
+			draw_circle(p, 22, Color(0.38, 0.85, 0.94, 0.12 + 0.05 * sin(animation_time * 2.5)))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -22), p + Vector2(13, -3), p + Vector2(7, 15), p + Vector2(-7, 15), p + Vector2(-13, -3)]), Color("#8fe6f2"))
+			draw_line(p + Vector2(0, -17), p + Vector2(0, 9), Color("#e1fbff"), 2.0)
+			draw_line(p + Vector2(1, -8), p + Vector2(7, -2), Color("#d5fcff"), 1.0)
+	# Remaining-hit pips are a clear visual indication that a node is being harvested.
+	var amount := int(node.get("amount", 1))
+	var max_amount := maxi(1, int(node.get("max_amount", amount)))
+	var pip_width := 7.0
+	var pip_gap := 3.0
+	var total_width := float(max_amount) * pip_width + float(max_amount - 1) * pip_gap
+	var pip_y := p.y - (60.0 if is_tree else 34.0)
+	for pip_index in range(max_amount):
+		var pip_color := Color("#f0d17d") if pip_index < amount else Color("#45554a")
+		draw_rect(Rect2(p.x - total_width * 0.5 + float(pip_index) * (pip_width + pip_gap), pip_y, pip_width, 4), pip_color)
+	if resource_index == highlighted_resource_index:
+		var pulse := 0.5 + 0.5 * sin(animation_time * 5.0)
+		draw_arc(p + Vector2(0, 5), 24.0 + pulse * 2.5, 0.0, TAU, 32, Color(1.0, 0.87, 0.54, 0.9), 2.5)
+		draw_circle(p + Vector2(0, -25), 3.5, Color("#ffe4a3"))
+	if hit_flash > 0.0:
+		draw_circle(p + Vector2(0, -8), 28.0, Color(1.0, 1.0, 0.9, hit_flash * 0.7))
 func _draw_enemy(enemy: Dictionary) -> void:
 	var p: Vector2 = enemy.position
 	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
