@@ -91,6 +91,7 @@ func _run_tests() -> void:
 		game.player.gather()
 		if not _expect(not game.player.in_interior and game.world.visible and game.farm.visible and game.interior_room == null, "interior exit restores the outdoor world"):
 			return
+		await process_frame
 
 	if not _expect(game.world.ground_layer != null, "custom CAT KINGDOM ground map loads"):
 		return
