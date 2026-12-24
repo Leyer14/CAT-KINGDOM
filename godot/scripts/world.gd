@@ -623,8 +623,8 @@ func _draw_exterior_doors() -> void:
 		draw_rect(Rect2(p + Vector2(5, -18), Vector2(3, 3)), Color("#E3C88E"))
 		draw_rect(Rect2(p + Vector2(-22, 1), Vector2(44, 5)), Color("#8F6D4B"))
 		draw_rect(Rect2(p + Vector2(-18, 2), Vector2(36, 1)), Color("#D6B47A"))
-		var label := String(door.get("id", "")).to_upper()
-		draw_string(ThemeDB.fallback_font, p + Vector2(-27, -42), label, HORIZONTAL_ALIGNMENT_CENTER, 54, 8, Color("#F3D69A"))
+		var label := String(door.get("label", door.get("id", ""))).to_upper()
+		draw_string(ThemeDB.fallback_font, p + Vector2(-44, -42), label, HORIZONTAL_ALIGNMENT_CENTER, 88, 8, Color("#F3D69A"))
 
 func _draw_portal(p: Vector2) -> void:
 	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
