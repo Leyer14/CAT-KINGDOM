@@ -13,11 +13,9 @@ func _ready() -> void:
 		visible = false
 		return
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_build_button("ATTACK", Vector2(1, 1), Vector2(-174, -142), "attack")
-	_build_button("GATHER", Vector2(1, 1), Vector2(-88, -142), "gather")
-	_build_button("CAMP", Vector2(1, 1), Vector2(-174, -70), "camp")
-	_build_button("UPGRADE", Vector2(1, 1), Vector2(-88, -70), "upgrade")
-	_build_button("DODGE", Vector2(1, 1), Vector2(-88, -214), "dodge")
+	_build_button("АТАКА", Vector2(1, 1), Vector2(-174, -142), "attack")
+	_build_button("E / ДЕЙСТВИЕ", Vector2(1, 1), Vector2(-98, -142), "gather")
+	_build_button("УКЛОНЕНИЕ", Vector2(1, 1), Vector2(-98, -214), "dodge")
 func _build_button(label_text: String, anchor: Vector2, offset: Vector2, action: String) -> void:
 	var button := Button.new()
 	button.text = label_text
@@ -69,10 +67,6 @@ func _on_action(action: String) -> void:
 		player.do_attack()
 	elif action == "gather" and player:
 		player.gather()
-	elif action == "camp" and game:
-		game.build_campfire()
-	elif action == "upgrade" and game:
-		game.upgrade_weapon()
 	elif action == "dodge" and player:
 		player.do_dodge()
 func _draw() -> void:
