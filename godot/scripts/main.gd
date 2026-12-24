@@ -1149,7 +1149,14 @@ func _update_context_prompt() -> void:
 	var prompt := ""
 	var portal_position: Vector2 = world.DUNGEON_PORTAL if player.in_dungeon else world.FOREST_PORTAL
 	if player.position.distance_to(portal_position) < 112.0:
-		prompt = "E / ПКМ  —  " + ("ВЕРНУТЬСЯ В ЛЕС" if player.in_dungeon else "ВОЙТИ В ДРЕВНИЕ РУИНЫ")
+		prompt = "E / ПКМ  —  " + ("ВЕРНУТЬСЯ В ЛЕС" if player.in_dungeon else "ВОЙТИ В ШАХТУ")
+	elif player.in_dungeon and player.dungeon_floor == 1 and player.position.distance_to(world.MINE_FLOOR_2_ENTRANCE) < 80.0:
+		prompt = "E / ПКМ  —  СПУСТИТЬСЯ НА 2-Й ЭТАЖ"
+	elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_FLOOR_1_RETURN) < 80.0:
+		prompt = "E / ПКМ  —  ВЕРНУТЬСЯ НА 1-Й ЭТАЖ"
+	elif player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_TREASURE_CHEST) < 72.0 and not world.loot_chest_opened:
+		prompt = "E / ПКМ  —  ОТКРЫТЬ СОКРОВИЩНИЦУ"
+
 	elif fishing_state == "bite":
 		prompt = "E / ПКМ  —  ВЫТАЩИТЬ РЫБУ"
 	elif fishing_state == "waiting":
@@ -1195,7 +1202,8 @@ func _update_clock() -> void:
 	var season_index := int((game_day - 1) / 28) % seasons.size()
 	var season_day := ((game_day - 1) % 28) + 1
 	var weather_name := String(_get_weather_definition().get("name", "Ясно"))
-	clock_label.text = "%s %s · День %d · %02d:%02d · %s" % [sun, seasons[season_index], season_day, hour, minute, weather_name]
+	var floor_suffix := " · Шахта %d/2" % player.dungeon_floor if player.in_dungeon else ""
+	clock_label.text = "%s %s · День %d · %02d:%02d · %s%s" % [sun, seasons[season_index], season_day, hour, minute, weather_name, floor_suffix]
 	var tint := Color("#d5dfe7") if weather_type == "rainy" else Color.WHITE
 	if hour >= 20 or hour < 5:
 		tint = tint * Color("#8794c4")
@@ -1251,16 +1259,40 @@ func _on_gather_requested() -> void:
 	if fishing_state == "waiting":
 		_show_toast("Леска натянута. Подожди поклёвку!")
 		return
+	if player.in_dungeon and player.dungeon_floor == 1 and player.position.distance_to(world.MINE_FLOOR_2_ENTRANCE) < 80.0:
+		player.dungeon_floor = 2
+		player.position = world.MINE_FLOOR_1_RETURN + Vector2(32, 0)
+		_show_toast("Второй этаж шахты. В глубине охраняют древнюю руду!")
+		_save_game()
+		return
+	if player.in_dungeon and player.dungeon_floor == 2 and player.position.distance_to(world.MINE_FLOOR_1_RETURN) < 80.0:
+		player.dungeon_floor = 1
+		player.position = world.MINE_FLOOR_2_ENTRANCE - Vector2(60, 0)
+		_show_toast("Ты вернулся на первый этаж шахты")
+		_save_game()
+		return
 	var portal_position: Vector2 = world.FOREST_PORTAL if not player.in_dungeon else world.DUNGEON_PORTAL
 	if player.position.distance_to(portal_position) < 110.0:
 		if not player.in_dungeon:
 			player.in_dungeon = true
+			player.dungeon_floor = 1
 			player.position = world.DUNGEON_PORTAL + Vector2(90, 0)
-			_show_toast("Ты вошёл в древние руины. Лесной страж где-то здесь!")
+			_show_toast("Ты вошёл в шахту. Найди путь глубже!")
 		else:
 			player.in_dungeon = false
+			player.dungeon_floor = 1
 			player.position = world.FOREST_PORTAL + Vector2(-70, 0)
 			_show_toast("Ты вернулся в лесную деревню")
+		_save_game()
+		return
+	if player.in_dungeon and player.dungeon_floor == 2 and not world.loot_chest_opened and player.position.distance_to(world.MINE_TREASURE_CHEST) < 72.0:
+		world.loot_chest_opened = true
+		coins += 25
+		crystals_gathered_total += 1
+		xp += 40
+		world.queue_redraw()
+		_show_toast("Сундук шахты: +25 монет · редкий кристалл · +40 опыта")
+		_update_hud()
 		_save_game()
 		return
 	var farm_message: String = farm.interact_at(player.position)
@@ -1589,6 +1621,7 @@ func _save_game() -> void:
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
 	cfg.set_value("player", "in_dungeon", player.in_dungeon)
+	cfg.set_value("player", "dungeon_floor", player.dungeon_floor)
 	cfg.set_value("player", "appearance", character_appearance.duplicate(true))
 	cfg.set_value("meta", "schema_version", 1)
 	cfg.set_value("inventory", "wood", wood)
@@ -1615,6 +1648,7 @@ func _save_game() -> void:
 	cfg.set_value("progress", "game_minutes", game_minutes)
 	cfg.set_value("progress", "weather_type", weather_type)
 	cfg.set_value("world", "structures", world.structures)
+	cfg.set_value("world", "mine_chest_opened", world.loot_chest_opened)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
 	cfg.set_value("farm", "state", farm.get_save_data())
@@ -1631,6 +1665,7 @@ func _load_game() -> void:
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
 	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
+	player.dungeon_floor = clampi(int(cfg.get_value("player", "dungeon_floor", 1)), 1, 2)
 	var saved_appearance: Variant = cfg.get_value("player", "appearance", {})
 	if saved_appearance is Dictionary:
 		for appearance_key in character_appearance.keys():
@@ -1669,6 +1704,7 @@ func _load_game() -> void:
 			if entry is Dictionary:
 				target.append(entry)
 	world.ensure_starting_resources()
+	world.loot_chest_opened = bool(cfg.get_value("world", "mine_chest_opened", false))
 	world.rebuild_structure_collisions()
 	var farm_data: Variant = cfg.get_value("farm", "state", {})
 	if farm_data is Dictionary:
