@@ -108,7 +108,7 @@ func _build_custom_ground() -> void:
 	for y in range(4, 96):
 		for x in range(4, 96):
 			if rng.randf() < 0.018 and not _near_main_path(Vector2i(x, y)):
-				var flower := [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1)][rng.randi_range(0, 2)]
+				var flower: Vector2i = [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1)][rng.randi_range(0, 2)]
 				ground_layer.set_cell(Vector2i(x, y), 0, flower)
 
 	# The lake tile field is placed under the matching lake collision polygon.
