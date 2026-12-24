@@ -1,0 +1,232 @@
+{
+  "coats": [
+    {
+      "id": "ginger",
+      "name": "Рыжий",
+      "base": "#C9854D",
+      "light": "#E0A36A",
+      "shadow": "#945A38"
+    },
+    {
+      "id": "cream",
+      "name": "Сливочный",
+      "base": "#D8C19A",
+      "light": "#F1DDBB",
+      "shadow": "#A98A64"
+    },
+    {
+      "id": "snow",
+      "name": "Снежный",
+      "base": "#D8D8CF",
+      "light": "#F4F2E9",
+      "shadow": "#92958F"
+    },
+    {
+      "id": "charcoal",
+      "name": "Угольный",
+      "base": "#59636B",
+      "light": "#89939B",
+      "shadow": "#343B42"
+    },
+    {
+      "id": "blue",
+      "name": "Голубой",
+      "base": "#8296A3",
+      "light": "#B9C8CE",
+      "shadow": "#536976"
+    },
+    {
+      "id": "chocolate",
+      "name": "Шоколадный",
+      "base": "#79533F",
+      "light": "#B1815E",
+      "shadow": "#4C3027"
+    },
+    {
+      "id": "cinnamon",
+      "name": "Корица",
+      "base": "#A76545",
+      "light": "#D38D63",
+      "shadow": "#74412F"
+    },
+    {
+      "id": "silver",
+      "name": "Серебристый",
+      "base": "#A8A9A2",
+      "light": "#D8D9D2",
+      "shadow": "#72746F"
+    },
+    {
+      "id": "golden",
+      "name": "Золотой",
+      "base": "#C39A4D",
+      "light": "#E8C77A",
+      "shadow": "#88652F"
+    },
+    {
+      "id": "rose",
+      "name": "Розоватый",
+      "base": "#B97878",
+      "light": "#E1A4A0",
+      "shadow": "#814D56"
+    },
+    {
+      "id": "lilac",
+      "name": "Лиловый",
+      "base": "#8A7B9C",
+      "light": "#BBAACB",
+      "shadow": "#5F536F"
+    },
+    {
+      "id": "mint",
+      "name": "Мятный",
+      "base": "#6C998A",
+      "light": "#A2C7AD",
+      "shadow": "#456D63"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "solid",
+      "name": "Однотонный",
+      "shader_id": 0
+    },
+    {
+      "id": "tabby",
+      "name": "Табби",
+      "shader_id": 1
+    },
+    {
+      "id": "tuxedo",
+      "name": "Смокинг",
+      "shader_id": 2
+    },
+    {
+      "id": "calico",
+      "name": "Трёхцветный",
+      "shader_id": 3
+    },
+    {
+      "id": "spotted",
+      "name": "Пятнистый",
+      "shader_id": 4
+    },
+    {
+      "id": "siamese",
+      "name": "Сиамские отметины",
+      "shader_id": 5
+    }
+  ],
+  "features": [
+    {
+      "id": "classic_long",
+      "name": "Классические уши · длинный хвост",
+      "shader_id": 0
+    },
+    {
+      "id": "tall_bushy",
+      "name": "Высокие уши · пушистый хвост",
+      "shader_id": 1
+    },
+    {
+      "id": "round_short",
+      "name": "Круглые уши · короткий хвост",
+      "shader_id": 2
+    },
+    {
+      "id": "tuft_ringed",
+      "name": "Кисточки · полосатый хвост",
+      "shader_id": 3
+    }
+  ],
+  "outfits": [
+    {
+      "id": "traveler",
+      "name": "Путешественник",
+      "primary": "#2F7774",
+      "light": "#55A09A",
+      "shadow": "#245B59"
+    },
+    {
+      "id": "farmer",
+      "name": "Фермер",
+      "primary": "#6B8C47",
+      "light": "#9FB86D",
+      "shadow": "#405A36"
+    },
+    {
+      "id": "smith",
+      "name": "Кузнец",
+      "primary": "#52627B",
+      "light": "#8494AC",
+      "shadow": "#354356"
+    },
+    {
+      "id": "baker",
+      "name": "Пекарь",
+      "primary": "#A66D46",
+      "light": "#D6A36B",
+      "shadow": "#70452F"
+    },
+    {
+      "id": "ranger",
+      "name": "Лесной следопыт",
+      "primary": "#557347",
+      "light": "#8FA36A",
+      "shadow": "#354A32"
+    },
+    {
+      "id": "royal",
+      "name": "Королевский",
+      "primary": "#65528E",
+      "light": "#9B83C5",
+      "shadow": "#42355E"
+    },
+    {
+      "id": "sailor",
+      "name": "Моряк",
+      "primary": "#3F718F",
+      "light": "#79A9BE",
+      "shadow": "#2A4D67"
+    },
+    {
+      "id": "artisan",
+      "name": "Ремесленник",
+      "primary": "#A56A7A",
+      "light": "#D09AA5",
+      "shadow": "#704653"
+    }
+  ],
+  "eyes": [
+    {
+      "id": "amber",
+      "name": "Янтарные",
+      "color": "#D8A34D"
+    },
+    {
+      "id": "blue",
+      "name": "Голубые",
+      "color": "#72B8D0"
+    },
+    {
+      "id": "green",
+      "name": "Зелёные",
+      "color": "#80B76A"
+    },
+    {
+      "id": "violet",
+      "name": "Фиолетовые",
+      "color": "#AB8BCB"
+    },
+    {
+      "id": "brown",
+      "name": "Карие",
+      "color": "#986343"
+    },
+    {
+      "id": "ice",
+      "name": "Ледяные",
+      "color": "#B7DCE0"
+    }
+  ]
+}
