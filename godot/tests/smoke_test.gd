@@ -164,7 +164,7 @@ func _run_tests() -> void:
 	game._on_gather_requested()
 	if not _expect(game.fish == 1, "reeling in the fishing line awards a fish"):
 		return
-	var coins_before_fish_sale := game.coins
+	var coins_before_fish_sale: int = game.coins
 	game.player.position = game.trader.position
 	game._on_gather_requested()
 	if not _expect(game.fish == 0 and game.coins == coins_before_fish_sale + 6, "trader buys caught fish"):
