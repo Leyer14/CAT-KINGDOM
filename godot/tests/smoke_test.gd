@@ -20,6 +20,8 @@ func _run_tests() -> void:
 	await process_frame
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
+	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
+		return
 	if not _expect(game.world.ground_layer != null, "custom CAT KINGDOM ground map loads"):
 		return
 	if not _expect(game.world.ground_layer.get_cell_atlas_coords(Vector2i(38, 17)) == Vector2i(6, 0), "visible water tiles align beneath the lake collision"):
@@ -136,7 +138,7 @@ func _run_tests() -> void:
 	if not _expect(game.player.health == 75 and game.berries == 1, "berries heal the player"):
 		return
 	var initial_stamina: float = game.player.stamina
-	game.world.resources.append({"position": game.player.position + Vector2(24, 0), "kind": "tree", "amount": 1, "alive": true})
+	game.world.resources.append({"position": game.player.position + Vector2(88, 0), "kind": "tree", "amount": 1, "max_amount": 1, "alive": true, "respawn": 0.0})
 	game.player.gather()
 	if not _expect(game.wood == 1 and game.wood_gathered_total == 1, "gathering awards wood and quest progress"):
 		return
@@ -147,8 +149,15 @@ func _run_tests() -> void:
 	game.world._process(0.2)
 	if not _expect(depleted_node.alive and depleted_node.amount == 3, "forest resources regenerate over time"):
 		return
-	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
+	if not _expect(is_equal_approx(game.player.stamina, initial_stamina - 5.0), "successful tree harvesting spends exactly five stamina"):
 		return
+	var position_before_empty_attempt: Vector2 = game.player.position
+	game.player.position = Vector2(60, 60)
+	var stamina_before_empty_attempt: float = game.player.stamina
+	game.player.gather()
+	if not _expect(is_equal_approx(game.player.stamina, stamina_before_empty_attempt), "failed gathering attempt does not consume stamina"):
+		return
+	game.player.position = position_before_empty_attempt
 	var stamina_before_dodge: float = game.player.stamina
 	var health_before_dodge: int = game.player.health
 	game.player.do_dodge()
