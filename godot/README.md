@@ -46,6 +46,7 @@ Actions are contextual: talk/give gifts at a villager, trade at Mars, rest/cook/
 - Pixel 9-slice panel/button theme and a compact 640×360 HUD.
 - Context menus for craft, traders, villagers and campfires.
 - Fifth named resident including trader Mars (four villagers plus one trader).
+- First-run character creator: 12 coat colours, 6 patterns, 4 ear/tail silhouettes, 8 outfit palettes, 6 eye colours. Appearance persists in save data and can be reopened from pause.
 - Shift sprint and logical pixel viewport.
 
 ## Development status
