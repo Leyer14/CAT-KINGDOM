@@ -521,6 +521,14 @@ func _run_tests() -> void:
 	# headless runner reports actual project leaks rather than test-local handles.
 	game.context_menu.hide()
 	game.character_creator_panel.hide()
+	# Stop and release headless OGG playback handles created by combat/gathering tests.
+	for audio_player in [game.sfx_player, game.impact_player]:
+		if is_instance_valid(audio_player):
+			audio_player.stop()
+			audio_player.stream = null
+			audio_player.free()
+	game.sfx_player = null
+	game.impact_player = null
 	scheduled_npc.clear()
 	mira.clear()
 	mira_sprite = null
