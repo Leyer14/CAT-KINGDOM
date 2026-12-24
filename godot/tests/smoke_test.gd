@@ -99,7 +99,15 @@ func _run_tests() -> void:
 	game.farm.advance_day(true)
 	if not _expect(game.farm.plots[1].watered, "rainy day automatically waters the next crop growth cycle"):
 		return
-	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
+	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "first mine floor map loads"):
+		return
+	if not _expect(game.world.get_node_or_null("MineFloor2_Floor") != null, "second mine floor map loads with its own tile layers"):
+		return
+	var mine_guardian_found := false
+	for enemy in game.world.enemies:
+		if enemy.kind == "mine_guardian":
+			mine_guardian_found = true
+	if not _expect(mine_guardian_found, "second mine floor contains an ore guardian miniboss"):
 		return
 	if not _expect(game.world.biome_regions.size() == 2, "frost grove and ember marsh regions are registered"):
 		return
@@ -268,10 +276,24 @@ func _run_tests() -> void:
 	game.player.dodge_cooldown = 0.0
 	game.player.position = game.world.FOREST_PORTAL
 	game.player.gather()
-	if not _expect(game.player.in_dungeon and game.player.position.x > 3200, "forest portal enters the dungeon"):
+	if not _expect(game.player.in_dungeon and game.player.dungeon_floor == 1 and game.player.position.x > 3200, "forest portal enters mine floor one"):
 		return
+	game.player.position = game.world.MINE_FLOOR_2_ENTRANCE
 	game.player.gather()
-	if not _expect(not game.player.in_dungeon and game.player.position.x < 3200, "dungeon portal returns to the forest"):
+	if not _expect(game.player.in_dungeon and game.player.dungeon_floor == 2 and game.player.position.x > 4200, "mine entrance leads to floor two without leaving the dungeon"):
+		return
+	game.player.position = game.world.MINE_TREASURE_CHEST
+	var chest_coins_before: int = game.coins
+	game.player.gather()
+	if not _expect(game.world.loot_chest_opened and game.coins == chest_coins_before + 25, "floor two treasure chest grants its reward"):
+		return
+	game.player.position = game.world.MINE_FLOOR_1_RETURN
+	game.player.gather()
+	if not _expect(game.player.in_dungeon and game.player.dungeon_floor == 1 and game.player.position.x < 4100, "floor two return passage leads safely back to floor one"):
+		return
+	game.player.position = game.world.DUNGEON_PORTAL
+	game.player.gather()
+	if not _expect(not game.player.in_dungeon and game.player.position.x < 3200, "first floor exit returns to the forest"):
 		return
 	game.player.facing = Vector2.DOWN
 	game.world.enemies.append({"position": game.player.position + Vector2(0, 40), "kind": "slime", "hp": 28, "max_hp": 28, "alive": true, "respawn": 0.0})
@@ -426,6 +448,8 @@ func _run_tests() -> void:
 	if not _expect(game.world.structures.size() == 2, "campfire and crafted fence persist across save/load"):
 		return
 	if not _expect(game.world.built_collision_bodies.size() == 1, "saved fence collision is rebuilt when loading the world"):
+		return
+	if not _expect(game.world.loot_chest_opened, "mine treasure chest state persists across save/load"):
 		return
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed and game.harvest_quest_claimed, "all side-quest claims persist"):
 		return
