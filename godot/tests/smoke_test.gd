@@ -87,6 +87,8 @@ func _run_tests() -> void:
 	game.farm.interact_at(first_plot)
 	if not _expect(game.farm.harvest.turnip == 1, "mature crop can be harvested into inventory"):
 		return
+	if not _expect(game.farm.harvested_total == 1, "farm tracks cumulative harvested crops even after selling"):
+		return
 	var rain_plot: Dictionary = game.farm.plots[1]
 	rain_plot.tilled = true
 	rain_plot.crop = "turnip"
@@ -361,10 +363,12 @@ func _run_tests() -> void:
 		return
 	game.kills = 5
 	game.wood_gathered_total = 10
+	game.stone_gathered_total = 5
 	game.crystals_gathered_total = 3
 	game.herbs_gathered_total = 5
+	game.farm.harvested_total = 5
 	game._claim_quests()
-	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "hunt, gathering and rare collection quests can be claimed"):
+	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed and game.harvest_quest_claimed, "all four data-driven side quests can be claimed"):
 		return
 	game.character_appearance = {"coat": "blue", "pattern": "siamese", "features": "tall_bushy", "outfit": "royal", "eyes": "ice"}
 	game._apply_character_appearance()
@@ -389,6 +393,7 @@ func _run_tests() -> void:
 	game.hunt_claimed = false
 	game.gather_claimed = false
 	game.rare_quest_claimed = false
+	game.harvest_quest_claimed = false
 	game.sound_enabled = true
 	game.story_stage = 0
 	game.boss_defeated = false
@@ -407,7 +412,9 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.structures.size() == 1, "built campfire persists"):
 		return
-	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "all quest claims persist"):
+	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed and game.harvest_quest_claimed, "all side-quest claims persist"):
+		return
+	if not _expect(game.farm.harvested_total == 5, "cumulative crop harvest count persists with the farm save"):
 		return
 	game.active_save_slot = 2
 	game.wood = 3
