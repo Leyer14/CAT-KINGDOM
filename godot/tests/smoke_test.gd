@@ -146,7 +146,7 @@ func _run_tests() -> void:
 	if not _expect(game.context_menu != null, "context action menu is available"):
 		return
 	game._open_context_menu("campfire")
-	if not _expect(game.context_menu.get_item_count() == 4, "campfire exposes rest, cook, eat and sleep actions"):
+	if not _expect(game.context_menu.get_item_count() == 5, "campfire exposes rest, cook, eat, sleep and recipe actions"):
 		return
 	game._open_context_menu("trader")
 	if not _expect(game.context_menu.get_item_count() == 2, "trader exposes seed purchase and sell actions"):
@@ -155,7 +155,7 @@ func _run_tests() -> void:
 	if not _expect(game.context_menu.get_item_count() == 2, "villager exposes talk and gift actions"):
 		return
 	game._open_context_menu("craft")
-	if not _expect(game.context_menu.get_item_count() == 2, "craft menu exposes campfire and weapon upgrade"):
+	if not _expect(game.context_menu.get_item_count() == 15, "craft menu exposes fifteen data-driven recipes"):
 		return
 	if not _expect(InputMap.has_action("sprint"), "desktop input includes sprint"):
 		return
@@ -334,14 +334,27 @@ func _run_tests() -> void:
 		return
 	game.wood = 5
 	game.stone = 3
-	game.build_campfire()
-	if not _expect(game.world.structures.size() == 1, "campfire crafting creates a structure"):
+	game.world.resources.clear()
+	game._craft_recipe("campfire")
+	if not _expect(game.world.structures.size() == 1 and game.world.structures[0].kind == "campfire", "campfire crafting creates a structure from its recipe"):
 		return
+	if not _expect(game.recipe_catalog.size() == 15, "fifteen recipes load from JSON"):
+		return
+	game.player.position = Vector2(3040, 3000)
+	game.player.facing = Vector2.RIGHT
+	game.wood = 3
+	game.stone = 0
+	game._craft_recipe("fence")
+	if not _expect(game.world.structures.size() == 2 and game.world.structures.back().kind == "fence", "crafting places a wooden fence in a free grid cell"):
+		return
+	if not _expect(game.world.built_collision_bodies.size() == 1, "placed fence receives a matching collision body"):
+		return
+	game.player.position = game.world.structures[0].position
 	game.player.health = 50
 	game.player.stamina = 100
 	game.player.position = game.world.structures[0].position
 	game.player.gather()
-	if not _expect(game.context_menu_mode == "campfire" and game.context_menu.get_item_count() == 4, "interacting with a campfire opens contextual actions"):
+	if not _expect(game.context_menu_mode == "campfire" and game.context_menu.get_item_count() == 5, "interacting with a campfire opens contextual actions"):
 		return
 	game._on_context_action_selected(1)
 	if not _expect(game.player.health == 80, "rest action at the campfire restores health"):
@@ -410,7 +423,9 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.weapon_level == 2, "weapon upgrade persists"):
 		return
-	if not _expect(game.world.structures.size() == 1, "built campfire persists"):
+	if not _expect(game.world.structures.size() == 2, "campfire and crafted fence persist across save/load"):
+		return
+	if not _expect(game.world.built_collision_bodies.size() == 1, "saved fence collision is rebuilt when loading the world"):
 		return
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed and game.harvest_quest_claimed, "all side-quest claims persist"):
 		return
