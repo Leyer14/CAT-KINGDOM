@@ -1,17 +1,17 @@
 extends Control
 class_name KingdomMiniMap
 func _ready() -> void:
-	custom_minimum_size = Vector2(204, 140)
+	custom_minimum_size = Vector2(138, 96)
 	anchor_left = 1.0
 	anchor_right = 1.0
 	anchor_top = 0.0
 	anchor_bottom = 0.0
-	offset_left = -218
-	offset_right = -14
-	offset_top = 14
-	offset_bottom = 154
+	offset_left = -150
+	offset_right = -12
+	offset_top = 8
+	offset_bottom = 104
 	if DisplayServer.is_touchscreen_available():
-		custom_minimum_size = Vector2(140, 96)
+		custom_minimum_size = Vector2(138, 96)
 		anchor_left = 0.0
 		anchor_right = 0.0
 		offset_left = 8
@@ -28,9 +28,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#10251fee"), true)
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#e4c990"), false, 2.0)
 	draw_rect(Rect2(4, 4, size.x - 8, size.y - 8), Color("#d3bd8b44"), false, 1.0)
-	var map_rect := Rect2(8, 20, size.x - 16, size.y - 28)
+	var map_rect := Rect2(6, 16, size.x - 12, size.y - 22)
 	if game.player.in_dungeon:
-		draw_string(get_theme_default_font(), Vector2(8, 14), "ДРЕВНИЕ РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
+		draw_string(get_theme_default_font(), Vector2(6, 12), "РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#e6d3aa"))
 		draw_rect(map_rect, Color("#343d3d"), true)
 		draw_rect(map_rect, Color("#8d9990"), false, 1.0)
 		var room := Rect2(map_rect.position + Vector2(10, 8), map_rect.size - Vector2(20, 16))
@@ -43,7 +43,7 @@ func _draw() -> void:
 		var player_point := Vector2(room.position.x + (p.x - 3450.0) / 620.0 * room.size.x, room.position.y + (p.y - 280.0) / 464.0 * room.size.y)
 		draw_circle(player_point, 4, Color("#83e4db"))
 	else:
-		draw_string(get_theme_default_font(), Vector2(8, 14), "ДИКИЙ ЛЕС", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
+		draw_string(get_theme_default_font(), Vector2(6, 12), "ЛЕС", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#e6d3aa"))
 		draw_rect(map_rect, Color("#2d573b"), true)
 		for i in range(1, 4):
 			draw_line(Vector2(map_rect.position.x + map_rect.size.x * i / 4.0, map_rect.position.y), Vector2(map_rect.position.x + map_rect.size.x * i / 4.0, map_rect.end.y), Color("#8eb17a44"), 1.0)
