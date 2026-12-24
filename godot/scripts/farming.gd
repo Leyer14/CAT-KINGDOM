@@ -7,20 +7,48 @@ const GRID_WIDTH := 5
 const GRID_HEIGHT := 4
 const TILE_SIZE := 42.0
 const FARM_ORIGIN := Vector2(1270, 1330)
-const CROP_DATA := {
-	"turnip": {"label": "Репа", "grow_days": 2, "sell_price": 14, "seed_price": 5, "color": Color("#e8e1d3")},
-	"carrot": {"label": "Морковь", "grow_days": 3, "sell_price": 22, "seed_price": 8, "color": Color("#ed9347")},
-	"moonberry": {"label": "Лунная ягода", "grow_days": 4, "sell_price": 38, "seed_price": 14, "color": Color("#9c8ee8")}
-}
+var CROP_DATA: Dictionary = {}
 
 var plots: Array[Dictionary] = []
-var seeds: Dictionary = {"turnip": 8, "carrot": 4, "moonberry": 2}
-var harvest: Dictionary = {"turnip": 0, "carrot": 0, "moonberry": 0}
+var seeds: Dictionary = {}
+var harvest: Dictionary = {}
 var selected_seed := "turnip"
 
 func _ready() -> void:
+	_load_crop_data()
 	_create_default_plots()
 	queue_redraw()
+
+func _load_crop_data() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/crops.json"))
+	if not parsed is Dictionary or not parsed.get("crops", []) is Array:
+		push_error("CAT KINGDOM crop data is invalid.")
+		return
+	CROP_DATA.clear()
+	seeds.clear()
+	harvest.clear()
+	for entry in parsed.crops:
+		if not entry is Dictionary:
+			continue
+		var crop_id := String(entry.get("id", ""))
+		if crop_id.is_empty():
+			continue
+		CROP_DATA[crop_id] = {
+			"label": String(entry.get("label", crop_id)),
+			"grow_days": maxi(1, int(entry.get("grow_days", 2))),
+			"sell_price": maxi(1, int(entry.get("sell_price", 1))),
+			"seed_price": maxi(1, int(entry.get("seed_price", 1))),
+			"color": Color(String(entry.get("color", "#FFFFFF"))),
+			"short": String(entry.get("short", crop_id.to_upper()))
+		}
+		seeds[crop_id] = maxi(0, int(entry.get("initial_seeds", 0)))
+		harvest[crop_id] = 0
+
+func get_crop_ids() -> Array[String]:
+	var result: Array[String] = []
+	for crop_id in CROP_DATA.keys():
+		result.append(String(crop_id))
+	return result
 
 func _create_default_plots() -> void:
 	if not plots.is_empty():
