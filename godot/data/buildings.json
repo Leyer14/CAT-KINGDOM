@@ -15,7 +15,7 @@
       "id": "tavern",
       "name": "Таверна «У старого дуба»",
       "position": [
-        1170,
+        1180,
         1040
       ],
       "interior": "tavern",
@@ -26,8 +26,8 @@
       "id": "smithy",
       "name": "Кузница Бруно",
       "position": [
-        690,
-        1280
+        620,
+        1160
       ],
       "interior": "smithy",
       "description": "Горн, наковальня и инструменты мастера.",
@@ -38,7 +38,7 @@
       "name": "Лавка Миры",
       "position": [
         1450,
-        1350
+        1280
       ],
       "interior": "herbalist",
       "description": "Сушёные травы, цветы и полезные сборы.",
@@ -48,8 +48,8 @@
       "id": "bakery",
       "name": "Пекарня Элли",
       "position": [
-        1120,
-        1210
+        1060,
+        1250
       ],
       "interior": "bakery",
       "description": "Свежий хлеб и тёплая печь.",
