@@ -153,6 +153,22 @@ func _run_tests() -> void:
 	game.player.gather()
 	if not _expect(game.berries == 0 and game.coins == coins_before_trade + 22, "trader buys berries and the harvested turnip"):
 		return
+	game.player.position = Vector2(930, 900)
+	game._start_fishing()
+	if not _expect(game.fishing_state == "waiting", "fishing can start from the lakeshore"):
+		return
+	game.fishing_timer = 0.01
+	game._process(0.02)
+	if not _expect(game.fishing_state == "bite", "fishing bite is triggered after the wait"):
+		return
+	game._on_gather_requested()
+	if not _expect(game.fish == 1, "reeling in the fishing line awards a fish"):
+		return
+	var coins_before_fish_sale := game.coins
+	game.player.position = game.trader.position
+	game._on_gather_requested()
+	if not _expect(game.fish == 0 and game.coins == coins_before_fish_sale + 6, "trader buys caught fish"):
+		return
 	game.wood = 5
 	game.stone = 3
 	game.build_campfire()
@@ -163,6 +179,16 @@ func _run_tests() -> void:
 	game.player.position = game.world.structures[0].position
 	game.player.gather()
 	if not _expect(game.player.health == 80, "campfire restores health"):
+		return
+	game.fish = 1
+	game.berries = 1
+	game._cook_meal()
+	if not _expect(game.meals == 1 and game.fish == 0 and game.berries == 0, "campfire cooks fish and berry into a meal"):
+		return
+	game.player.health = 40
+	game.player.stamina = 20
+	game._eat_meal()
+	if not _expect(game.meals == 0 and game.player.health == 85 and game.player.stamina == 65.0, "fish stew restores health and stamina"):
 		return
 	game.wood = 8
 	game.stone = 6
@@ -178,10 +204,14 @@ func _run_tests() -> void:
 		return
 	game.wood = 17
 	game.farm.seeds.turnip = 7
+	game.fish = 2
+	game.meals = 1
 	game.sound_enabled = false
 	game._save_game()
 	game.wood = 0
 	game.farm.seeds.turnip = 0
+	game.fish = 0
+	game.meals = 0
 	game.weapon_level = 1
 	game.world.structures.clear()
 	game.hunt_claimed = false
@@ -194,6 +224,8 @@ func _run_tests() -> void:
 	if not _expect(game.wood == 17, "inventory persists across save/load"):
 		return
 	if not _expect(game.farm.seeds.turnip == 7, "farm seed inventory persists across save/load"):
+		return
+	if not _expect(game.fish == 2 and game.meals == 1, "fish and cooked meal inventory persist across save/load"):
 		return
 	if not _expect(game.weapon_level == 2, "weapon upgrade persists"):
 		return

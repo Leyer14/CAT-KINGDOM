@@ -28,6 +28,10 @@ var wood_gathered_total := 0
 var stone := 0
 var stone_gathered_total := 0
 var berries := 0
+var fish := 0
+var meals := 0
+var fishing_state := "idle"
+var fishing_timer := 0.0
 var coins := 0
 var kills := 0
 var xp := 0
@@ -43,6 +47,8 @@ var game_day := 1
 var game_minutes := 480.0
 var toast_time := 0.0
 var enemy_hit_cooldown := 0.0
+const LAKE_FISHING_CENTER := Vector2(1200, 850)
+const LAKE_FISHING_RADIUS := 360.0
 func _ready() -> void:
 	add_to_group("game_root")
 	world = WorldScript.new()
@@ -128,6 +134,24 @@ func _build_hud() -> void:
 	sell_crop_button.pressed.connect(_sell_crops)
 	farm_actions.add_child(sell_crop_button)
 	stack.add_child(farm_actions)
+	var utility_row := HBoxContainer.new()
+	var fishing_button := Button.new()
+	fishing_button.text = "🎣 РЫБАЛКА"
+	fishing_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fishing_button.custom_minimum_size = Vector2(0, 30)
+	fishing_button.add_theme_font_size_override("font_size", 9)
+	fishing_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	fishing_button.pressed.connect(_start_fishing)
+	utility_row.add_child(fishing_button)
+	var cooking_button := Button.new()
+	cooking_button.text = "🍲 ГОТОВИТЬ"
+	cooking_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cooking_button.custom_minimum_size = Vector2(0, 30)
+	cooking_button.add_theme_font_size_override("font_size", 9)
+	cooking_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	cooking_button.pressed.connect(_cook_meal)
+	utility_row.add_child(cooking_button)
+	stack.add_child(utility_row)
 	var quest_button := Button.new()
 	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
 	quest_button.custom_minimum_size = Vector2(0, 30)
@@ -161,7 +185,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD · F атака · E грядка/действие · Space рывок · 1–3 семена · T купить · N сон у костра · B костёр · U меч · Esc пауза"
+	help.text = "WASD · F атака · E действие/грядка/поймать · G рыбалка · C готовить · V блюдо · Space рывок · 1–3 семена · T купить · N сон · B костёр · U меч · Esc пауза"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
@@ -314,6 +338,7 @@ func _process(delta: float) -> void:
 		player.do_attack()
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
+	_update_fishing(delta)
 	_update_enemies(delta)
 	_update_footsteps(delta)
 	_update_clock()
@@ -341,6 +366,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			_sleep_at_campfire()
 		KEY_F11:
 			_toggle_fullscreen()
+		KEY_G:
+			_start_fishing()
+		KEY_C:
+			_cook_meal()
+		KEY_V:
+			_eat_meal()
 func _update_clock() -> void:
 	if not is_instance_valid(clock_label):
 		return
@@ -395,6 +426,18 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
+	if fishing_state == "bite":
+		fishing_state = "idle"
+		fish += 1
+		xp += 12
+		_play_sfx("handleCoins.ogg")
+		_show_toast("Поймана рыба! +1 рыба · +12 опыта")
+		_update_hud()
+		_save_game()
+		return
+	if fishing_state == "waiting":
+		_show_toast("Леска натянута. Подожди поклёвку!")
+		return
 	var portal_position: Vector2 = world.FOREST_PORTAL if not player.in_dungeon else world.DUNGEON_PORTAL
 	if player.position.distance_to(portal_position) < 110.0:
 		if not player.in_dungeon:
@@ -443,12 +486,14 @@ func _on_gather_requested() -> void:
 			_update_hud()
 			_save_game()
 			return
-		if berries > 0 or farm.get_total_harvest() > 0:
+		if berries > 0 or fish > 0 or farm.get_total_harvest() > 0:
 			var berry_income := berries * 4
+			var fish_income := fish * 6
 			var crop_income: int = farm.sell_all()
 			berries = 0
-			coins += berry_income + crop_income
-			_show_toast("Марс купил товары: +%d монет" % (berry_income + crop_income))
+			fish = 0
+			coins += berry_income + fish_income + crop_income
+			_show_toast("Марс купил товары: +%d монет" % (berry_income + fish_income + crop_income))
 			_play_sfx("handleCoins.ogg")
 			_update_hud()
 			_save_game()
@@ -542,6 +587,67 @@ func upgrade_weapon() -> void:
 	_show_toast("Меч улучшен до уровня %d" % weapon_level)
 	_update_hud()
 	_save_game()
+func _start_fishing() -> void:
+	if player.in_dungeon:
+		_show_toast("В подземелье ловить рыбу нельзя")
+		return
+	if fishing_state != "idle":
+		fishing_state = "idle"
+		fishing_timer = 0.0
+		_show_toast("Рыбалка отменена")
+		return
+	if player.position.distance_to(LAKE_FISHING_CENTER) > LAKE_FISHING_RADIUS:
+		_show_toast("Для рыбалки подойди к берегу большого озера")
+		return
+	fishing_state = "waiting"
+	fishing_timer = randf_range(3.0, 6.0)
+	_show_toast("Заброшена леска... жди поклёвку и нажми E")
+	_update_hud()
+
+func _update_fishing(delta: float) -> void:
+	if fishing_state == "idle":
+		return
+	if player.velocity.length() > 12.0:
+		fishing_state = "idle"
+		fishing_timer = 0.0
+		_show_toast("Ты отошёл от берега — рыбалка отменена")
+		_update_hud()
+		return
+	if fishing_state == "waiting":
+		fishing_timer = maxf(0.0, fishing_timer - delta)
+		if fishing_timer <= 0.0:
+			fishing_state = "bite"
+			_show_toast("КЛЁВ! Нажми E, чтобы вытащить рыбу")
+			_update_hud()
+
+func _cook_meal() -> void:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
+			if fish <= 0 or berries <= 0:
+				_show_toast("Для рыбного рагу нужны 1 рыба и 1 ягода")
+				return
+			fish -= 1
+			berries -= 1
+			meals += 1
+			_play_sfx("chop.ogg")
+			_show_toast("Приготовлено рыбное рагу! Нажми V, чтобы съесть")
+			_update_hud()
+			_save_game()
+			return
+	_show_toast("Готовить можно у построенного костра")
+
+func _eat_meal() -> void:
+	if meals <= 0:
+		_show_toast("В сумке нет готовых блюд")
+		return
+	meals -= 1
+	player.heal(45)
+	player.stamina = minf(player.MAX_STAMINA, player.stamina + 45.0)
+	player.stamina_changed.emit(player.stamina)
+	_show_toast("Рыбное рагу восстановило здоровье и выносливость")
+	_update_hud()
+	_save_game()
+
 func _select_seed(seed_id: String) -> void:
 	farm.select_seed(seed_id)
 	_show_toast("Выбраны семена: %s" % farm.get_selected_seed_name())
@@ -654,7 +760,7 @@ func _update_hud(_value = null) -> void:
 		return
 	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
 	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
-	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d\nРыба %d · Рагу %d · 🪙 %d · Меч %d" % [wood, stone, berries, fish, meals, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
@@ -672,6 +778,8 @@ func _save_game() -> void:
 	cfg.set_value("inventory", "stone", stone)
 	cfg.set_value("inventory", "stone_gathered_total", stone_gathered_total)
 	cfg.set_value("inventory", "berries", berries)
+	cfg.set_value("inventory", "fish", fish)
+	cfg.set_value("inventory", "meals", meals)
 	cfg.set_value("progress", "coins", coins)
 	cfg.set_value("progress", "kills", kills)
 	cfg.set_value("progress", "xp", xp)
@@ -703,6 +811,8 @@ func _load_game() -> void:
 	stone = int(cfg.get_value("inventory", "stone", 0))
 	stone_gathered_total = int(cfg.get_value("inventory", "stone_gathered_total", stone))
 	berries = int(cfg.get_value("inventory", "berries", 0))
+	fish = int(cfg.get_value("inventory", "fish", 0))
+	meals = int(cfg.get_value("inventory", "meals", 0))
 	coins = int(cfg.get_value("progress", "coins", 0))
 	kills = int(cfg.get_value("progress", "kills", 0))
 	xp = int(cfg.get_value("progress", "xp", 0))

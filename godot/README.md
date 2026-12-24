@@ -21,6 +21,8 @@ Open the `godot` folder in Godot 4.8, let the editor import resources, then pres
 - Space — dodge.
 - 1 / 2 / 3 — select turnip, carrot or moonberry seeds.
 - T — buy the selected seed near Mars the trader.
+- G — cast/cancel a fishing line at the lake; E reels in on a bite.
+- C — cook fish stew at a built campfire; V — eat a meal.
 - N — sleep at a built campfire and advance one day.
 - B — build a campfire.
 - U — upgrade the sword.
@@ -36,8 +38,10 @@ The native Godot branch preserves the existing CAT KINGDOM exploration/combat fo
 - Three crop types with different growth times, seed prices and sale values.
 - Seed purchasing and crop sales through the village trader.
 - Four-season calendar with 28-day seasons.
+- Lake fishing with a timed bite/reel loop; fish can be sold to the village trader.
+- Campfire cooking: combine fish and berries into a restorative stew that restores health and stamina.
 - Sleeping by a campfire to advance the day, restore health/stamina and progress watered crops.
-- Persistent farm plots, seeds and harvest inventory in the save file.
+- Persistent farm plots, seeds, harvest, fish and meals in the save file.
 - Windows x86_64 export and CI smoke tests.
 
 Existing forest, Frost Grove, Ember Marsh, dungeon, gathering, combat, NPC, story quest and equipment systems remain part of the project.
