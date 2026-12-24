@@ -1,0 +1,25 @@
+{
+  "weather": [
+    {
+      "id": "sunny",
+      "name": "Ясно",
+      "weight": 55,
+      "modulate": "#FFFFFF",
+      "rain": false
+    },
+    {
+      "id": "cloudy",
+      "name": "Облачно",
+      "weight": 25,
+      "modulate": "#E9EDE5",
+      "rain": false
+    },
+    {
+      "id": "rainy",
+      "name": "Дождь",
+      "weight": 20,
+      "modulate": "#D5DFE7",
+      "rain": true
+    }
+  ]
+}
