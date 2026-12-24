@@ -380,6 +380,18 @@ func _add_forest_obstacles() -> void:
 	_add_rect_obstacle("SmithyEastWall", Vector2(1716, 908), Vector2(12, 40))
 	_add_rect_obstacle("SmithySouthWallLeft", Vector2(1632, 948), Vector2(28, 12))
 	_add_rect_obstacle("SmithySouthWallRight", Vector2(1700, 948), Vector2(28, 12))
+	# Mira's herbalist shop: the south wall is split around the front door.
+	_add_rect_obstacle("HerbalistNorthWall", Vector2(1408, 1260), Vector2(104, 12))
+	_add_rect_obstacle("HerbalistWestWall", Vector2(1408, 1272), Vector2(12, 28))
+	_add_rect_obstacle("HerbalistEastWall", Vector2(1500, 1272), Vector2(12, 28))
+	_add_rect_obstacle("HerbalistSouthWallLeft", Vector2(1408, 1300), Vector2(28, 12))
+	_add_rect_obstacle("HerbalistSouthWallRight", Vector2(1484, 1300), Vector2(28, 12))
+	# Ellie's bakery, with its own open south entrance.
+	_add_rect_obstacle("BakeryNorthWall", Vector2(1040, 1260), Vector2(96, 12))
+	_add_rect_obstacle("BakeryWestWall", Vector2(1040, 1272), Vector2(12, 28))
+	_add_rect_obstacle("BakeryEastWall", Vector2(1124, 1272), Vector2(12, 28))
+	_add_rect_obstacle("BakerySouthWallLeft", Vector2(1040, 1300), Vector2(24, 12))
+	_add_rect_obstacle("BakerySouthWallRight", Vector2(1112, 1300), Vector2(24, 12))
 func set_exterior_doors(doors: Array) -> void:
 	exterior_doors.clear()
 	for value in doors:
@@ -471,7 +483,9 @@ func _is_resource_spot_valid(p: Vector2) -> bool:
 	var building_footprints: Array[Rect2] = [
 		Rect2(780, 1068, 170, 100),
 		Rect2(1038, 1100, 132, 100),
-		Rect2(1614, 876, 132, 104)
+		Rect2(1614, 876, 132, 104),
+		Rect2(1396, 1248, 128, 88),
+		Rect2(1028, 1248, 120, 88)
 	]
 	for footprint in building_footprints:
 		if footprint.has_point(p):
