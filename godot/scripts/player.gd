@@ -93,6 +93,47 @@ func _setup_animated_cat() -> void:
 	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(hero_sprite)
 	hero_sprite.play("idle_5")
+
+func apply_appearance(appearance: Dictionary) -> void:
+	if hero_sprite == null:
+		return
+	var raw_options := FileAccess.get_file_as_string("res://data/character_options.json")
+	var parsed: Variant = JSON.parse_string(raw_options)
+	if not parsed is Dictionary:
+		push_warning("Character appearance data is unavailable; using the default look.")
+		return
+	var coat := _find_appearance_option(parsed, "coats", String(appearance.get("coat", "ginger")))
+	var outfit := _find_appearance_option(parsed, "outfits", String(appearance.get("outfit", "traveler")))
+	var eyes := _find_appearance_option(parsed, "eyes", String(appearance.get("eyes", "amber")))
+	var pattern := _find_appearance_option(parsed, "patterns", String(appearance.get("pattern", "tabby")))
+	var features := _find_appearance_option(parsed, "features", String(appearance.get("features", "classic_long")))
+	var shader := load("res://assets/shaders/cat_person.gdshader") as Shader
+	if shader == null:
+		push_error("CAT KINGDOM character shader is missing.")
+		return
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	material.set_shader_parameter("fur_base", Color(String(coat.get("base", "#C9854D"))))
+	material.set_shader_parameter("fur_light", Color(String(coat.get("light", "#E0A36A"))))
+	material.set_shader_parameter("fur_shadow", Color(String(coat.get("shadow", "#945A38"))))
+	material.set_shader_parameter("cloth_base", Color(String(outfit.get("primary", "#2F7774"))))
+	material.set_shader_parameter("cloth_light", Color(String(outfit.get("light", "#55A09A"))))
+	material.set_shader_parameter("cloth_shadow", Color(String(outfit.get("shadow", "#245B59"))))
+	material.set_shader_parameter("eye_tint", Color(String(eyes.get("color", "#D8A34D"))))
+	material.set_shader_parameter("pattern_id", float(pattern.get("shader_id", 0)))
+	material.set_shader_parameter("feature_id", float(features.get("shader_id", 0)))
+	hero_sprite.material = material
+
+func _find_appearance_option(data: Dictionary, group: String, option_id: String) -> Dictionary:
+	var values: Variant = data.get(group, [])
+	if values is Array:
+		for value in values:
+			if value is Dictionary and String(value.get("id", "")) == option_id:
+				return value
+		if not values.is_empty() and values[0] is Dictionary:
+			return values[0]
+	return {}
+
 func _direction_index(direction: Vector2) -> int:
 	var octant := int(round(atan2(direction.y, direction.x) / (PI / 4.0)))
 	return posmod(octant + 2, 8) + 1
