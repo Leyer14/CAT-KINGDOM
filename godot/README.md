@@ -1,65 +1,61 @@
-# CAT KINGDOM — native Godot desktop rebuild
+# CAT KINGDOM — Windows vertical slice
 
-CAT KINGDOM is being rebuilt as an original cozy open-world life-sim action RPG. The design combines a daily farm loop, village economy, crafting and gathering with exploration, combat, quests, equipment progression and dungeon expeditions. It is inspired by the cozy farm-life pacing of Stardew Valley, but uses original CAT KINGDOM characters, world, writing and visual identity.
+CAT KINGDOM is an original cozy 2D 3/4 top-down pixel-art RPG about upright anthropomorphic cat people. The Windows branch is being reshaped into a polished vertical slice before the world is expanded.
 
-## Engine and desktop target
+## Engine and target
 
-- Godot Engine 4.8 Stable, standard GDScript build (no paid engine license or .NET dependency).
-- Primary desktop target: Windows 10/11 x86_64.
-- Renderer: Godot GL Compatibility for broad hardware support and crisp pixel-art rendering.
+- Godot 4.8 Stable, standard GDScript, GL Compatibility.
+- Windows 10/11 x86_64.
+- Logical viewport 640×360; default window 1280×720 with integer scaling.
+- Nearest-neighbour textures and pixel snapping.
 - Main scene: `scenes/main.tscn`.
-- Windows CI export: `.github/workflows/windows-desktop.yml`.
-- Windows export preset: `Windows Desktop`.
+- Windows CI: `.github/workflows/windows-desktop.yml`.
 
-Open the `godot` folder in Godot 4.8, let the editor import resources, then press F6/F5 or run the Windows export preset.
+## Controls
 
-## Desktop controls
-
-- WASD / arrow keys or left gamepad stick — move.
-- F or left mouse button — attack toward the mouse pointer; gamepad X — attack in the current facing direction.
-- E or right mouse button — interact, gather, use portals and work farm plots; gamepad A — interact.
-- Harvesting works within 112 world pixels; the nearby node is outlined and its remaining hits are shown above it.
-- Resource gathering only spends stamina when a resource is actually harvested (3–6 stamina depending on the node); failed attempts and ordinary interactions are free.
-- Gamepad B — dodge; gamepad Start — pause.
+- WASD / arrow keys — move.
+- Shift — run (uses stamina).
 - Space — dodge.
-- 1 / 2 / 3 — select turnip, carrot or moonberry seeds.
-- T — buy the selected seed near Mars the trader.
-- G — cast/cancel a fishing line at the lake; E reels in on a bite.
-- C — cook fish stew at a built campfire; V — eat a meal.
-- I — open the inventory; J — open the quest journal; H — give a gift to a nearby villager.
-- Left mouse — attack; right mouse — interact.
-- N — sleep at a built campfire and advance one day.
-- B — build a campfire.
-- U — upgrade the sword.
-- Q — claim completed quests.
-- Esc — pause; F11 — toggle fullscreen.
-- Mouse — activate desktop interface controls.
+- E or right mouse button — interact with the nearest visible contextual target.
+- Left mouse button — attack toward the pointer.
+- 1 / 2 / 3 — select crop seed in the hotbar.
+- I — inventory; J — journal; M — show/hide minimap; Esc — pause.
+- F3 — development collision overlay; F11 — fullscreen.
+- Gamepad: left stick — move; A — interact; X — attack; B — dodge; Start — pause.
 
-## Gameplay systems
+Actions are contextual: talk/give gifts at a villager, trade at Mars, rest/cook/eat/sleep at a campfire, fish at the authored lakeshore, and craft/upgrade from the craft menu. The old one-action keys T/H/B/U/N/Q/C/V/G have been removed from the desktop input flow.
 
-The native Godot branch preserves the existing CAT KINGDOM exploration/combat foundation and adds a first farm-life progression loop:
+## Existing playable systems
 
-- Custom 16×16 pixel-art ground atlas with varied grass, flowers, dirt roads, stone village plaza, farmyard and a visible lake aligned to its collider.
-- A starter gathering patch around the village, denser forest resource placement, reachable-node filtering, harvest outlines, hit feedback and durability pips.
-- 5×4 farm field near the village with tilling, planting, watering, multi-day growth and harvesting.
-- Three crop types with different growth times, seed prices and sale values.
-- Seed purchasing and crop sales through the village trader.
-- Four-season calendar with 28-day seasons.
-- Lake fishing with a timed bite/reel loop; fish can be sold to the village trader.
-- Campfire cooking: combine fish and berries into a restorative stew that restores health and stamina.
-- Sleeping by a campfire to advance the day, restore health/stamina and progress watered crops.
-- Persistent farm plots, seeds, harvest, fish and meals in the save file.
-- Compact status panel, bottom quickbar, contextual interaction prompts, mouse-aimed combat and Xbox-style gamepad bindings.
-- Camera zoom/smoothing tuned for desktop readability; corrected village collision footprints and an F3 collision-debug overlay.
-- Three named village residents with dialogue, daily gifts, friendship levels and milestone rewards.
-- Windows x86_64 export and CI smoke tests.
+- Forest exploration, resource gathering and respawning, combat, dodge i-frames, enemy respawn, boss encounter and story progression.
+- Starter gathering patch near the village with a shared 112-pixel collection radius, target highlight, durability pips and stamina costs only on successful harvesting.
+- 5×4 farm field, three crops, till/plant/water/growth/harvest, seed purchase and crop sales.
+- Fishing with timed bite/reel loop; campfire cooking and restorative meal.
+- Campfire building, rest/sleep and weapon upgrade.
+- Four named villagers plus trader Mars, dialogue, gifts and friendship progression.
+- Frost Grove / Ember Marsh resource pockets, a dungeon room, minimap, collision-debug overlay and save/load.
 
-Existing forest, Frost Grove, Ember Marsh, dungeon, gathering, combat, NPC, story quest and equipment systems remain part of the project.
+## Current slice foundation (new in this pass)
 
-## Automated checks and build
+- `ART_BIBLE.md`: visual scale, palette, pixel rules, humanoid-cat proportions, layering and UI rules.
+- `DECISIONS.md`: branch protection, pixel-grid, interaction and save-compatibility decisions.
+- `ASSETS.md`: original and third-party asset register with licensing notes.
+- `docs/ROADMAP_P0.md`: audit and step-by-step vertical-slice plan.
+- `docs/COLLISION_LAYERS.md`: collision bit assignments and authoring rules.
+- Original 32×48 pixel-art humanoid cat sprite sheet with four directions and walk/attack frame groups.
+- Pixel 9-slice panel/button theme and a compact 640×360 HUD.
+- Context menus for craft, traders, villagers and campfires.
+- Fifth named resident including trader Mars (four villagers plus one trader).
+- Shift sprint and logical pixel viewport.
 
-The Windows workflow imports the project, parses all GDScript files, runs the gameplay smoke suite, exports a Windows x86_64 executable and uploads the packaged build as a GitHub Actions artifact.
+## Development status
 
-## Production roadmap
+This is still an active prototype-to-vertical-slice conversion, not a finished release candidate. Current known gaps: character creator and persisted appearance options, unique NPC schedules, enterable homes and interiors, a fully authored village map, data-driven item/recipe/quest content, expanded crop/building sets, two-floor mine, weather and ambient systems, RU/EN localization, multi-slot versioned saves, full options/rebinding, and a 20–40 minute guided loop. The staged plan is in `docs/ROADMAP_P0.md`.
 
-This is an active development branch, not yet a release candidate. Remaining production work includes additional hand-authored biomes and connected world regions, more interior maps and dungeons, richer NPC schedules/relationships/dialogue, deeper crop/season content, fishing/cooking, more enemy families and boss patterns, accessibility/options, controller support, balance, performance profiling and an end-to-end Windows playtest.
+## Validation
+
+The Windows workflow imports resources, parses all GDScript, runs headless gameplay smoke tests, exports a Windows x86_64 executable and uploads a ZIP artifact. A green CI run does not replace a manual playtest on a real Windows desktop.
+
+## Build locally
+
+Open the `godot/` folder in Godot 4.8, allow imports to complete, then press F6/F5 or export using the `Windows Desktop` preset.
