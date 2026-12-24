@@ -27,7 +27,11 @@ var pause_panel: PanelContainer
 var inventory_dialog: AcceptDialog
 var journal_dialog: AcceptDialog
 var virtual_controls: Control
+var mini_map: Control
+var context_menu: PopupMenu
+var context_menu_mode := ""
 var sound_button: Button
+var ui_theme: Theme
 var sound_enabled := true
 var wood := 0
 var wood_gathered_total := 0
@@ -85,12 +89,14 @@ func _build_hud() -> void:
 	layer.name = "HUD"
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
+	ui_theme = load("res://assets/ui/catkingdom_theme.tres") as Theme
 
 	# Compact status panel: the playfield stays open and readable.
 	var info_panel := PanelContainer.new()
 	info_panel.name = "StatusPanel"
-	info_panel.position = Vector2(16, 16)
-	info_panel.custom_minimum_size = Vector2(292, 0)
+	info_panel.position = Vector2(8, 8)
+	info_panel.custom_minimum_size = Vector2(206, 0)
+	info_panel.theme = ui_theme
 	info_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(info_panel)
 	var info_stack := VBoxContainer.new()
@@ -100,30 +106,30 @@ func _build_hud() -> void:
 	var title := Label.new()
 	title.text = "CAT KINGDOM"
 	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 17)
+	title.add_theme_font_size_override("font_size", 12)
 	info_stack.add_child(title)
 
 	clock_label = Label.new()
-	clock_label.add_theme_font_size_override("font_size", 11)
+	clock_label.add_theme_font_size_override("font_size", 8)
 	info_stack.add_child(clock_label)
 	hp_label = Label.new()
-	hp_label.add_theme_font_size_override("font_size", 11)
+	hp_label.add_theme_font_size_override("font_size", 8)
 	info_stack.add_child(hp_label)
 	stamina_label = Label.new()
-	stamina_label.add_theme_font_size_override("font_size", 11)
+	stamina_label.add_theme_font_size_override("font_size", 8)
 	info_stack.add_child(stamina_label)
 	resource_label = Label.new()
-	resource_label.add_theme_font_size_override("font_size", 10)
+	resource_label.add_theme_font_size_override("font_size", 8)
 	resource_label.add_theme_color_override("font_color", Color("#e8d9b2"))
 	info_stack.add_child(resource_label)
 	quest_label = Label.new()
-	quest_label.add_theme_font_size_override("font_size", 10)
+	quest_label.add_theme_font_size_override("font_size", 8)
 	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	quest_label.custom_minimum_size = Vector2(0, 42)
+	quest_label.custom_minimum_size = Vector2(0, 30)
 	info_stack.add_child(quest_label)
 	farm_label = Label.new()
-	farm_label.add_theme_font_size_override("font_size", 10)
+	farm_label.add_theme_font_size_override("font_size", 8)
 	farm_label.add_theme_color_override("font_color", Color("#cde6b7"))
 	info_stack.add_child(farm_label)
 
@@ -132,13 +138,13 @@ func _build_hud() -> void:
 	interaction_prompt.name = "InteractionPrompt"
 	interaction_prompt.anchor_left = 0.5
 	interaction_prompt.anchor_right = 0.5
-	interaction_prompt.offset_left = -290
-	interaction_prompt.offset_right = 290
-	interaction_prompt.offset_top = 142
-	interaction_prompt.offset_bottom = 178
+	interaction_prompt.offset_left = -210
+	interaction_prompt.offset_right = 210
+	interaction_prompt.offset_top = 60
+	interaction_prompt.offset_bottom = 82
 	interaction_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	interaction_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	interaction_prompt.add_theme_font_size_override("font_size", 13)
+	interaction_prompt.add_theme_font_size_override("font_size", 9)
 	interaction_prompt.add_theme_color_override("font_color", Color("#fff1c8"))
 	interaction_prompt.visible = false
 	layer.add_child(interaction_prompt)
@@ -146,12 +152,12 @@ func _build_hud() -> void:
 	toast_label = Label.new()
 	toast_label.anchor_left = 0.5
 	toast_label.anchor_right = 0.5
-	toast_label.offset_left = -310
-	toast_label.offset_right = 310
-	toast_label.offset_top = 54
-	toast_label.offset_bottom = 92
+	toast_label.offset_left = -220
+	toast_label.offset_right = 220
+	toast_label.offset_top = 30
+	toast_label.offset_bottom = 54
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	toast_label.add_theme_font_size_override("font_size", 18)
+	toast_label.add_theme_font_size_override("font_size", 11)
 	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
 	layer.add_child(toast_label)
 
@@ -159,12 +165,14 @@ func _build_hud() -> void:
 	inventory_dialog = AcceptDialog.new()
 	inventory_dialog.title = "Рюкзак королевства"
 	inventory_dialog.dialog_text = ""
-	inventory_dialog.min_size = Vector2i(440, 420)
+	inventory_dialog.min_size = Vector2i(360, 280)
+	inventory_dialog.theme = ui_theme
 	layer.add_child(inventory_dialog)
 	journal_dialog = AcceptDialog.new()
 	journal_dialog.title = "Журнал путешественника"
 	journal_dialog.dialog_text = ""
-	journal_dialog.min_size = Vector2i(480, 440)
+	journal_dialog.min_size = Vector2i(380, 300)
+	journal_dialog.theme = ui_theme
 	layer.add_child(journal_dialog)
 
 	var credits_button := Button.new()
@@ -177,81 +185,66 @@ func _build_hud() -> void:
 	layer.add_child(credits_dialog)
 	credits_button.pressed.connect(credits_dialog.popup_centered)
 
-	# Bottom quickbar keeps all important actions visible without hiding half the world.
+	# Compact hotbar: actions are labelled by intent, not by hidden letter shortcuts.
 	var action_panel := PanelContainer.new()
 	action_panel.name = "Quickbar"
 	action_panel.anchor_left = 0.5
 	action_panel.anchor_right = 0.5
 	action_panel.anchor_top = 1.0
 	action_panel.anchor_bottom = 1.0
-	action_panel.offset_left = -560
-	action_panel.offset_right = 560
-	action_panel.offset_top = -112
-	action_panel.offset_bottom = -12
+	action_panel.offset_left = -304
+	action_panel.offset_right = 304
+	action_panel.offset_top = -88
+	action_panel.offset_bottom = -8
+	action_panel.theme = ui_theme
 	action_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(action_panel)
 	var action_stack := VBoxContainer.new()
-	action_stack.add_theme_constant_override("separation", 4)
+	action_stack.add_theme_constant_override("separation", 2)
 	action_panel.add_child(action_stack)
 
 	var quick_row := HBoxContainer.new()
-	quick_row.add_theme_constant_override("separation", 5)
+	quick_row.add_theme_constant_override("separation", 4)
 	action_stack.add_child(quick_row)
 	var action_buttons := [
-		{"label": "G  РЫБАЛКА", "callback": _start_fishing, "color": Color("#426b72")},
-		{"label": "C  ГОТОВИТЬ", "callback": _cook_meal, "color": Color("#8c6840")},
-		{"label": "Q  НАГРАДЫ", "callback": _claim_quests, "color": Color("#80633d")},
-		{"label": "V  СЪЕСТЬ", "callback": _eat_meal, "color": Color("#527448")},
-		{"label": "I  РЮКЗАК", "callback": _open_inventory, "color": Color("#425a62")},
-		{"label": "J  ЖУРНАЛ", "callback": _open_journal, "color": Color("#6b5147")},
-		{"label": "Ⅱ  ПАУЗА", "callback": _toggle_pause, "color": Color("#6b5147")}
+		{"label": "КРАФТ", "callback": _open_craft_menu, "color": Color("#80633d")},
+		{"label": "РЮКЗАК", "callback": _open_inventory, "color": Color("#425a62")},
+		{"label": "ЖУРНАЛ", "callback": _open_journal, "color": Color("#6b5147")},
+		{"label": "ПАУЗА", "callback": _toggle_pause, "color": Color("#6b5147")}
 	]
 	for item in action_buttons:
 		var action_button := Button.new()
 		action_button.text = String(item.label)
-		action_button.custom_minimum_size = Vector2(0, 34)
+		action_button.custom_minimum_size = Vector2(0, 28)
 		action_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		action_button.add_theme_font_size_override("font_size", 9)
+		action_button.theme = ui_theme
+		action_button.add_theme_font_size_override("font_size", 8)
 		action_button.add_theme_stylebox_override("normal", _button_style(item.color))
 		action_button.pressed.connect(item.callback)
 		quick_row.add_child(action_button)
 
 	var farm_row := HBoxContainer.new()
-	farm_row.add_theme_constant_override("separation", 5)
+	farm_row.add_theme_constant_override("separation", 4)
 	action_stack.add_child(farm_row)
-	for seed_info in [{"id": "turnip", "label": "1  РЕПА"}, {"id": "carrot", "label": "2  МОРКОВЬ"}, {"id": "moonberry", "label": "3  ЛУННАЯ"}]:
+	for seed_info in [{"id": "turnip", "label": "1 · РЕПА"}, {"id": "carrot", "label": "2 · МОРКОВЬ"}, {"id": "moonberry", "label": "3 · ЛУННАЯ"}]:
 		var seed_button := Button.new()
 		seed_button.text = String(seed_info.label)
-		seed_button.custom_minimum_size = Vector2(0, 30)
+		seed_button.custom_minimum_size = Vector2(0, 24)
 		seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		seed_button.add_theme_font_size_override("font_size", 9)
+		seed_button.theme = ui_theme
+		seed_button.add_theme_font_size_override("font_size", 7)
 		seed_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
 		seed_button.pressed.connect(_select_seed.bind(String(seed_info.id)))
 		farm_row.add_child(seed_button)
-	var buy_seed_button := Button.new()
-	buy_seed_button.text = "T  СЕМЕНА"
-	buy_seed_button.custom_minimum_size = Vector2(0, 30)
-	buy_seed_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buy_seed_button.add_theme_font_size_override("font_size", 9)
-	buy_seed_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	buy_seed_button.pressed.connect(_buy_selected_seed)
-	farm_row.add_child(buy_seed_button)
-	var sell_crop_button := Button.new()
-	sell_crop_button.text = "ПРОДАТЬ"
-	sell_crop_button.custom_minimum_size = Vector2(0, 30)
-	sell_crop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sell_crop_button.add_theme_font_size_override("font_size", 9)
-	sell_crop_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	sell_crop_button.pressed.connect(_sell_crops)
-	farm_row.add_child(sell_crop_button)
-	var give_gift_button := Button.new()
-	give_gift_button.text = "H  ПОДАРОК"
-	give_gift_button.custom_minimum_size = Vector2(0, 30)
-	give_gift_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	give_gift_button.add_theme_font_size_override("font_size", 9)
-	give_gift_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
-	give_gift_button.pressed.connect(_give_villager_gift)
-	farm_row.add_child(give_gift_button)
+	var reward_button := Button.new()
+	reward_button.text = "НАГРАДЫ"
+	reward_button.custom_minimum_size = Vector2(0, 24)
+	reward_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	reward_button.theme = ui_theme
+	reward_button.add_theme_font_size_override("font_size", 7)
+	reward_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	reward_button.pressed.connect(_claim_quests)
+	farm_row.add_child(reward_button)
 
 	credits_button.custom_minimum_size = Vector2(0, 26)
 	credits_button.add_theme_font_size_override("font_size", 9)
@@ -263,14 +256,99 @@ func _build_hud() -> void:
 	virtual_controls = ControlsScript.new()
 	virtual_controls.name = "VirtualControls"
 	layer.add_child(virtual_controls)
-	var mini_map := MiniMapScript.new()
+	_setup_context_menu(layer)
+	mini_map = MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
+func _setup_context_menu(layer: CanvasLayer) -> void:
+	context_menu = PopupMenu.new()
+	context_menu.name = "ContextActions"
+	context_menu.theme = ui_theme
+	context_menu.id_pressed.connect(_on_context_action_selected)
+	layer.add_child(context_menu)
+
+func _open_context_menu(mode: String) -> void:
+	if context_menu == null:
+		return
+	context_menu_mode = mode
+	context_menu.clear()
+	match mode:
+		"campfire":
+			context_menu.add_item("Отдохнуть", 1)
+			context_menu.add_item("Приготовить рыбное рагу", 2)
+			context_menu.add_item("Съесть рагу", 3)
+			context_menu.add_item("Спать до утра", 4)
+		"trader":
+			context_menu.add_item("Купить выбранные семена", 1)
+			context_menu.add_item("Продать товары и урожай", 2)
+		"villager":
+			context_menu.add_item("Поговорить", 1)
+			context_menu.add_item("Подарить предмет", 2)
+		"craft":
+			context_menu.add_item("Построить костёр · 5 дерева / 3 камня", 1)
+			context_menu.add_item("Улучшить меч · 8 дерева / 6 камня", 2)
+	var mouse_position := get_viewport().get_mouse_position()
+	context_menu.position = Vector2i(mouse_position.round())
+	context_menu.popup()
+
+func _on_context_action_selected(action_id: int) -> void:
+	match context_menu_mode:
+		"campfire":
+			match action_id:
+				1: _rest_at_campfire()
+				2: _cook_meal()
+				3: _eat_meal()
+				4: _sleep_at_campfire()
+		"trader":
+			match action_id:
+				1: _buy_selected_seed()
+				2: _sell_all_goods()
+		"villager":
+			match action_id:
+				1: _talk_to_villager()
+				2: _give_villager_gift()
+		"craft":
+			match action_id:
+				1: build_campfire()
+				2: upgrade_weapon()
+	context_menu_mode = ""
+
+func _open_craft_menu() -> void:
+	_open_context_menu("craft")
+
+func _rest_at_campfire() -> void:
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 92.0:
+			player.heal(30)
+			player.stamina = player.MAX_STAMINA
+			player.stamina_changed.emit(player.stamina)
+			_show_toast("У костра ты восстановил силы")
+			_save_game()
+			return
+	_show_toast("Подойди к костру, чтобы отдохнуть")
+
+func _sell_all_goods() -> void:
+	var berry_income := berries * 4
+	var fish_income := fish * 6
+	var crop_income: int = farm.sell_all()
+	var income := berry_income + fish_income + crop_income
+	if income <= 0:
+		_show_toast("Пока нечего продавать")
+		return
+	berries = 0
+	fish = 0
+	coins += income
+	_play_sfx("handleCoins.ogg")
+	_show_toast("Товары проданы: +%d монет" % income)
+	_update_hud()
+	_save_game()
+
 func _create_villagers() -> void:
 	var definitions: Array[Dictionary] = [
 		{"id": "Mira", "display": "МИРА · ТРАВНИЦА", "position": Vector2(1510, 1370), "color": Color("#a5d19b"), "dialogue": "Лесные травы лечат тело, а забота лечит сердце."},
 		{"id": "Bruno", "display": "БРУНО · КУЗНЕЦ", "position": Vector2(700, 1235), "color": Color("#a8b7ce"), "dialogue": "Принеси редкий кристалл — покажу, как закалять клинок."},
-		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."}
+		{"id": "Luna", "display": "ЛУНА · ФЕРМЕР", "position": Vector2(1760, 900), "color": Color("#e6a8bb"), "dialogue": "Хороший урожай начинается с терпения и доброй земли."},
+		{"id": "Ellie", "display": "ЭЛЛИ · ПЕКАРЬ", "position": Vector2(1160, 1190), "color": Color("#d9a36f"), "dialogue": "Пахнет хлебом? Значит, день удался. Заглядывай в пекарню!"}
 	]
 	for definition in definitions:
 		var villager_sprite := AnimatedSprite2D.new()
@@ -466,10 +544,11 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_panel.anchor_right = 0.5
 	pause_panel.anchor_top = 0.5
 	pause_panel.anchor_bottom = 0.5
-	pause_panel.offset_left = -160
-	pause_panel.offset_right = 160
-	pause_panel.offset_top = -140
-	pause_panel.offset_bottom = 140
+	pause_panel.offset_left = -135
+	pause_panel.offset_right = 135
+	pause_panel.offset_top = -112
+	pause_panel.offset_bottom = 112
+	pause_panel.theme = ui_theme
 	pause_panel.add_theme_stylebox_override("panel", _panel_style())
 	pause_panel.visible = false
 	layer.add_child(pause_panel)
@@ -519,24 +598,29 @@ func _save_from_pause() -> void:
 func _exit_game() -> void:
 	get_tree().paused = false
 	get_tree().quit()
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#18372fe8")
-	style.border_color = Color("#d9c18c")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(7)
-	style.content_margin_left = 10
-	style.content_margin_right = 10
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
+func _panel_style() -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = load("res://assets/ui/panel_9slice.svg") as Texture2D
+	style.texture_margin_left = 8.0
+	style.texture_margin_top = 8.0
+	style.texture_margin_right = 8.0
+	style.texture_margin_bottom = 8.0
+	style.content_margin_left = 10.0
+	style.content_margin_top = 8.0
+	style.content_margin_right = 10.0
+	style.content_margin_bottom = 8.0
 	return style
-func _button_style(color: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.border_color = Color("#e3c88e")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
+
+func _button_style(color: Color) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = load("res://assets/ui/button_9slice.svg") as Texture2D
+	style.modulate_color = color
+	style.texture_margin_left = 8.0
+	style.texture_margin_top = 8.0
+	style.texture_margin_right = 8.0
+	style.texture_margin_bottom = 8.0
 	return style
+
 func _process(delta: float) -> void:
 	toast_time = maxf(0.0, toast_time - delta)
 	if toast_time == 0.0:
@@ -561,57 +645,39 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		player.face_towards(get_global_mouse_position())
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			player.do_attack()
-			return
-		if event.button_index == MOUSE_BUTTON_RIGHT:
-			player.gather()
+		if event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT:
 			return
 	if event is InputEventJoypadButton and event.pressed:
 		if event.button_index == JOY_BUTTON_START:
 			_toggle_pause()
-			return
-		if event.button_index == JOY_BUTTON_Y:
-			_claim_quests()
 			return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.physical_keycode:
 		KEY_ESCAPE:
 			_toggle_pause()
-		KEY_B:
-			build_campfire()
-		KEY_U:
-			upgrade_weapon()
-		KEY_Q:
-			_claim_quests()
 		KEY_1:
 			_select_seed("turnip")
 		KEY_2:
 			_select_seed("carrot")
 		KEY_3:
 			_select_seed("moonberry")
-		KEY_T:
-			_buy_selected_seed()
-		KEY_N:
-			_sleep_at_campfire()
-		KEY_F11:
-			_toggle_fullscreen()
-		KEY_G:
-			_start_fishing()
 		KEY_I:
 			_open_inventory()
 		KEY_J:
 			_open_journal()
-		KEY_H:
-			_give_villager_gift()
-		KEY_C:
-			_cook_meal()
-		KEY_V:
-			_eat_meal()
+		KEY_M:
+			_toggle_map()
+		KEY_F11:
+			_toggle_fullscreen()
 		KEY_F3:
 			world.set_collision_debug(not world.show_collision_debug)
 			_show_toast("Отладка коллизий: ВКЛ" if world.show_collision_debug else "Отладка коллизий: ВЫКЛ")
+
+func _toggle_map() -> void:
+	if is_instance_valid(mini_map):
+		mini_map.visible = not mini_map.visible
+
 func _get_nearest_resource_index(max_distance: float = RESOURCE_INTERACTION_RANGE) -> int:
 	var target_index := -1
 	var best_distance := max_distance
@@ -648,9 +714,9 @@ func _update_context_prompt() -> void:
 	elif fishing_state == "waiting":
 		prompt = "ЖДИ ПОКЛЁВКУ  ·  ДВИГАТЬСЯ НЕЛЬЗЯ"
 	elif not _find_nearby_villager().is_empty():
-		prompt = "E / ПКМ  —  ПОГОВОРИТЬ     H  —  ПОДАРИТЬ"
+		prompt = "E / ПКМ  —  ДЕЙСТВИЯ С ЖИТЕЛЕМ"
 	elif trader != null and player.position.distance_to(trader.position) < 92.0:
-		prompt = "E / ПКМ  —  ТОРГОВЕЦ МАРС"
+		prompt = "E / ПКМ  —  ТОРГОВЛЯ И ЗАДАНИЯ"
 	else:
 		for plot in farm.plots:
 			if player.position.distance_to(plot.position) < 46.0:
@@ -659,7 +725,7 @@ func _update_context_prompt() -> void:
 		if prompt.is_empty():
 			for structure in world.structures:
 				if structure.kind == "campfire" and player.position.distance_to(structure.position) < 94.0:
-					prompt = "E / ПКМ  —  ОТДОХНУТЬ У КОСТРА     C  —  ГОТОВИТЬ"
+					prompt = "E / ПКМ  —  ДЕЙСТВИЯ У КОСТРА"
 					break
 		if prompt.is_empty():
 			var target_index := _get_nearest_resource_index()
@@ -668,7 +734,7 @@ func _update_context_prompt() -> void:
 				var resource: Dictionary = world.resources[target_index]
 				var labels := {"tree": "ДЕРЕВО", "rock": "КАМЕНЬ", "berry": "ЯГОДЫ", "herb": "ТРАВУ", "crystal": "КРИСТАЛЛ"}
 				var kind := String(resource.kind)
-				prompt = "E / ПКМ  —  СОБРАТЬ %s  ·  %d ВЫНОСЛИВОСТИ" % [
+				prompt = "E / ПКМ  —  СОБРАТЬ %s  ·  %d ЭНЕРГИИ" % [
 					String(labels.get(kind, "РЕСУРС")),
 					int(_resource_stamina_cost(kind))
 				]
@@ -760,12 +826,8 @@ func _on_gather_requested() -> void:
 		_save_game()
 		return
 	for structure in world.structures:
-		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
-			player.heal(30)
-			player.stamina = player.MAX_STAMINA
-			player.stamina_changed.emit(player.stamina)
-			_show_toast("У костра ты восстановил силы")
-			_save_game()
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 72.0:
+			_open_context_menu("campfire")
 			return
 	if trader != null and player.position.distance_to(trader.position) < 76.0:
 		if story_stage == 0:
@@ -789,21 +851,13 @@ func _on_gather_requested() -> void:
 			_update_hud()
 			_save_game()
 			return
-		if berries > 0 or fish > 0 or farm.get_total_harvest() > 0:
-			var berry_income := berries * 4
-			var fish_income := fish * 6
-			var crop_income: int = farm.sell_all()
-			berries = 0
-			fish = 0
-			coins += berry_income + fish_income + crop_income
-			_show_toast("Марс купил товары: +%d монет" % (berry_income + fish_income + crop_income))
-			_play_sfx("handleCoins.ogg")
-			_update_hud()
-			_save_game()
-		else:
-			_show_toast("Марс: ягоды и урожай покупаю. Лесной страж ждёт на востоке!")
+		_open_context_menu("trader")
 		return
-	if _talk_to_villager():
+	if not _find_nearby_villager().is_empty():
+		_open_context_menu("villager")
+		return
+	if not player.in_dungeon and player.position.distance_to(LAKE_FISHING_CENTER) <= LAKE_FISHING_RADIUS:
+		_start_fishing()
 		return
 	var target_index := _get_nearest_resource_index()
 	if target_index < 0:
@@ -933,7 +987,7 @@ func _cook_meal() -> void:
 			berries -= 1
 			meals += 1
 			_play_sfx("chop.ogg")
-			_show_toast("Приготовлено рыбное рагу! Нажми V, чтобы съесть")
+			_show_toast("Приготовлено рыбное рагу! Съесть можно в меню костра")
 			_update_hud()
 			_save_game()
 			return
