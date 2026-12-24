@@ -24,6 +24,7 @@ var animation_time := 0.0
 var biome_regions: Array[Dictionary] = []
 var show_collision_debug := false
 var highlighted_resource_index := -1
+var buildings: Array[Dictionary] = []
 var exterior_doors: Array[Dictionary] = []
 var built_collision_bodies: Array[StaticBody2D] = []
 var built_collision_rects: Array[Rect2] = []
@@ -550,6 +551,8 @@ func _draw() -> void:
 	_draw_exterior_doors()
 	for structure in structures:
 		_draw_structure(structure)
+	for building in buildings:
+		_draw_building_door(building)
 	for resource_index in range(resources.size()):
 		var node: Dictionary = resources[resource_index]
 		if node.alive:
@@ -628,6 +631,21 @@ func _draw_portal(p: Vector2) -> void:
 	draw_arc(p, 30, 0.0, TAU, 48, Color("#a88be8"), 4.0)
 	if original_atlas != null:
 		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(24, 30), Vector2(48, 48)), Rect2(64, 192, 64, 64))
+func _draw_building_door(building: Dictionary) -> void:
+	var p: Vector2 = building.get("position", Vector2.ZERO)
+	var accent := Color(String(building.get("color", "#D7A45C")))
+	var name := String(building.get("name", "ДОМ"))
+	var abbreviation := name.substr(0, mini(2, name.length())).to_upper()
+	draw_circle(p + Vector2(0, 10), 19, Color(0.08, 0.13, 0.11, 0.30))
+	draw_rect(Rect2(p.x - 15, p.y - 29, 30, 42), Color("#26352F"))
+	draw_rect(Rect2(p.x - 11, p.y - 25, 22, 38), Color("#A77C50"))
+	draw_rect(Rect2(p.x - 8, p.y - 20, 16, 33), Color("#704F37"))
+	draw_rect(Rect2(p.x - 5, p.y - 15, 10, 4), accent)
+	draw_circle(p + Vector2(5, 0), 2, Color("#F0D17D"))
+	draw_rect(Rect2(p.x - 18, p.y - 34, 36, 5), Color("#26352F"))
+	draw_rect(Rect2(p.x - 16, p.y - 33, 32, 3), accent)
+	draw_string(ThemeDB.fallback_font, p + Vector2(-6, -38), abbreviation, HORIZONTAL_ALIGNMENT_CENTER, 14, 8, Color("#F5E7C8"))
+
 func _draw_structure(structure: Dictionary) -> void:
 	var kind := String(structure.get("kind", ""))
 	var p: Vector2 = structure.get("position", Vector2.ZERO)
