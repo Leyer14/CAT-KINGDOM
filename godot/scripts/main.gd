@@ -699,8 +699,7 @@ func _craft_recipe(recipe_id: String) -> void:
 	match output_type:
 		"structure":
 			var structure_kind := String(output.get("kind", ""))
-			world.structures.append({"kind": structure_kind, "position": place_position})
-			world.queue_redraw()
+			world.add_built_structure(structure_kind, place_position)
 			_show_toast("Создано: %s" % String(recipe.get("name", structure_kind)))
 		"meal":
 			meals += maxi(1, int(output.get("amount", 1)))
@@ -1670,6 +1669,7 @@ func _load_game() -> void:
 			if entry is Dictionary:
 				target.append(entry)
 	world.ensure_starting_resources()
+	world.rebuild_structure_collisions()
 	var farm_data: Variant = cfg.get_value("farm", "state", {})
 	if farm_data is Dictionary:
 		farm.load_save_data(farm_data)
