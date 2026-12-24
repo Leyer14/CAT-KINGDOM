@@ -18,6 +18,28 @@ func _run_tests() -> void:
 	var game := packed.instantiate()
 	root.add_child(game)
 	await process_frame
+	if not _expect(game.appearance_options.get("coats", []).size() == 12, "character creator provides twelve coat colours"):
+		return
+	if not _expect(game.appearance_options.get("patterns", []).size() == 6, "character creator provides six coat patterns"):
+		return
+	if not _expect(game.appearance_options.get("features", []).size() == 4, "character creator provides four ear and tail presets"):
+		return
+	if not _expect(game.appearance_options.get("outfits", []).size() == 8, "character creator provides eight outfit sets"):
+		return
+	if not _expect(game.appearance_options.get("eyes", []).size() == 6, "character creator provides six eye colours"):
+		return
+	if not _expect(game.character_creator_panel != null and game.character_creator_panel.visible, "first launch opens the cat character creator"):
+		return
+	game._cycle_appearance("coat", 1)
+	if not _expect(game.character_appearance.coat != "ginger" and game.player.hero_sprite.material is ShaderMaterial, "coat selection updates the in-world character material"):
+		return
+	game._cycle_appearance("pattern", 1)
+	game._cycle_appearance("features", 1)
+	game._cycle_appearance("outfit", 1)
+	game._cycle_appearance("eyes", 1)
+	game._complete_character_creation()
+	if not _expect(not game.character_creator_panel.visible, "character creator confirms and closes"):
+		return
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
 	if not _expect(game._get_nearest_resource_index() >= 0, "starter village has harvestable resources within interaction range"):
@@ -294,6 +316,8 @@ func _run_tests() -> void:
 	game._claim_quests()
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "hunt, gathering and rare collection quests can be claimed"):
 		return
+	game.character_appearance = {"coat": "blue", "pattern": "siamese", "features": "tall_bushy", "outfit": "royal", "eyes": "ice"}
+	game._apply_character_appearance()
 	game.wood = 17
 	game.farm.seeds.turnip = 7
 	game.fish = 2
@@ -309,6 +333,8 @@ func _run_tests() -> void:
 	game.relationships["Mira"] = 0
 	game.gifts_today.clear()
 	game.weapon_level = 1
+	game.character_appearance = {"coat": "ginger", "pattern": "tabby", "features": "classic_long", "outfit": "traveler", "eyes": "amber"}
+	game._apply_character_appearance()
 	game.world.structures.clear()
 	game.hunt_claimed = false
 	game.gather_claimed = false
@@ -320,6 +346,8 @@ func _run_tests() -> void:
 	if not _expect(game.wood == 17, "inventory persists across save/load"):
 		return
 	if not _expect(game.farm.seeds.turnip == 7, "farm seed inventory persists across save/load"):
+		return
+	if not _expect(game.character_appearance.coat == "blue" and game.character_appearance.pattern == "siamese" and game.character_appearance.features == "tall_bushy" and game.character_appearance.outfit == "royal" and game.character_appearance.eyes == "ice", "custom cat appearance persists across save/load"):
 		return
 	if not _expect(game.fish == 2 and game.meals == 1, "fish and cooked meal inventory persist across save/load"):
 		return
