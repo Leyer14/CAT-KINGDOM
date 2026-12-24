@@ -47,11 +47,12 @@ Actions are contextual: talk/give gifts at a villager, trade at Mars, rest/cook/
 - Context menus for craft, traders, villagers and campfires.
 - Fifth named resident including trader Mars (four villagers plus one trader).
 - First-run character creator: 12 coat colours, 6 patterns, 4 ear/tail silhouettes, 8 outfit palettes, 6 eye colours. Appearance persists in save data and can be reopened from pause.
+- Three versioned save slots with migration from the earlier single-file Windows save.
 - Shift sprint and logical pixel viewport.
 
 ## Development status
 
-This is still an active prototype-to-vertical-slice conversion, not a finished release candidate. Current known gaps: character creator and persisted appearance options, unique NPC schedules, enterable homes and interiors, a fully authored village map, data-driven item/recipe/quest content, expanded crop/building sets, two-floor mine, weather and ambient systems, RU/EN localization, multi-slot versioned saves, full options/rebinding, and a 20–40 minute guided loop. The staged plan is in `docs/ROADMAP_P0.md`.
+This is still an active prototype-to-vertical-slice conversion, not a finished release candidate. Current known gaps: unique NPC schedules, enterable homes and interiors, a fully authored village map, data-driven item/recipe/quest content, expanded crop/building sets, two-floor mine, weather and ambient systems, RU/EN localization, full options/rebinding, and a 20–40 minute guided loop. The staged plan is in `docs/ROADMAP_P0.md`.
 
 ## Validation
 
