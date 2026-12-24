@@ -33,6 +33,8 @@ Actions are contextual: talk/give gifts at a villager, trade at Mars, rest/cook/
 - Four resident NPCs use JSON-defined home/work/social destinations; rain sends them home.
 - Sunny, cloudy and rainy weather is rolled by day; rain has a pixel overlay and waters crop plots automatically.
 - Four data-driven side quests plus the main story; crop harvest progress persists even after selling the produce.
+- Fifteen JSON-driven crafting/cooking recipes; grid-snapped decorative/functional buildables validate placement and rebuild their collision bodies on load.
+- Connected two-floor mine with a second tilemap area, ore deposits, an ore guardian miniboss, return portals and a persistent reward chest.
 - Fishing with timed bite/reel loop; campfire cooking and restorative meal.
 - Campfire building, rest/sleep and weapon upgrade.
 - Four named villagers plus trader Mars, dialogue, gifts and friendship progression.
