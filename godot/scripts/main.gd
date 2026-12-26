@@ -489,6 +489,8 @@ func _update_clock() -> void:
 	elif hour >= 18:
 		tint = Color("#e9b18a")
 	world.modulate = Color.WHITE if player.in_dungeon else tint
+	if world.wildwood != null:
+		world.wildwood.set_night(1.0 if hour >= 20 or hour < 5 else 0.55 if hour >= 18 else 0.0)
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
 	combat.attack(weapon_profile())
@@ -724,8 +726,10 @@ func _update_enemies(delta: float) -> void:
 			continue
 		world.creatures.prepare(enemy)
 		var dungeon_enemy: bool = enemy.get("ruins", false)
-		if dungeon_enemy != player.in_dungeon or (dungeon_enemy and enemy.get("room", -1) != world.ruins.current_room):
+		var sanctuary := not player.in_dungeon and world.is_village_safe(player.position)
+		if sanctuary or dungeon_enemy != player.in_dungeon or (dungeon_enemy and enemy.get("room", -1) != world.ruins.current_room):
 			# Returning to a room must never trigger an unseen, completed swing.
+			# Entering the sanctuary likewise cancels impacts already in flight.
 			enemy.erase("mode")
 			world.creatures.pose(enemy, "idle")
 			enemy.av_cooldown = 0.25
@@ -764,7 +768,8 @@ func _update_enemies(delta: float) -> void:
 
 func music_context() -> String:
 	for enemy in world.enemies:
-		if enemy.alive and enemy.kind == "boss" and enemy.get("ruins", false) == player.in_dungeon:
+		var sanctuary := not player.in_dungeon and world.is_village_safe(player.position)
+		if not sanctuary and enemy.alive and enemy.kind == "boss" and enemy.get("ruins", false) == player.in_dungeon:
 			if (not player.in_dungeon or enemy.get("room", -1) == world.ruins.current_room) and enemy.position.distance_to(player.position) < 340:
 				return "boss"
 	if player.in_dungeon:
@@ -772,7 +777,7 @@ func music_context() -> String:
 	var hour := int(game_minutes / 60.0) % 24
 	if hour >= 20 or hour < 5:
 		return "night"
-	return "village" if Rect2(250, 180, 850, 850).has_point(player.position) else "forest"
+	return "village" if world.is_village_safe(player.position) else "forest"
 
 func _update_music() -> void:
 	if music != null:
@@ -786,7 +791,7 @@ func _apply_audio_settings() -> void:
 		impact_player.stop()
 
 func _damage_player(amount: int, message: String) -> void:
-	if player.invulnerable_timer > 0.0:
+	if player.invulnerable_timer > 0.0 or (not player.in_dungeon and world.is_village_safe(player.position)):
 		return
 	player.take_damage(amount)
 	_show_toast(message)

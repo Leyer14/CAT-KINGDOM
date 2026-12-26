@@ -92,15 +92,23 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.player.stamina < initial_stamina, "gathering spends stamina"):
 		return
+	# This must exercise dodge, not the sanctuary's independent protection.
+	game.player.position = game.world.FOREST_PORTAL - Vector2(100, 0)
 	var stamina_before_dodge: float = game.player.stamina
 	var health_before_dodge: int = game.player.health
 	game.player.do_dodge()
 	if not _expect(game.player.stamina == stamina_before_dodge - 18.0 and game.player.invulnerable_timer > 0.0, "dodge spends stamina and grants brief invulnerability"):
 		return
-	game.world.enemies.append({"position": game.player.position + Vector2(0, 20), "kind": "slime", "hp": 42, "max_hp": 42, "alive": true, "respawn": 0.0})
+	var dodged_enemy := {"position": game.player.position + Vector2(0, 20), "kind": "slime", "hp": 42, "max_hp": 42, "alive": true, "respawn": 0.0}
+	game.world.enemies.append(dodged_enemy)
+	game.world.creatures.prepare(dodged_enemy)
+	game.world.creatures.pose(dodged_enemy, "attack")
+	dodged_enemy.av_aim = Vector2.UP
+	dodged_enemy.av_time = game.world.creatures.hit_time(dodged_enemy)
 	game._update_enemies(0.1)
-	if not _expect(game.player.health == health_before_dodge, "dodge prevents contact damage"):
+	if not _expect(game.player.health == health_before_dodge and dodged_enemy.av_hit_done, "dodge prevents an actual impact outside the sanctuary"):
 		return
+	game.world.enemies.erase(dodged_enemy)
 	game.player.dodge_timer = 0.0
 	game.player.invulnerable_timer = 0.0
 	game.player.dodge_cooldown = 0.0

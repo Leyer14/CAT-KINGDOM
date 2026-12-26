@@ -44,6 +44,10 @@ The integrated starting world comes from `feat/wildwood-art` at `d15f314`. Edit 
 
 `godot --path godot --audio-driver Dummy --fixed-fps 60 --script res://tools/world_walkthrough.gd -- /absolute/proof/directory` starts at the normal spawn and uses mapped WASD/E key events to visit 14 destinations, speak to the trader, cross both biomes, return through the village and enter/leave the ruins. It records genuine rendered frames when given an output directory (use a GL display, or `xvfb-run -a` on Linux). Enemies are disabled in this navigation-only run; combat is covered separately by the smoke, arsenal, AV and ruins suites. Without an output directory it can also run headlessly. No location is reached by teleporting in this walkthrough.
 
+### Kingdom Trails integration
+
+`feat/kingdom-trails` combines inventory/campaign `9fb3a10` with starting-world `31a6bb0`. The normal clock now drives Wildwood's authored lamps and fireflies. Sanctuary entry cancels pending enemy impacts as well as pursuit; the central damage guard protects only outdoor sanctuary positions. Daytime village music uses that same boundary and nearby bosses cannot hijack sanctuary music. Boss priority, telegraphed damage, dodge and dungeon hazards remain active outside it. `tests/trails_integration_test.gd` verifies the boundary crossing, fresh attacks after leaving safety, full lighting cycle and boss/music priority. The smoke dodge fixture explicitly lands an impact outside the sanctuary, avoiding a false pass from village protection.
+
 
 ## Ancient Ruins (original pixel art)
 
