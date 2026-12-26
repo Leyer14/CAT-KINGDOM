@@ -1,6 +1,6 @@
 extends CanvasLayer
 ## First-launch and return menu. Gameplay remains paused until a choice is made.
-var game: Node
+var game
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
