@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "checks": "PCM lengths, metadata, MIDI, levels, DC, silence, cyclic joins, stereo, Vorbis error, SHA256",
+  "limitations": [
+    "No perceptual listening test is performed by this script.",
+    "No Windows device or in-game music routing test."
+  ],
+  "tracks": [
+    {
+      "id": "forest",
+      "frames": 3024000,
+      "midi_notes": 599,
+      "lufs": -18.97,
+      "true_peak_dbtp": -8.19,
+      "loudness_range_lu": 1.4,
+      "ogg_snr_db": 34.15,
+      "metrics": {
+        "master": {
+          "peak_dbfs": -8.336,
+          "seam_step_dbfs": -53.162,
+          "derivative_p99_dbfs": -34.419,
+          "quietest_100ms_dbfs": -29.56,
+          "stereo_side_mid_ratio": 0.2017
+        },
+        "ogg": {
+          "peak_dbfs": -8.19,
+          "seam_step_dbfs": -52.08,
+          "derivative_p99_dbfs": -34.383,
+          "quietest_100ms_dbfs": -29.539,
+          "stereo_side_mid_ratio": 0.2022
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "village",
+      "frames": 3386880,
+      "midi_notes": 1093,
+      "lufs": -18.97,
+      "true_peak_dbtp": -7.23,
+      "loudness_range_lu": 2.1,
+      "ogg_snr_db": 32.85,
+      "metrics": {
+        "master": {
+          "peak_dbfs": -7.399,
+          "seam_step_dbfs": -53.284,
+          "derivative_p99_dbfs": -32.96,
+          "quietest_100ms_dbfs": -28.469,
+          "stereo_side_mid_ratio": 0.1971
+        },
+        "ogg": {
+          "peak_dbfs": -7.231,
+          "seam_step_dbfs": -52.329,
+          "derivative_p99_dbfs": -32.944,
+          "quietest_100ms_dbfs": -28.421,
+          "stereo_side_mid_ratio": 0.1978
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ruins",
+      "frames": 4704000,
+      "midi_notes": 432,
+      "lufs": -18.97,
+      "true_peak_dbtp": -7.13,
+      "loudness_range_lu": 2.0,
+      "ogg_snr_db": 31.37,
+      "metrics": {
+        "master": {
+          "peak_dbfs": -7.185,
+          "seam_step_dbfs": -52.924,
+          "derivative_p99_dbfs": -34.064,
+          "quietest_100ms_dbfs": -28.014,
+          "stereo_side_mid_ratio": 0.257
+        },
+        "ogg": {
+          "peak_dbfs": -7.129,
+          "seam_step_dbfs": -44.615,
+          "derivative_p99_dbfs": -34.022,
+          "quietest_100ms_dbfs": -28.023,
+          "stereo_side_mid_ratio": 0.2581
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "boss",
+      "frames": 2352000,
+      "midi_notes": 1534,
+      "lufs": -18.99,
+      "true_peak_dbtp": -7.97,
+      "loudness_range_lu": 0.8,
+      "ogg_snr_db": 29.55,
+      "metrics": {
+        "master": {
+          "peak_dbfs": -8.055,
+          "seam_step_dbfs": -57.64,
+          "derivative_p99_dbfs": -30.893,
+          "quietest_100ms_dbfs": -26.467,
+          "stereo_side_mid_ratio": 0.2179
+        },
+        "ogg": {
+          "peak_dbfs": -7.971,
+          "seam_step_dbfs": -57.165,
+          "derivative_p99_dbfs": -31.097,
+          "quietest_100ms_dbfs": -26.501,
+          "stereo_side_mid_ratio": 0.2193
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "night",
+      "frames": 3848727,
+      "midi_notes": 385,
+      "lufs": -18.97,
+      "true_peak_dbtp": -7.7,
+      "loudness_range_lu": 3.6,
+      "ogg_snr_db": 33.2,
+      "metrics": {
+        "master": {
+          "peak_dbfs": -7.748,
+          "seam_step_dbfs": -45.855,
+          "derivative_p99_dbfs": -30.335,
+          "quietest_100ms_dbfs": -27.416,
+          "stereo_side_mid_ratio": 0.2866
+        },
+        "ogg": {
+          "peak_dbfs": -7.702,
+          "seam_step_dbfs": -40.692,
+          "derivative_p99_dbfs": -30.304,
+          "quietest_100ms_dbfs": -27.392,
+          "stereo_side_mid_ratio": 0.2874
+        }
+      },
+      "status": "PASS"
+    }
+  ]
+}

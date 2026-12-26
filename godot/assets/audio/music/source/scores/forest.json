@@ -1,0 +1,4804 @@
+{
+  "id": "forest",
+  "title": "Тропы под листвой",
+  "bpm": 84,
+  "beats_per_bar": 3,
+  "time_signature": "6/8",
+  "bars": 32,
+  "key": "A minor / dorian colour",
+  "sample_rate": 44100,
+  "events": [
+    {
+      "voice": "strings",
+      "beat": 0.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 0.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 0.07,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 0.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 0.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 0.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 1.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 1.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 2.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 2.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 0,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 1.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 0.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 1.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 2.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 3.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 3.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 3.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 3.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 3.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 3.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 4.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 4.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 5.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 5.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 3,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 4.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 3.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 4.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 5.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 6.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 6.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 6.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 6.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 6.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 6.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 7.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 7.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 8.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 8.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 6,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 7.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 6.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 6.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 7.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 7.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 8.018,
+      "duration": 0.43,
+      "pitch": 86,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 8.518,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 9.0,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 9.035,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 9.07,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 9.105,
+      "duration": 2.96,
+      "pitch": 66,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 9.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 9.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 10.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 10.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 11.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 11.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 9,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 10.5,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 9.018,
+      "duration": 0.9,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 9.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 10.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 10.518,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 11.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 12.0,
+      "duration": 2.96,
+      "pitch": 48,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 12.035,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 12.07,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 12.105,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 12.0,
+      "duration": 0.62,
+      "pitch": 60,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 12.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 13.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 13.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 14.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 14.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 12,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 13.5,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 12.018,
+      "duration": 0.9,
+      "pitch": 77,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 12.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 13.018,
+      "duration": 0.43,
+      "pitch": 84,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 13.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 14.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 14.518,
+      "duration": 0.43,
+      "pitch": 77,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 15.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 15.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 15.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 15.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 15.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 15.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 16.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 16.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 17.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 17.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 15,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 16.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 15.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 15.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 16.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 16.518,
+      "duration": 0.9,
+      "pitch": 72,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 17.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 18.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 18.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 18.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 18.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 18.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 18.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 19.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 19.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 20.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 20.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 18,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 19.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 18.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 18.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 19.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 19.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 20.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 20.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 21.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 21.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 21.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 21.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 21.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 21.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 22.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 22.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 23.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 23.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 21,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 22.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 21.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 21.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 22.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 22.518,
+      "duration": 0.9,
+      "pitch": 69,
+      "gain": 0.1148,
+      "pan": 0.13
+    },
+    {
+      "voice": "strings",
+      "beat": 24.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 24.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 24.07,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 24.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 24.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 24.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 25.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 25.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 26.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 26.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 24,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 25.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 24.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 24.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 25.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 25.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 26.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 26.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 25.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 27.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 27.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 27.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 27.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 27.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 27.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 28.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 28.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 29.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 29.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 27,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 28.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 27.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 27.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 28.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 28.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 29.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 27.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 28.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 29.5,
+      "duration": 0.65,
+      "pitch": 86,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 28.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 30.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 30.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 30.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 30.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 30.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 30.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 31.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 31.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 32.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 32.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 30,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 31.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 30.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 30.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 31.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 31.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 32.018,
+      "duration": 0.43,
+      "pitch": 86,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 32.518,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 31.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 33.0,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 33.035,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 33.07,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 33.105,
+      "duration": 2.96,
+      "pitch": 66,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 33.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 33.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 34.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 34.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 35.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 35.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 33,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 34.5,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 33.018,
+      "duration": 0.9,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 33.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 34.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 34.518,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 35.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 33.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 34.5,
+      "duration": 0.65,
+      "pitch": 84,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 35.5,
+      "duration": 0.65,
+      "pitch": 88,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 34.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 36.0,
+      "duration": 2.96,
+      "pitch": 48,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 36.035,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 36.07,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 36.105,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 36.0,
+      "duration": 0.62,
+      "pitch": 60,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 36.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 37.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 37.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 38.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 38.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 36,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 37.5,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 36.018,
+      "duration": 0.9,
+      "pitch": 77,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 36.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 37.018,
+      "duration": 0.43,
+      "pitch": 84,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 37.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 38.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 38.518,
+      "duration": 0.43,
+      "pitch": 77,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 37.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 39.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 39.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 39.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 39.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 39.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 39.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 40.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 40.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 41.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 41.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 39,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 40.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 39.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 39.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 40.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 40.518,
+      "duration": 0.9,
+      "pitch": 72,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 41.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 39.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 40.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 41.5,
+      "duration": 0.65,
+      "pitch": 86,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 40.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 42.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 42.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 42.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 42.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 42.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 42.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 43.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 43.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 44.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 44.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 42,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 43.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 42.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 42.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 43.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 43.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 44.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 44.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 43.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 45.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 45.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 45.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 45.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 45.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 45.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 46.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 46.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 47.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 47.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 45,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 46.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 45.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 45.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 46.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 46.518,
+      "duration": 0.9,
+      "pitch": 69,
+      "gain": 0.133,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 45.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 46.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 47.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 46.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 48.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 48.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 48.07,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 48.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 48.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 48.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 49.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 49.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 50.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 50.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 48,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 49.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 48.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 48.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 49.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 49.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 50.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 50.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 49.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 51.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 51.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 51.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 51.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 51.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 51.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 52.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 52.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 53.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 53.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 51,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 52.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 51.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 51.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 52.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 52.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 53.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 51.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 52.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 53.5,
+      "duration": 0.65,
+      "pitch": 86,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 52.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 54.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 54.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 54.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 54.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 54.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 54.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 55.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 55.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 56.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 56.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 54,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 55.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 54.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 54.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 55.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 55.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 56.018,
+      "duration": 0.43,
+      "pitch": 86,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 56.518,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 55.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 57.0,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 57.035,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 57.07,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 57.105,
+      "duration": 2.96,
+      "pitch": 66,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 57.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 57.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 58.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 58.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 59.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 59.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 57,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 58.5,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 57.018,
+      "duration": 0.9,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 57.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 58.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 58.518,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 59.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 57.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 58.5,
+      "duration": 0.65,
+      "pitch": 84,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 59.5,
+      "duration": 0.65,
+      "pitch": 88,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 58.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 60.0,
+      "duration": 2.96,
+      "pitch": 48,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 60.035,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 60.07,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 60.105,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 60.0,
+      "duration": 0.62,
+      "pitch": 60,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 60.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 61.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 61.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 62.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 62.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 60,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 61.5,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 60.018,
+      "duration": 0.9,
+      "pitch": 77,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 60.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 61.018,
+      "duration": 0.43,
+      "pitch": 84,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 61.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 62.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 62.518,
+      "duration": 0.43,
+      "pitch": 77,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 61.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 63.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 63.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 63.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 63.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 63.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 63.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 64.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 64.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 65.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 65.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 63,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 64.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 63.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 63.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 64.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 64.518,
+      "duration": 0.9,
+      "pitch": 72,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 65.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 63.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 64.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 65.5,
+      "duration": 0.65,
+      "pitch": 86,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 64.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 66.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 66.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 66.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 66.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 66.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 66.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 67.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 67.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 68.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 68.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 66,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 67.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 66.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 66.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 67.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 67.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 68.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 68.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 67.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 69.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 69.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 69.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 69.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 69.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 69.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 70.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 70.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 71.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 71.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 69,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 70.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 69.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 69.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 70.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 70.518,
+      "duration": 0.9,
+      "pitch": 69,
+      "gain": 0.14,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 69.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 70.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 71.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "wood",
+      "beat": 70.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 72.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 72.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 72.07,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 72.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 72.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 72.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 73.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 73.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 74.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 74.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 72,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 73.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 72.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 72.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 73.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 73.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 74.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 74.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 73.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 75.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 75.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 75.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 75.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 75.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 75.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 76.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 76.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 77.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 77.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 75,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 76.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 75.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 75.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 76.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 76.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 77.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 76.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 78.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 78.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 78.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 78.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 78.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 78.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 79.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 79.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 80.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 80.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 78,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 79.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 78.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 78.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 79.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 79.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 80.018,
+      "duration": 0.43,
+      "pitch": 86,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 80.518,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 79.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 81.0,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 81.035,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 81.07,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 81.105,
+      "duration": 2.96,
+      "pitch": 66,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 81.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 81.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 82.0,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 82.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 83.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 83.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 81,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 82.5,
+      "duration": 1.35,
+      "pitch": 50,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 81.018,
+      "duration": 0.9,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 81.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 82.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 82.518,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 83.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 82.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 84.0,
+      "duration": 2.96,
+      "pitch": 48,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 84.035,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 84.07,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 84.105,
+      "duration": 2.96,
+      "pitch": 60,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 84.0,
+      "duration": 0.62,
+      "pitch": 60,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 84.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 85.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 85.513,
+      "duration": 0.62,
+      "pitch": 72,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 86.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 86.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 84,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 85.5,
+      "duration": 1.35,
+      "pitch": 41,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 84.018,
+      "duration": 0.9,
+      "pitch": 77,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 84.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 85.018,
+      "duration": 0.43,
+      "pitch": 84,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 85.518,
+      "duration": 0.9,
+      "pitch": 83,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 86.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 86.518,
+      "duration": 0.43,
+      "pitch": 77,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 85.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 87.0,
+      "duration": 2.96,
+      "pitch": 55,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 87.035,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 87.07,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 87.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 87.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 87.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 88.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 88.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 89.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 89.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 87,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 88.5,
+      "duration": 1.35,
+      "pitch": 48,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 87.018,
+      "duration": 0.9,
+      "pitch": 79,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 87.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 88.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 88.518,
+      "duration": 0.9,
+      "pitch": 72,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 89.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 88.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 90.0,
+      "duration": 2.96,
+      "pitch": 50,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 90.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 90.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 90.105,
+      "duration": 2.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 90.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 90.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 91.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 91.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 92.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 92.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 90,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 91.5,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 90.018,
+      "duration": 0.9,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 90.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 91.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 91.518,
+      "duration": 0.9,
+      "pitch": 71,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 92.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 92.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 91.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    },
+    {
+      "voice": "strings",
+      "beat": 93.0,
+      "duration": 2.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 93.035,
+      "duration": 2.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 93.07,
+      "duration": 2.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 93.105,
+      "duration": 2.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 93.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 93.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 94.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 94.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 95.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 95.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "bass",
+      "beat": 93,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 94.5,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "flute",
+      "beat": 93.018,
+      "duration": 0.9,
+      "pitch": 76,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 93.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 94.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "flute",
+      "beat": 94.518,
+      "duration": 0.9,
+      "pitch": 69,
+      "gain": 0.126,
+      "pan": 0.13
+    },
+    {
+      "voice": "wood",
+      "beat": 94.5,
+      "duration": 0.16,
+      "pitch": 76,
+      "gain": 0.036,
+      "pan": -0.35
+    }
+  ]
+}

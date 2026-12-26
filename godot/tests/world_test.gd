@@ -53,7 +53,8 @@ func _run_tests() -> void:
 	DirAccess.remove_absolute(SAVE_PATH)
 	print("CAT KINGDOM: world tests finished, %d failed" % failures)
 	game.queue_free()
-	await process_frame
+	# Let streaming Ogg voices leave the mixer after scene teardown.
+	await create_timer(0.3).timeout
 	quit(1 if failures > 0 else 0)
 
 

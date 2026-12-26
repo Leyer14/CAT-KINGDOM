@@ -1,0 +1,65 @@
+{
+ "name": "boss",
+ "title": "Лесной страж",
+ "image": "boss.png",
+ "cell": [
+  144,
+  128
+ ],
+ "anchor": [
+  66,
+  116
+ ],
+ "scale": 2,
+ "faces": "right",
+ "columns": 10,
+ "body": [
+  -28,
+  -70,
+  58,
+  70
+ ],
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 5,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 10,
+   "fps": 10,
+   "loop": false,
+   "hit_frame": 5,
+   "reach": [
+    0,
+    -34,
+    60,
+    38
+   ]
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 10,
+   "fps": 8,
+   "loop": false
+  }
+ },
+ "shadow": {
+  "row": 5,
+  "column": 0
+ }
+}

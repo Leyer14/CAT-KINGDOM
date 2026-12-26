@@ -1,0 +1,3092 @@
+{
+  "id": "night",
+  "title": "Созвездие усов",
+  "bpm": 66,
+  "beats_per_bar": 3,
+  "time_signature": "6/8",
+  "bars": 32,
+  "key": "F lydian / A minor",
+  "sample_rate": 44100,
+  "events": [
+    {
+      "voice": "choir",
+      "beat": 0.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 0.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 0.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 0.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 0.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 0.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 1.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 2.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 0.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 1.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 3.0,
+      "duration": 3.3,
+      "pitch": 45,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 3.025,
+      "duration": 3.3,
+      "pitch": 52,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 3.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 3.075,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 3.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 3.0,
+      "duration": 1.2,
+      "pitch": 64,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 4.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 5.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 3.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 4.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 6.0,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 6.025,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 6.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 6.075,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 6.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 6.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 7.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 8.0,
+      "duration": 1.2,
+      "pitch": 74,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 6.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 7.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 7.54,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 8.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 9.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 9.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 9.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 9.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 9.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 9.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 10.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 11.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 9.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 10.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 10.54,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 12.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 12.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 12.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 12.075,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 12.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 12.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 13.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 14.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 12.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 13.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 13.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 14.54,
+      "duration": 2.0,
+      "pitch": 91,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 15.0,
+      "duration": 3.3,
+      "pitch": 40,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 15.025,
+      "duration": 3.3,
+      "pitch": 47,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 15.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 15.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 15.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 15.0,
+      "duration": 1.2,
+      "pitch": 59,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 16.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 17.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 15.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 16.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 16.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 18.0,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 18.025,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 18.05,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 18.075,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 18.1,
+      "duration": 3.3,
+      "pitch": 67,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 18.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 19.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 20.0,
+      "duration": 1.2,
+      "pitch": 76,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 18.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 19.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 19.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 20.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 21.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.02706,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 21.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.02706,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 21.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.02706,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 21.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.02706,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 21.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.02706,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 21.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 22.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 23.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.0656,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 21.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 22.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 22.54,
+      "duration": 2.0,
+      "pitch": 74,
+      "gain": 0.08528,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 24.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 24.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 24.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 24.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 24.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 24.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 25.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 26.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 24.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 25.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 25.54,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 26.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 24.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 27.0,
+      "duration": 3.3,
+      "pitch": 45,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 27.025,
+      "duration": 3.3,
+      "pitch": 52,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 27.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 27.075,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 27.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 27.0,
+      "duration": 1.2,
+      "pitch": 64,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 28.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 29.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 27.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 28.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 28.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 27.65,
+      "duration": 1.7,
+      "pitch": 71,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 30.0,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 30.025,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 30.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 30.075,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 30.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 30.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 31.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 32.0,
+      "duration": 1.2,
+      "pitch": 74,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 30.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 31.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 31.54,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 32.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 30.65,
+      "duration": 1.7,
+      "pitch": 67,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 33.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 33.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 33.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 33.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 33.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 33.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 34.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 35.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 33.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 34.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 34.54,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 33.65,
+      "duration": 1.7,
+      "pitch": 74,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 36.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 36.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 36.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 36.075,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 36.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 36.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 37.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 38.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 36.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 37.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 37.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 38.54,
+      "duration": 2.0,
+      "pitch": 91,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 36.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 39.0,
+      "duration": 3.3,
+      "pitch": 40,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 39.025,
+      "duration": 3.3,
+      "pitch": 47,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 39.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 39.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 39.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 39.0,
+      "duration": 1.2,
+      "pitch": 59,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 40.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 41.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 39.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 40.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 40.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 39.65,
+      "duration": 1.7,
+      "pitch": 74,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 42.0,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 42.025,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 42.05,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 42.075,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 42.1,
+      "duration": 3.3,
+      "pitch": 67,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 42.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 43.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 44.0,
+      "duration": 1.2,
+      "pitch": 76,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 42.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 43.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 43.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 44.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 42.65,
+      "duration": 1.7,
+      "pitch": 72,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 45.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.03135,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 45.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.03135,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 45.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.03135,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 45.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.03135,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 45.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.03135,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 45.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 46.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 47.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.076,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 45.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 46.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 46.54,
+      "duration": 2.0,
+      "pitch": 74,
+      "gain": 0.0988,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 45.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 48.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 48.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 48.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 48.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 48.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 48.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 49.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 50.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 48.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 49.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 49.54,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 50.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 48.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 51.0,
+      "duration": 3.3,
+      "pitch": 45,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 51.025,
+      "duration": 3.3,
+      "pitch": 52,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 51.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 51.075,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 51.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 51.0,
+      "duration": 1.2,
+      "pitch": 64,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 52.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 53.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 51.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 52.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 52.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 51.65,
+      "duration": 1.7,
+      "pitch": 71,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "mallet",
+      "beat": 53,
+      "duration": 1.4,
+      "pitch": 76,
+      "gain": 0.052,
+      "pan": 0.48
+    },
+    {
+      "voice": "choir",
+      "beat": 54.0,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 54.025,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 54.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 54.075,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 54.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 54.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 55.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 56.0,
+      "duration": 1.2,
+      "pitch": 74,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 54.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 55.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 55.54,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 56.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 54.65,
+      "duration": 1.7,
+      "pitch": 67,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 57.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 57.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 57.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 57.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 57.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 57.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 58.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 59.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 57.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 58.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 58.54,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 57.65,
+      "duration": 1.7,
+      "pitch": 74,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "mallet",
+      "beat": 59,
+      "duration": 1.4,
+      "pitch": 74,
+      "gain": 0.052,
+      "pan": 0.48
+    },
+    {
+      "voice": "choir",
+      "beat": 60.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 60.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 60.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 60.075,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 60.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 60.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 61.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 62.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 60.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 61.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 61.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 62.54,
+      "duration": 2.0,
+      "pitch": 91,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 60.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 63.0,
+      "duration": 3.3,
+      "pitch": 40,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 63.025,
+      "duration": 3.3,
+      "pitch": 47,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 63.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 63.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 63.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 63.0,
+      "duration": 1.2,
+      "pitch": 59,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 64.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 65.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 63.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 64.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 64.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 63.65,
+      "duration": 1.7,
+      "pitch": 74,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "mallet",
+      "beat": 65,
+      "duration": 1.4,
+      "pitch": 74,
+      "gain": 0.052,
+      "pan": 0.48
+    },
+    {
+      "voice": "choir",
+      "beat": 66.0,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 66.025,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 66.05,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 66.075,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 66.1,
+      "duration": 3.3,
+      "pitch": 67,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 66.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 67.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 68.0,
+      "duration": 1.2,
+      "pitch": 76,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 66.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 67.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 67.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 68.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 66.65,
+      "duration": 1.7,
+      "pitch": 72,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "choir",
+      "beat": 69.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.033,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 69.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.033,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 69.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.033,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 69.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.033,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 69.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.033,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 69.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 70.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 71.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.08,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 69.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 70.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 70.54,
+      "duration": 2.0,
+      "pitch": 74,
+      "gain": 0.104,
+      "pan": 0.3
+    },
+    {
+      "voice": "flute",
+      "beat": 69.65,
+      "duration": 1.7,
+      "pitch": 69,
+      "gain": 0.07,
+      "pan": -0.18
+    },
+    {
+      "voice": "mallet",
+      "beat": 71,
+      "duration": 1.4,
+      "pitch": 74,
+      "gain": 0.052,
+      "pan": 0.48
+    },
+    {
+      "voice": "choir",
+      "beat": 72.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 72.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 72.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 72.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 72.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 72.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 73.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 74.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 72.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 73.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 73.54,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 74.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 75.0,
+      "duration": 3.3,
+      "pitch": 45,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 75.025,
+      "duration": 3.3,
+      "pitch": 52,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 75.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 75.075,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 75.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 75.0,
+      "duration": 1.2,
+      "pitch": 64,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 76.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 77.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 75.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 76.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 76.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 78.0,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 78.025,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 78.05,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 78.075,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 78.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 78.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 79.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 80.0,
+      "duration": 1.2,
+      "pitch": 74,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 78.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 79.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 79.54,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 80.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 81.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 81.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 81.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 81.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 81.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 81.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 82.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 83.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 81.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 82.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 82.54,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 84.0,
+      "duration": 3.3,
+      "pitch": 41,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 84.025,
+      "duration": 3.3,
+      "pitch": 48,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 84.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 84.075,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 84.1,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 84.0,
+      "duration": 1.2,
+      "pitch": 60,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 85.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 86.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 84.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 85.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 85.54,
+      "duration": 2.0,
+      "pitch": 88,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 86.54,
+      "duration": 2.0,
+      "pitch": 91,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 87.0,
+      "duration": 3.3,
+      "pitch": 40,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 87.025,
+      "duration": 3.3,
+      "pitch": 47,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 87.05,
+      "duration": 3.3,
+      "pitch": 55,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 87.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 87.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 87.0,
+      "duration": 1.2,
+      "pitch": 59,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 88.0,
+      "duration": 1.2,
+      "pitch": 67,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 89.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 87.04,
+      "duration": 2.0,
+      "pitch": 86,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 88.04,
+      "duration": 2.0,
+      "pitch": 83,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 88.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 90.0,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 90.025,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 90.05,
+      "duration": 3.3,
+      "pitch": 60,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 90.075,
+      "duration": 3.3,
+      "pitch": 64,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 90.1,
+      "duration": 3.3,
+      "pitch": 67,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 90.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 91.0,
+      "duration": 1.2,
+      "pitch": 72,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 92.0,
+      "duration": 1.2,
+      "pitch": 76,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 90.04,
+      "duration": 2.0,
+      "pitch": 84,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 91.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 91.54,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 92.54,
+      "duration": 2.0,
+      "pitch": 76,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 93.0,
+      "duration": 3.3,
+      "pitch": 43,
+      "gain": 0.0297,
+      "pan": -0.6
+    },
+    {
+      "voice": "choir",
+      "beat": 93.025,
+      "duration": 3.3,
+      "pitch": 50,
+      "gain": 0.0297,
+      "pan": -0.3
+    },
+    {
+      "voice": "choir",
+      "beat": 93.05,
+      "duration": 3.3,
+      "pitch": 57,
+      "gain": 0.0297,
+      "pan": 0.0
+    },
+    {
+      "voice": "choir",
+      "beat": 93.075,
+      "duration": 3.3,
+      "pitch": 59,
+      "gain": 0.0297,
+      "pan": 0.29999999999999993
+    },
+    {
+      "voice": "choir",
+      "beat": 93.1,
+      "duration": 3.3,
+      "pitch": 62,
+      "gain": 0.0297,
+      "pan": 0.6
+    },
+    {
+      "voice": "harp",
+      "beat": 93.0,
+      "duration": 1.2,
+      "pitch": 62,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 94.0,
+      "duration": 1.2,
+      "pitch": 69,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "harp",
+      "beat": 95.0,
+      "duration": 1.2,
+      "pitch": 71,
+      "gain": 0.072,
+      "pan": -0.38
+    },
+    {
+      "voice": "bell",
+      "beat": 93.04,
+      "duration": 2.0,
+      "pitch": 81,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 94.04,
+      "duration": 2.0,
+      "pitch": 79,
+      "gain": 0.0936,
+      "pan": 0.3
+    },
+    {
+      "voice": "bell",
+      "beat": 94.54,
+      "duration": 2.0,
+      "pitch": 74,
+      "gain": 0.0936,
+      "pan": 0.3
+    }
+  ]
+}
