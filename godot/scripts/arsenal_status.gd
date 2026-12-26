@@ -9,7 +9,7 @@ var weapon_label: Label
 var experience: ProgressBar
 
 func _ready() -> void:
-	position = Vector2(14, 432)
+	position = Vector2(250, 54)
 	custom_minimum_size = Vector2(244, 55)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
