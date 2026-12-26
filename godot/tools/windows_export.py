@@ -189,7 +189,8 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
 def gameplay_suites() -> list[str]:
     suites = sorted(path.relative_to(PROJECT).as_posix()
                     for folder in ('tests', 'hero', 'villagers')
-                    for path in (PROJECT / folder).glob('*_test.gd')\n                    if path.name != 'package_test.gd')
+                    for path in (PROJECT / folder).glob('*_test.gd')
+                    if path.name != 'package_test.gd')
     missing = {'tests/smoke_test.gd', 'tests/world_test.gd', 'tests/ruins_test.gd',
                'tests/input_test.gd', 'tests/farm_test.gd',
                'tests/farm_campaign_test.gd', 'tests/homestead_test.gd', 'hero/hero_test.gd',
