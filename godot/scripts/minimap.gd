@@ -18,7 +18,7 @@ func _ready() -> void:
 		offset_right = 148
 		offset_top = 270
 		offset_bottom = 366
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -50,9 +50,11 @@ func _draw() -> void:
 				var fraction: Vector2 = (game.player.position-dungeon.ORIGINS[id]) / dungeon.ROOM_SIZE
 				draw_circle(box.position+fraction*box.size, 3, Color("#90e5d4"))
 	else:
-		var region_title: String = game.current_biome.title if game.current_biome != null else "ДИКИЙ ЛЕС"
+		var region_title: String = game.current_biome.title if game.current_biome != null else ("ДЕРЕВНЯ" if game.world.is_village_safe(game.player.position) else "ДИКИЙ ЛЕС")
 		draw_string(get_theme_default_font(), Vector2(8, 14), region_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
 		draw_rect(map_rect, Color("#2d573b"), true)
+		if game.world.wildwood != null:
+			draw_texture_rect(game.world.wildwood.map_texture, map_rect, false)
 		for biome: KingdomBiome in game.world.biomes:
 			var area := biome.bounds()
 			var corner := _forest_point(area.position, map_rect)

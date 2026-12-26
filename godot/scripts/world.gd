@@ -3,14 +3,13 @@ class_name KingdomWorld
 const WORLD_SIZE := Vector2(6400, 3200)
 const FOREST_PORTAL := Vector2(3100, 500)
 const DUNGEON_PORTAL := Vector2(3408, 528)
-const ATLAS_COLUMNS := 57
-const ATLAS_ROWS := 31
+## Homes, market and fields are a sanctuary, not a random enemy spawning area.
+const VILLAGE_SAFE := Rect2(64, 448, 1920, 1600)
 var resources: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var structures: Array[Dictionary] = []
 var map_loaded := false
 var dungeon_loaded := false
-var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 var creatures := preload("res://scripts/creature_art.gd").new()
 const FOREST_SIZE := 3200.0
@@ -20,6 +19,7 @@ const RESOURCE_COLUMNS := {"tree": 0, "rock": 1, "berry": 2, "herb": 3, "crystal
 const RESOURCE_SPRITE := Vector2(32, 48)
 const SOLID_RESOURCES: Array[String] = ["tree", "rock", "crystal"]
 var biomes: Array[KingdomBiome] = []
+var wildwood: KingdomWildwood
 var ruins: KingdomRuins
 var walk_grid := KingdomWalkGrid.new()
 var spawn_point := VILLAGE_SPAWN
@@ -32,7 +32,7 @@ func _ready() -> void:
 	resource_bodies.name = "ResourceBodies"
 	add_child(resource_bodies)
 	_build_biomes()
-	_build_kenney_map()
+	_build_wildwood()
 	_build_dungeon_map()
 	walk_grid.flood_from(VILLAGE_SPAWN)
 	spawn_point = walk_grid.nearest_reachable(VILLAGE_SPAWN)
@@ -43,6 +43,16 @@ func _ready() -> void:
 	tells.name = "CreatureTells"
 	tells.z_index = 4
 	add_child(tells)
+func _build_wildwood() -> void:
+	wildwood = KingdomWildwood.create()
+	if wildwood == null:
+		# A missing exported resource must be visible, never a silent legacy-map fallback.
+		push_error("The starting world could not be loaded.")
+		return
+	add_child(wildwood)
+	wildwood.apply_to(walk_grid)
+	map_loaded = true
+
 func _build_biomes() -> void:
 	for biome_id in BIOME_IDS:
 		var biome := KingdomBiome.create(biome_id)
@@ -56,104 +66,6 @@ func _build_biomes() -> void:
 					walk_grid.block(Vector2i(x, y))
 				if biome.is_road(Vector2i(x, y)):
 					walk_grid.mark_road(Vector2i(x, y))
-func _make_kenney_tile_set(atlas_texture: Texture2D) -> TileSet:
-	var tile_set := TileSet.new()
-	tile_set.tile_size = Vector2i(16, 16)
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = atlas_texture
-	atlas.texture_region_size = Vector2i(16, 16)
-	atlas.separation = Vector2i(1, 1)
-	atlas.margins = Vector2i.ZERO
-	for y in range(ATLAS_ROWS):
-		for x in range(ATLAS_COLUMNS):
-			atlas.create_tile(Vector2i(x, y))
-	tile_set.add_source(atlas, 0)
-	return tile_set
-func _make_forest_layer(layer_name: String, tile_set: TileSet, layer_z: int) -> TileMapLayer:
-	var layer := TileMapLayer.new()
-	layer.name = layer_name
-	layer.tile_set = tile_set
-	layer.scale = Vector2(2, 2)
-	layer.z_index = layer_z
-	add_child(layer)
-	return layer
-## Give a placed village or forest tile its collision shape and block it on the walk grid.
-func _block_tile(tile_set: TileSet, cell: Vector2i, coords: Vector2i) -> void:
-	var tile := (tile_set.get_source(0) as TileSetAtlasSource).get_tile_data(coords, 0)
-	if tile.get_collision_polygons_count(0) == 0:
-		tile.add_collision_polygon(0)
-		tile.set_collision_polygon_points(0, 0, KenneyCollision.polygon(coords))
-	walk_grid.block_cell(cell)
-func _build_kenney_map() -> void:
-	var atlas_texture := load("res://assets/vendor/kenney/roguelikeSheet_transparent.png") as Texture2D
-	var map_file := FileAccess.open("res://assets/vendor/kenney/sample_map.json", FileAccess.READ)
-	if atlas_texture == null or map_file == null:
-		push_warning("Kenney atlas/map not found; using fallback world renderer.")
-		return
-	var parsed: Variant = JSON.parse_string(map_file.get_as_text())
-	if not parsed is Dictionary:
-		push_error("Kenney sample map JSON is invalid.")
-		return
-	atlas_tile_set = _make_kenney_tile_set(atlas_texture)
-	var forest_tile_set := _make_kenney_tile_set(atlas_texture)
-	forest_tile_set.add_physics_layer()
-	forest_tile_set.set_physics_layer_collision_layer(0, 1)
-	forest_tile_set.set_physics_layer_collision_mask(0, 0)
-	var village_crowns := _make_forest_layer("Village_Crowns", forest_tile_set, 3)
-	var map_width: int = int(parsed.width)
-	var layers: Array = parsed.layers
-	for layer_index in range(layers.size()):
-		var layer_info: Dictionary = layers[layer_index]
-		# Terrain lies under the biome layers, which start at z -9.
-		var map_layer := _make_forest_layer(String(layer_info.name).replace("/", "_"), forest_tile_set, -14 + layer_index)
-		var cells: Array = layer_info.data
-		for i in range(cells.size()):
-			var gid := int(cells[i])
-			if gid <= 0:
-				continue
-			var atlas_index := gid - 1
-			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
-			var cell := Vector2i(i % map_width, int(i / map_width))
-			if atlas_coords in KenneyCollision.CROWNS:
-				village_crowns.set_cell(cell, 0, atlas_coords)
-				continue
-			map_layer.set_cell(cell, 0, atlas_coords)
-			if KenneyCollision.is_solid(layer_index, atlas_coords):
-				_block_tile(forest_tile_set, cell, atlas_coords)
-	map_loaded = true
-	_populate_forest(forest_tile_set)
-func _populate_forest(forest_tile_set: TileSet) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 270126
-	var forest := _make_forest_layer("Kenney_Forest_Canopy", forest_tile_set, -5)
-	var crowns := _make_forest_layer("Kenney_Forest_Crowns", forest_tile_set, 3)
-	var occupied: Array[Vector2i] = []
-	for i in range(420):
-		var cell := Vector2i(rng.randi_range(2, 98), rng.randi_range(2, 98))
-		if Rect2i(0, 0, 62, 62).has_point(cell) or _biome_near(cell, 2):
-			continue
-		var too_close := false
-		for other in occupied:
-			if other.distance_to(cell) < 3.0:
-				too_close = true
-				break
-		if too_close:
-			continue
-		occupied.append(cell)
-		var tree_column: int = [13, 16][rng.randi_range(0, 1)]
-		crowns.set_cell(cell + Vector2i(0, -1), 0, Vector2i(tree_column, 10))
-		forest.set_cell(cell, 0, Vector2i(tree_column, 11))
-		_block_tile(forest_tile_set, cell, Vector2i(tree_column, 11))
-	for i in range(260):
-		var cell := Vector2i(rng.randi_range(2, 97), rng.randi_range(2, 97))
-		if Rect2i(0, 0, 62, 62).has_point(cell) or _biome_near(cell, 1) or occupied.has(cell):
-			continue
-		forest.set_cell(cell, 0, [Vector2i(28, 9), Vector2i(29, 9), Vector2i(22, 10)][rng.randi_range(0, 2)])
-func _biome_near(cell: Vector2i, margin: int) -> bool:
-	for biome in biomes:
-		if biome.is_near(cell, margin):
-			return true
-	return false
 func _build_dungeon_map() -> void:
 	ruins = KingdomRuins.new()
 	add_child(ruins)
@@ -163,14 +75,14 @@ func _generate_world_entities() -> void:
 	rng.seed = 140126
 	for i in range(36):
 		var p := Vector2(rng.randf_range(250, 3000), rng.randf_range(250, 3000))
-		if _inside_clearing(p):
+		if Rect2(640, 720, 400, 320).has_point(p):
 			continue
 		var kind: String = ["tree", "rock", "berry"][rng.randi_range(0, 2)]
 		resources.append({"position": p, "kind": kind, "amount": 3 if kind == "tree" else 2, "alive": true, "respawn": 0.0})
 	for i in range(12):
 		var p := Vector2(rng.randf_range(1000, 3000), rng.randf_range(500, 3000))
-		if _inside_clearing(p):
-			p += Vector2(900, 700)
+		if is_village_safe(p):
+			p.y = VILLAGE_SAFE.end.y + rng.randf_range(96, 800)
 		var kind: String = ["slime", "boar", "wolf", "wraith"][i % 4]
 		var hp := 42 if kind == "slime" else 65
 		enemies.append({"position": p, "kind": kind, "hp": hp, "max_hp": hp, "alive": true, "respawn": 0.0})
@@ -208,20 +120,35 @@ func clear_terrain_between(a: Vector2, b: Vector2) -> bool:
 	return true
 ## Step an enemy, sliding along obstacles instead of passing through them.
 func move_enemy(enemy: Dictionary, motion: Vector2) -> void:
-	for step: Vector2 in [motion, Vector2(motion.x, 0), Vector2(0, motion.y)]:
-		if step != Vector2.ZERO and is_walkable(enemy.position + step):
-			enemy.position += step
-			return
+	var count := maxi(1, ceili(motion.length() / 8.0))
+	var part := motion / count
+	for i in range(count):
+		for step: Vector2 in [part, Vector2(part.x, 0), Vector2(0, part.y)]:
+			if step != Vector2.ZERO and _enemy_ground(enemy.position + step):
+				enemy.position += step
+				break
+
+func is_village_safe(world_position: Vector2) -> bool:
+	return VILLAGE_SAFE.has_point(world_position)
+
+func _enemy_ground(world_position: Vector2) -> bool:
+	if not is_walkable(world_position) or is_village_safe(world_position):
+		return false
+	for node in resources:
+		if node.alive and node.kind in SOLID_RESOURCES and world_position.distance_to(node.position + Vector2(0, 6)) < 20.0:
+			return false
+	return true
+
 ## Move entities off obstacles. Runs after generation and after loading a save made on an older map.
 func settle_entities() -> void:
-	for enemy in enemies:
-		if enemy.position.x < FOREST_SIZE:
-			enemy.position = walk_grid.nearest_reachable(enemy.position)
 	var taken: Array[Vector2] = [FOREST_PORTAL]
 	for node in resources:
 		if node.position.x < FOREST_SIZE:
 			node.position = walk_grid.nearest_room(node.position, taken)
 			taken.append(node.position)
+	for enemy in enemies:
+		if enemy.position.x < FOREST_SIZE:
+			enemy.position = walk_grid.nearest_reachable(enemy.position, _enemy_ground)
 	refresh_resources()
 func safe_position(world_position: Vector2) -> Vector2:
 	return ruins.safe_position(world_position) if world_position.x >= FOREST_SIZE else walk_grid.nearest_reachable(world_position)
@@ -242,8 +169,6 @@ func refresh_resources() -> void:
 		body.add_child(collision)
 		resource_bodies.add_child(body)
 	queue_redraw()
-func _inside_clearing(p: Vector2) -> bool:
-	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
 	var resources_changed := false
 	for node in resources:

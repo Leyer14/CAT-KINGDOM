@@ -89,8 +89,13 @@ func has_room(node: Vector2i) -> bool:
 	return true
 
 
-func nearest_reachable(position: Vector2) -> Vector2:
-	return position if is_reachable(position) else Vector2(_search(Vector2i((position / HALF_CELL).round()), _node_reachable) * HALF_CELL)
+## An optional placement rule keeps enemies outside sanctuaries and dynamic props.
+func nearest_reachable(position: Vector2, accepts := Callable()) -> Vector2:
+	var allowed := func(node: Vector2i) -> bool:
+		return _node_reachable(node) and (not accepts.is_valid() or accepts.call(Vector2(node * HALF_CELL)))
+	if is_reachable(position) and (not accepts.is_valid() or accepts.call(position)):
+		return position
+	return Vector2(_search(Vector2i((position / HALF_CELL).round()), allowed) * HALF_CELL)
 
 
 ## Nearest roomy spot at least `spacing` away from every point in `taken`.

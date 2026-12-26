@@ -140,6 +140,7 @@ class WindowsExportTests(unittest.TestCase):
     def test_preset_filters_keep_runtime_data_not_music_sources(self):
         text = (export.PROJECT / "export_presets.cfg").read_text()
         self.assertIn("assets/enemies/*.json", text)
+        self.assertIn("assets/biomes/*.json", text)
         self.assertIn("assets/audio/music/masters/*", text)
         self.assertIn("assets/audio/music/source/*", text)
         self.assertIn('binary_format/embed_pck=true', text)
