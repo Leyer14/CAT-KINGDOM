@@ -3,6 +3,7 @@ const PackState = preload("res://pack/pack_state.gd")
 var pack = PackState.new()
 var pack_gameplay: Node2D
 var farm: Node2D
+var village: Node2D
 var appearance_menu: Control
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
@@ -125,6 +126,9 @@ func _ready() -> void:
 	appearance_menu = preload("res://hero/appearance_menu.gd").new()
 	appearance_menu.game = self
 	get_node("HUD").add_child(appearance_menu)
+	village = preload("res://villagers/village_life.gd").new()
+	village.game = self
+	add_child(village)
 	_load_game()
 	_update_music()
 	_update_hud()
@@ -580,6 +584,8 @@ func _sync_progression(grant_growth: bool = false) -> void:
 	player.health = clampi(player.health, 0, player.max_health)
 	player.stamina = clampf(player.stamina, 0.0, player.max_stamina)
 func _on_gather_requested() -> void:
+	if is_instance_valid(village) and village.interact():
+		return
 	if is_instance_valid(farm) and farm.interact():
 		player.play_interaction("harvest")
 		return
@@ -938,6 +944,8 @@ func _save_game() -> bool:
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
 	pack_gameplay.save_to_config(cfg)
+	if is_instance_valid(village):
+		village.save_to_config(cfg)
 	var target := ProjectSettings.globalize_path(save_path)
 	var temporary := target + ".tmp"
 	var backup := target + ".bak"
@@ -1034,4 +1042,6 @@ func _load_game() -> void:
 		player.position = world.walk_grid.nearest_reachable(player.position if player.position.x < 3200 else world.get_spawn_point())
 	player.sync_camera_bounds()
 	player.camera.reset_smoothing()
+	if is_instance_valid(village):
+		village.restore_from_config(cfg)
 	_update_music()
