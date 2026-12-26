@@ -48,6 +48,8 @@ The integrated starting world comes from `feat/wildwood-art` at `d15f314`. Edit 
 
 `feat/kingdom-trails` combines inventory/campaign `9fb3a10` with starting-world `31a6bb0`. The normal clock now drives Wildwood's authored lamps and fireflies. Sanctuary entry cancels pending enemy impacts as well as pursuit; the central damage guard protects only outdoor sanctuary positions. Daytime village music uses that same boundary and nearby bosses cannot hijack sanctuary music. Boss priority, telegraphed damage, dodge and dungeon hazards remain active outside it. `tests/trails_integration_test.gd` verifies the boundary crossing, fresh attacks after leaving safety, full lighting cycle and boss/music priority. The smoke dodge fixture explicitly lands an impact outside the sanctuary, avoiding a false pass from village protection.
 
+Pause-menu exit and the desktop window close request now dispose the running scene and allow asynchronous audio playback releases to drain before ending the engine. The Windows build runs `tools/launch_check.gd` against both actual exit paths rather than abruptly killing a live music stream with `--quit-after`. Runtime error detection remains enabled; authoring/tests/tools are still excluded from exported content.
+
 
 ## Ancient Ruins (original pixel art)
 

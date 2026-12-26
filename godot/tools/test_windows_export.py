@@ -84,6 +84,30 @@ class WindowsExportTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "--godot"):
                     export.preflight("missing", "release", Path(folder))
 
+    def test_build_probes_both_graceful_exit_controls(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            project = root / "godot"
+            (project / "scripts").mkdir(parents=True)
+            (project / "scripts/main.gd").touch()
+            args = argparse.Namespace(output=root / "out", mode="release",
+                                      clean=False, godot="fake", check=False,
+                                      skip_tests=False)
+            with patch.object(export, "PROJECT", project), \
+                 patch.object(export, "preflight", return_value="fake"), \
+                 patch.object(export, "gameplay_suites", return_value=["smoke_test"]), \
+                 patch.object(export, "inspect_exe", return_value={}), \
+                 patch.object(export, "package"), \
+                 patch.object(export, "run") as run:
+                export.build(args)
+            commands = [call.args[0] for call in run.call_args_list]
+            for mode in ("menu", "window"):
+                self.assertIn(["fake", "--headless", "--path", str(project),
+                               "--script", "res://tools/launch_check.gd",
+                               "--", mode], commands)
+            self.assertFalse(any("--quit-after" in cmd for cmd in commands))
+            self.assertTrue(any("res://tests/smoke_test.gd" in cmd for cmd in commands))
+
     def test_linux_template_path_respects_xdg(self):
         with patch.object(export.sys, "platform", "linux"):
             with patch.dict(os.environ, {"XDG_DATA_HOME": "/tmp/custom"}):

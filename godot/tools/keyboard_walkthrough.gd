@@ -250,5 +250,9 @@ func run() -> void:
 	file.close()
 	print("KEYBOARD WALKTHROUGH PASSED: ", JSON.stringify(result))
 	game.queue_free()
+	await process_frame
+	# Fixed-FPS evidence can advance simulation faster than the audio thread.
+	# Drain the same asynchronous playback release as the world walkthrough.
+	OS.delay_msec(350)
 	await create_timer(0.3).timeout
 	quit()

@@ -219,7 +219,8 @@ def build(args: argparse.Namespace) -> None:
                     logs / ("parse-" + script.stem + ".log"), env)
             for suite in gameplay_suites():
                 run([*base, "--script", f"res://tests/{suite}.gd"], logs / f"{suite}.log", env)
-            run([*base, "--quit-after", "120"], logs / "launch.log", env)
+            for exit_mode in ("menu", "window"):
+                run([*base, "--script", "res://tools/launch_check.gd", "--", exit_mode], logs / f"launch-{exit_mode}.log", env)
     exe = output / "CAT-KINGDOM.exe"
     run([*base, "--export-" + args.mode, PRESET, str(exe)], logs / "export.log")
     verification = inspect_exe(exe)

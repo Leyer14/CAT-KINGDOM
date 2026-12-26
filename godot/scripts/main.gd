@@ -86,7 +86,9 @@ var ruins_title: Label
 var ruins_status: Label
 var ruins_objective: Label
 var interaction_hint: Label
+var _exiting := false
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	add_to_group("game_root")
 	world = WorldScript.new()
 	world.name = "World"
@@ -356,6 +358,7 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	sound_button.pressed.connect(_toggle_sound)
 	stack.add_child(sound_button)
 	var exit_button := Button.new()
+	exit_button.name = "ExitGame"
 	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
 	exit_button.custom_minimum_size = Vector2(260, 42)
 	exit_button.pressed.connect(_exit_game)
@@ -381,9 +384,20 @@ func _save_from_pause() -> void:
 	if _save_game():
 		_show_toast("Игра сохранена")
 	_toggle_pause()
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_exit_game()
+
 func _exit_game() -> void:
-	get_tree().paused = false
-	get_tree().quit()
+	if _exiting:
+		return
+	_exiting = true
+	var tree := get_tree()
+	tree.paused = false
+	# Dispose the running scene before quitting the engine. Ogg playback releases
+	# are consumed on the audio thread, including when exiting a paused game.
+	tree.create_timer(0.35).timeout.connect(tree.quit)
+	queue_free()
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#18372fe8")
