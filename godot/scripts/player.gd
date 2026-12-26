@@ -18,6 +18,7 @@ var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
 var hero_sprite: AnimatedSprite2D
+var camera: Camera2D
 func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
@@ -28,9 +29,11 @@ func _ready() -> void:
 	shape.shape = capsule
 	add_child(shape)
 	_setup_animated_cat()
-	var camera := Camera2D.new()
+	camera = Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 6.0
+	camera.limit_top = 0
+	camera.limit_bottom = 3200
 	add_child(camera)
 func _setup_animated_cat() -> void:
 	var sprite_frames := SpriteFrames.new()
@@ -104,6 +107,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = direction.normalized() * SPEED
 	move_and_slide()
+	camera.limit_left = 3200 if in_dungeon else 0
+	camera.limit_right = 6400 if in_dungeon else 3200
 	if in_dungeon:
 		position.x = clampf(position.x, 3450, 4070)
 		position.y = clampf(position.y, 280, 744)

@@ -3,7 +3,7 @@ const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
 const MiniMapScript = preload("res://scripts/minimap.gd")
-const SAVE_PATH := "user://cat_kingdom.save"
+var save_path := "user://cat_kingdom.save"
 var player: KingdomPlayer
 var world: KingdomWorld
 var trader: AnimatedSprite2D
@@ -40,6 +40,7 @@ var game_day := 1
 var game_minutes := 480.0
 var toast_time := 0.0
 var enemy_hit_cooldown := 0.0
+var current_biome: KingdomBiome
 func _ready() -> void:
 	add_to_group("game_root")
 	world = WorldScript.new()
@@ -275,6 +276,7 @@ func _process(delta: float) -> void:
 		player.gather()
 	_update_enemies(delta)
 	_update_footsteps(delta)
+	_update_region()
 	_update_clock()
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -288,6 +290,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			upgrade_weapon()
 		KEY_Q:
 			_claim_quests()
+func _update_region() -> void:
+	var biome: KingdomBiome = null if player.in_dungeon else world.biome_at(player.position)
+	if biome == current_biome:
+		return
+	current_biome = biome
+	if biome != null:
+		_show_toast(biome.title)
 func _update_clock() -> void:
 	if not is_instance_valid(clock_label):
 		return
@@ -437,7 +446,7 @@ func _on_gather_requested() -> void:
 	if node.amount <= 0:
 		node.alive = false
 		node.respawn = 90.0
-	world.queue_redraw()
+	world.refresh_resources()
 	_update_hud()
 	_save_game()
 func eat_berry() -> void:
@@ -513,7 +522,7 @@ func _update_enemies(delta: float) -> void:
 		var offset: Vector2 = player.position - enemy.position
 		var distance := offset.length()
 		if distance < 240.0 and distance > 34.0:
-			enemy.position += offset.normalized() * 38.0 * delta
+			world.move_enemy(enemy, offset.normalized() * 38.0 * delta)
 			world.queue_redraw()
 		elif distance <= 34.0 and enemy_hit_cooldown <= 0.0:
 			if player.invulnerable_timer > 0.0:
@@ -537,7 +546,7 @@ func _update_hud(_value = null) -> void:
 		return
 	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
 	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
-	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · Монеты %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
@@ -570,10 +579,10 @@ func _save_game() -> void:
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
-	cfg.save(SAVE_PATH)
+	cfg.save(save_path)
 func _load_game() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK:
+	if cfg.load(save_path) != OK:
 		return
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
@@ -606,4 +615,5 @@ func _load_game() -> void:
 		for entry in saved:
 			if entry is Dictionary:
 				target.append(entry)
-	world.queue_redraw()
+	world.settle_entities()
+	player.position = world.safe_position(player.position)

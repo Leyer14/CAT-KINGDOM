@@ -13,24 +13,45 @@ var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 var animation_time := 0.0
-var biome_regions: Array[Dictionary] = []
+const FOREST_SIZE := 3200.0
+const DUNGEON_ROOM := Rect2(3450, 280, 620, 464)
+const VILLAGE_SPAWN := Vector2(760, 850)
+const BIOME_IDS: Array[String] = ["frost_grove", "ember_marsh"]
+const RESOURCE_COLUMNS := {"tree": 0, "rock": 1, "berry": 2, "herb": 3, "crystal": 4}
+const RESOURCE_SPRITE := Vector2(32, 48)
+const SOLID_RESOURCES: Array[String] = ["tree", "rock", "crystal"]
+var biomes: Array[KingdomBiome] = []
+var walk_grid := KingdomWalkGrid.new()
+var spawn_point := VILLAGE_SPAWN
+var resource_atlas: Texture2D
+var resource_bodies: Node2D
 func _ready() -> void:
 	original_atlas = load("res://assets/vendor/original/cat-kingdom-atlas.svg") as Texture2D
+	resource_atlas = load("res://assets/biomes/resources.png") as Texture2D
+	resource_bodies = Node2D.new()
+	resource_bodies.name = "ResourceBodies"
+	add_child(resource_bodies)
+	_build_biomes()
 	_build_kenney_map()
 	_build_dungeon_map()
+	walk_grid.flood_from(VILLAGE_SPAWN)
+	spawn_point = walk_grid.nearest_reachable(VILLAGE_SPAWN)
 	_generate_world_entities()
-	_build_biome_regions()
-	queue_redraw()
-func _build_kenney_map() -> void:
-	var atlas_texture := load("res://assets/vendor/kenney/roguelikeSheet_transparent.png") as Texture2D
-	var map_file := FileAccess.open("res://assets/vendor/kenney/sample_map.json", FileAccess.READ)
-	if atlas_texture == null or map_file == null:
-		push_warning("Kenney atlas/map not found; using fallback world renderer.")
-		return
-	var parsed: Variant = JSON.parse_string(map_file.get_as_text())
-	if not parsed is Dictionary:
-		push_error("Kenney sample map JSON is invalid.")
-		return
+	settle_entities()
+func _build_biomes() -> void:
+	for biome_id in BIOME_IDS:
+		var biome := KingdomBiome.create(biome_id)
+		if biome == null:
+			continue
+		biomes.append(biome)
+		add_child(biome)
+		for y in range(biome.origin.y * 2, (biome.origin.y + biome.size.y) * 2):
+			for x in range(biome.origin.x * 2, (biome.origin.x + biome.size.x) * 2):
+				if biome.is_solid(Vector2i(x, y)):
+					walk_grid.block(Vector2i(x, y))
+				if biome.is_road(Vector2i(x, y)):
+					walk_grid.mark_road(Vector2i(x, y))
+func _make_kenney_tile_set(atlas_texture: Texture2D) -> TileSet:
 	var tile_set := TileSet.new()
 	tile_set.tile_size = Vector2i(16, 16)
 	var atlas := TileSetAtlasSource.new()
@@ -42,17 +63,44 @@ func _build_kenney_map() -> void:
 		for x in range(ATLAS_COLUMNS):
 			atlas.create_tile(Vector2i(x, y))
 	tile_set.add_source(atlas, 0)
-	atlas_tile_set = tile_set
+	return tile_set
+func _make_forest_layer(layer_name: String, tile_set: TileSet, layer_z: int) -> TileMapLayer:
+	var layer := TileMapLayer.new()
+	layer.name = layer_name
+	layer.tile_set = tile_set
+	layer.scale = Vector2(2, 2)
+	layer.z_index = layer_z
+	add_child(layer)
+	return layer
+## Give a placed village or forest tile its collision shape and block it on the walk grid.
+func _block_tile(tile_set: TileSet, cell: Vector2i, coords: Vector2i) -> void:
+	var tile := (tile_set.get_source(0) as TileSetAtlasSource).get_tile_data(coords, 0)
+	if tile.get_collision_polygons_count(0) == 0:
+		tile.add_collision_polygon(0)
+		tile.set_collision_polygon_points(0, 0, KenneyCollision.polygon(coords))
+	walk_grid.block_cell(cell)
+func _build_kenney_map() -> void:
+	var atlas_texture := load("res://assets/vendor/kenney/roguelikeSheet_transparent.png") as Texture2D
+	var map_file := FileAccess.open("res://assets/vendor/kenney/sample_map.json", FileAccess.READ)
+	if atlas_texture == null or map_file == null:
+		push_warning("Kenney atlas/map not found; using fallback world renderer.")
+		return
+	var parsed: Variant = JSON.parse_string(map_file.get_as_text())
+	if not parsed is Dictionary:
+		push_error("Kenney sample map JSON is invalid.")
+		return
+	atlas_tile_set = _make_kenney_tile_set(atlas_texture)
+	var forest_tile_set := _make_kenney_tile_set(atlas_texture)
+	forest_tile_set.add_physics_layer()
+	forest_tile_set.set_physics_layer_collision_layer(0, 1)
+	forest_tile_set.set_physics_layer_collision_mask(0, 0)
+	var village_crowns := _make_forest_layer("Village_Crowns", forest_tile_set, 3)
 	var map_width: int = int(parsed.width)
 	var layers: Array = parsed.layers
 	for layer_index in range(layers.size()):
 		var layer_info: Dictionary = layers[layer_index]
-		var map_layer := TileMapLayer.new()
-		map_layer.name = String(layer_info.name).replace("/", "_")
-		map_layer.tile_set = tile_set
-		map_layer.scale = Vector2(2, 2)
-		map_layer.z_index = -10 + layer_index
-		add_child(map_layer)
+		# Terrain lies under the biome layers, which start at z -9.
+		var map_layer := _make_forest_layer(String(layer_info.name).replace("/", "_"), forest_tile_set, -14 + layer_index)
 		var cells: Array = layer_info.data
 		for i in range(cells.size()):
 			var gid := int(cells[i])
@@ -60,43 +108,47 @@ func _build_kenney_map() -> void:
 				continue
 			var atlas_index := gid - 1
 			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
-			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
+			var cell := Vector2i(i % map_width, int(i / map_width))
+			if atlas_coords in KenneyCollision.CROWNS:
+				village_crowns.set_cell(cell, 0, atlas_coords)
+				continue
+			map_layer.set_cell(cell, 0, atlas_coords)
+			if KenneyCollision.is_solid(layer_index, atlas_coords):
+				_block_tile(forest_tile_set, cell, atlas_coords)
 	map_loaded = true
-	_populate_forest()
-	_add_forest_obstacles()
-func _populate_forest() -> void:
-	if atlas_tile_set == null:
-		return
+	_populate_forest(forest_tile_set)
+func _populate_forest(forest_tile_set: TileSet) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 270126
-	var forest := TileMapLayer.new()
-	forest.name = "Kenney_Forest_Canopy"
-	forest.tile_set = atlas_tile_set
-	forest.scale = Vector2(2, 2)
-	forest.z_index = -5
-	add_child(forest)
+	var forest := _make_forest_layer("Kenney_Forest_Canopy", forest_tile_set, -5)
+	var crowns := _make_forest_layer("Kenney_Forest_Crowns", forest_tile_set, 3)
 	var occupied: Array[Vector2i] = []
-	for i in range(150):
-		var cell := Vector2i(rng.randi_range(5, 98), rng.randi_range(5, 98))
-		if Rect2i(0, 0, 62, 62).has_point(cell):
+	for i in range(420):
+		var cell := Vector2i(rng.randi_range(2, 98), rng.randi_range(2, 98))
+		if Rect2i(0, 0, 62, 62).has_point(cell) or _biome_near(cell, 2):
 			continue
 		var too_close := false
 		for other in occupied:
-			if other.distance_to(cell) < 4.0:
+			if other.distance_to(cell) < 3.0:
 				too_close = true
 				break
 		if too_close:
 			continue
 		occupied.append(cell)
-		var tree_column: int = [13, 14, 15][rng.randi_range(0, 2)]
-		forest.set_cell(cell + Vector2i(0, -1), 0, Vector2i(tree_column, 9))
-		forest.set_cell(cell, 0, Vector2i(tree_column, 10))
-	for i in range(180):
-		var cell := Vector2i(rng.randi_range(4, 97), rng.randi_range(4, 97))
-		if Rect2i(0, 0, 62, 62).has_point(cell):
+		var tree_column: int = [13, 16][rng.randi_range(0, 1)]
+		crowns.set_cell(cell + Vector2i(0, -1), 0, Vector2i(tree_column, 10))
+		forest.set_cell(cell, 0, Vector2i(tree_column, 11))
+		_block_tile(forest_tile_set, cell, Vector2i(tree_column, 11))
+	for i in range(260):
+		var cell := Vector2i(rng.randi_range(2, 97), rng.randi_range(2, 97))
+		if Rect2i(0, 0, 62, 62).has_point(cell) or _biome_near(cell, 1) or occupied.has(cell):
 			continue
-		var flower_row: int = [9, 10, 11][rng.randi_range(0, 2)]
-		forest.set_cell(cell, 0, Vector2i(0, flower_row))
+		forest.set_cell(cell, 0, [Vector2i(28, 9), Vector2i(29, 9), Vector2i(22, 10)][rng.randi_range(0, 2)])
+func _biome_near(cell: Vector2i, margin: int) -> bool:
+	for biome in biomes:
+		if biome.is_near(cell, margin):
+			return true
+	return false
 func _build_dungeon_map() -> void:
 	if atlas_tile_set == null:
 		return
@@ -148,25 +200,6 @@ func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Ve
 	collision.position = position + dimensions * 0.5
 	body.add_child(collision)
 	add_child(body)
-func _add_forest_obstacles() -> void:
-	var lake := StaticBody2D.new()
-	lake.name = "LakeCollision"
-	lake.collision_layer = 1
-	lake.collision_mask = 0
-	var water_shape := CollisionPolygon2D.new()
-	water_shape.polygon = PackedVector2Array([
-		Vector2(1088, 640), Vector2(1280, 640), Vector2(1376, 704),
-		Vector2(1440, 800), Vector2(1408, 960), Vector2(1312, 1056),
-		Vector2(1152, 1088), Vector2(1024, 1024), Vector2(960, 896), Vector2(960, 768)
-	])
-	lake.add_child(water_shape)
-	add_child(lake)
-	_add_rect_obstacle("VillageHouseWest", Vector2(544, 960), Vector2(224, 256))
-	_add_rect_obstacle("VillageHouseSouth", Vector2(832, 960), Vector2(192, 256))
-	_add_rect_obstacle("VillageHouseNorth", Vector2(1120, 480), Vector2(256, 288))
-	_add_rect_obstacle("VillageHouseEast", Vector2(1536, 480), Vector2(256, 416))
-	_add_rect_obstacle("FarmFenceNorth", Vector2(1408, 960), Vector2(512, 24))
-	_add_rect_obstacle("FarmFenceSouth", Vector2(1408, 1248), Vector2(512, 24))
 func _add_dungeon_walls() -> void:
 	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
 	_add_rect_obstacle("DungeonWallSouth", Vector2(3424, 748), Vector2(672, 20))
@@ -204,22 +237,63 @@ func _generate_world_entities() -> void:
 		enemies.append({"position": marsh_enemy_pos, "kind": "boar" if i % 2 == 0 else "slime", "hp": 72 if i % 2 == 0 else 52, "max_hp": 72 if i % 2 == 0 else 52, "alive": true, "respawn": 0.0})
 	enemies.append({"position": Vector2(4000, 500), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
 
-func _build_biome_regions() -> void:
-	biome_regions = [
-		{"name": "FROST GROVE", "polygon": PackedVector2Array([Vector2(2050, 300), Vector2(3050, 360), Vector2(3000, 1220), Vector2(2180, 1180), Vector2(1980, 760)]), "color": Color(0.52, 0.76, 0.88, 0.23), "accent": Color("#a8e7f2")},
-		{"name": "EMBER MARSH", "polygon": PackedVector2Array([Vector2(2020, 1940), Vector2(3000, 1880), Vector2(3090, 2780), Vector2(2250, 2920), Vector2(1960, 2440)]), "color": Color(0.72, 0.35, 0.22, 0.22), "accent": Color("#f0a16c")}
-	]
+func biome_at(world_position: Vector2) -> KingdomBiome:
+	for biome in biomes:
+		if biome.contains(world_position):
+			return biome
+	return null
+func is_walkable(world_position: Vector2) -> bool:
+	if world_position.x >= FOREST_SIZE:
+		return DUNGEON_ROOM.has_point(world_position)
+	return walk_grid.is_walkable(world_position)
+## Step an enemy, sliding along obstacles instead of passing through them.
+func move_enemy(enemy: Dictionary, motion: Vector2) -> void:
+	for step: Vector2 in [motion, Vector2(motion.x, 0), Vector2(0, motion.y)]:
+		if step != Vector2.ZERO and is_walkable(enemy.position + step):
+			enemy.position += step
+			return
+## Move entities off obstacles. Runs after generation and after loading a save made on an older map.
+func settle_entities() -> void:
+	for enemy in enemies:
+		if enemy.position.x < FOREST_SIZE:
+			enemy.position = walk_grid.nearest_reachable(enemy.position)
+	var taken: Array[Vector2] = [FOREST_PORTAL]
+	for node in resources:
+		if node.position.x < FOREST_SIZE:
+			node.position = walk_grid.nearest_room(node.position, taken)
+			taken.append(node.position)
+	refresh_resources()
+func safe_position(world_position: Vector2) -> Vector2:
+	return world_position if world_position.x >= FOREST_SIZE else walk_grid.nearest_reachable(world_position)
+func refresh_resources() -> void:
+	for body in resource_bodies.get_children():
+		body.queue_free()
+	for node in resources:
+		if not node.alive or not node.kind in SOLID_RESOURCES:
+			continue
+		var body := StaticBody2D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		body.position = node.position + Vector2(0, 6)
+		var collision := CollisionShape2D.new()
+		var circle := CircleShape2D.new()
+		circle.radius = 9.0
+		collision.shape = circle
+		body.add_child(collision)
+		resource_bodies.add_child(body)
+	queue_redraw()
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
 	var changed := false
+	var resources_changed := false
 	for node in resources:
 		if not node.alive:
 			node.respawn = maxf(0.0, float(node.get("respawn", 0.0)) - delta)
 			if node.respawn <= 0.0:
 				node.alive = true
 				node.amount = 3 if node.kind == "tree" else 2
-				changed = true
+				resources_changed = true
 	for enemy in enemies:
 		if not enemy.alive:
 			enemy.respawn -= delta
@@ -227,17 +301,12 @@ func _process(delta: float) -> void:
 				enemy.alive = true
 				enemy.hp = enemy.max_hp
 				changed = true
-	if changed:
+	if resources_changed:
+		refresh_resources()
+	elif changed:
 		queue_redraw()
 
 func _draw() -> void:
-	for biome in biome_regions:
-		draw_colored_polygon(biome.polygon, biome.color)
-		var center := Vector2.ZERO
-		for point in biome.polygon:
-			center += point
-		center /= float(biome.polygon.size())
-		draw_string(ThemeDB.fallback_font, center + Vector2(-72, 0), biome.name, HORIZONTAL_ALIGNMENT_CENTER, -1, 18, biome.accent)
 	_draw_portal(FOREST_PORTAL)
 	_draw_portal(DUNGEON_PORTAL)
 	for structure in structures:
@@ -265,27 +334,14 @@ func _draw_structure(structure: Dictionary) -> void:
 		draw_rect(Rect2(p.x - 15, p.y - 3, 30, 7), Color("#70472f"))
 		draw_colored_polygon(PackedVector2Array([p + Vector2(-7, 0), p + Vector2(-5, -17), p + Vector2(0, -8), p + Vector2(5, -22), p + Vector2(8, 0)]), Color("#ed8a43"))
 func _draw_resource(node: Dictionary) -> void:
-	var p: Vector2 = node.position
-	match node.kind:
-		"tree":
-			if original_atlas != null:
-				draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 42), Vector2(64, 64)), Rect2(192, 192, 64, 64))
-			else:
-				draw_rect(Rect2(p.x - 5, p.y - 2, 10, 25), Color("#755039"))
-				draw_circle(p + Vector2(0, -9), 20, Color("#31583b"))
-		"rock":
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-15, 8), p + Vector2(-10, -9), p + Vector2(4, -15), p + Vector2(17, -2), p + Vector2(12, 10)]), Color("#a0aaa0"))
-		"berry", "herb":
-			if original_atlas != null and node.kind == "berry":
-				draw_texture_rect_region(original_atlas, Rect2(p - Vector2(32, 42), Vector2(64, 64)), Rect2(128, 192, 64, 64))
-			else:
-				var herb_color := Color("#a7d47b") if node.kind == "herb" else Color("#316b3c")
-				draw_circle(p, 12, herb_color)
-				draw_circle(p + Vector2(-6, -7), 5, Color("#c85d78"))
-				draw_circle(p + Vector2(5, -5), 5, Color("#d96c86"))
-		"crystal":
-			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -20), p + Vector2(12, -3), p + Vector2(7, 14), p + Vector2(-7, 14), p + Vector2(-12, -3)]), Color("#8fe6f2"))
-			draw_line(p + Vector2(0, -15), p + Vector2(0, 8), Color("#e1fbff"), 2.0)
+	if resource_atlas == null or not RESOURCE_COLUMNS.has(node.kind):
+		return
+	var row := 0
+	for biome in biomes:
+		if biome.is_near(Vector2i((node.position / 32.0).floor()), 1):
+			row = BIOME_IDS.find(biome.id) + 1
+	var region := Rect2(Vector2(RESOURCE_COLUMNS[node.kind], row) * RESOURCE_SPRITE, RESOURCE_SPRITE)
+	draw_texture_rect_region(resource_atlas, Rect2(node.position - Vector2(32, 82), RESOURCE_SPRITE * 2.0), region)
 func _draw_enemy(enemy: Dictionary) -> void:
 	var p: Vector2 = enemy.position
 	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
@@ -305,4 +361,4 @@ func _draw_enemy(enemy: Dictionary) -> void:
 		draw_rect(Rect2(p.x - 15, p.y - 23, 30, 4), Color("#2a302b"))
 		draw_rect(Rect2(p.x - 15, p.y - 23, 30.0 * float(enemy.hp) / float(enemy.max_hp), 4), Color("#e45d5d"))
 func get_spawn_point() -> Vector2:
-	return Vector2(760, 850)
+	return spawn_point

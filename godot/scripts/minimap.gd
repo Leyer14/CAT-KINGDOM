@@ -18,6 +18,7 @@ func _ready() -> void:
 		offset_right = 148
 		offset_top = 270
 		offset_bottom = 366
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -42,8 +43,13 @@ func _draw() -> void:
 		var player_point := Vector2(room.position.x + (p.x - 3450.0) / 620.0 * room.size.x, room.position.y + (p.y - 280.0) / 464.0 * room.size.y)
 		draw_circle(player_point, 4, Color("#83e4db"))
 	else:
-		draw_string(get_theme_default_font(), Vector2(8, 14), "ДИКИЙ ЛЕС", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
+		var region_title: String = game.current_biome.title if game.current_biome != null else "ДИКИЙ ЛЕС"
+		draw_string(get_theme_default_font(), Vector2(8, 14), region_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
 		draw_rect(map_rect, Color("#2d573b"), true)
+		for biome: KingdomBiome in game.world.biomes:
+			var area := biome.bounds()
+			var corner := _forest_point(area.position, map_rect)
+			draw_texture_rect(biome.map_texture, Rect2(corner, _forest_point(area.end, map_rect) - corner), false)
 		for i in range(1, 4):
 			draw_line(Vector2(map_rect.position.x + map_rect.size.x * i / 4.0, map_rect.position.y), Vector2(map_rect.position.x + map_rect.size.x * i / 4.0, map_rect.end.y), Color("#8eb17a44"), 1.0)
 			draw_line(Vector2(map_rect.position.x, map_rect.position.y + map_rect.size.y * i / 4.0), Vector2(map_rect.end.x, map_rect.position.y + map_rect.size.y * i / 4.0), Color("#8eb17a44"), 1.0)

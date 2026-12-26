@@ -16,13 +16,15 @@ func _run_tests() -> void:
 	if not _expect(packed != null, "main scene loads"):
 		return
 	var game := packed.instantiate()
+	game.save_path = "user://smoke_test.save"
+	DirAccess.remove_absolute(game.save_path)
 	root.add_child(game)
 	await process_frame
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
 	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
 		return
-	if not _expect(game.world.biome_regions.size() == 2, "frost grove and ember marsh regions are registered"):
+	if not _expect(game.world.biomes.size() == 2, "frost grove and ember marsh biomes are loaded"):
 		return
 	var rare_resources := 0
 	for resource in game.world.resources:
@@ -49,7 +51,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
-	if not _expect(game.world.get_node_or_null("LakeCollision") != null and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
+	if not _expect(not game.world.is_walkable(Vector2(1200, 800)) and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
 		return
 	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
 		return
@@ -182,6 +184,8 @@ func _run_tests() -> void:
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "all quest claims persist"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
+	DirAccess.remove_absolute(game.save_path)
 	game.queue_free()
-	await process_frame
+	# Allow pending Ogg playbacks to leave the mixer before tearing down the engine.
+	await create_timer(0.3).timeout
 	quit(0)

@@ -28,8 +28,14 @@ The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI
 ## Current limitations — not release-ready yet
 
 - Current world has a forest village and one small indoor ruin chamber. More hand-authored regions, biomes and dungeon rooms remain to be built.
-- Basic collisions block the lake, major village buildings and dungeon room boundaries; fine-grained collision for every tree, fence, prop and tile still needs work.
-- Frost Grove and Ember Marsh currently use hand-shaped tinted ground regions over the forest tilemap; their terrain tiles and bespoke structures still need a dedicated art pass.
+- Village and biome obstacles use tile footprints. Enemy pursuit slides along static terrain but does not yet find routes around obstacles or avoid harvestable nodes.
+- Frost Grove and Ember Marsh use original 16px tilesets, animated waterways and bridges. The shrines and arches are landmarks, not quest encounters yet.
 - Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
 - No physical Android device compatibility/performance test has been completed.
 - The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
+
+## Biome maintenance
+
+The art and layouts under `assets/biomes` are original CAT KINGDOM work. Edit `tools/biome_art.py` and `tools/generate_biomes.py`, then run `python3 tools/generate_biomes.py` with Pillow and NumPy installed. Use `--check` to compare the committed maps and decoded pixels. No Python is needed at runtime.
+
+From this folder run `godot --headless --import`, then `godot --headless --script res://tests/world_test.gd` and `godot --headless --script res://tests/smoke_test.gd`. Each test uses a separate save. The world suite checks routes on the static grid, physics clearance, movement across bridges, water barriers and migration from older terrain.
