@@ -2,3 +2,6 @@ godot/.godot/
 *.import
 *.uid
 __pycache__/
+
+# Local Godot Windows exports and verification logs
+/build/windows-x86_64/

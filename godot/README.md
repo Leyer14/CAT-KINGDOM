@@ -17,13 +17,13 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 
 ## Open in Godot
 
-Open this directory in Godot 4.4.1 or newer. Main scene: scenes/main.tscn.
+Open this directory in Godot 4.4.1 stable. Main scene: scenes/main.tscn.
 
 ## Automated checks
 
 The Godot workflow imports the project, parses all scripts, runs gameplay smoke tests (map, atlas, animations, audio, gathering, combat, trader, crafting, quests and save/load), then launches the scene headlessly.
 
-The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI debug keystore; this is not a Play Store release signature.
+Windows x64 export, prerequisites, verification commands and packaging are documented in [WINDOWS_BUILD.md](WINDOWS_BUILD.md). Android is no longer a delivery target; legacy workflows are unchanged in this stage.
 
 ## Current limitations — not release-ready yet
 
