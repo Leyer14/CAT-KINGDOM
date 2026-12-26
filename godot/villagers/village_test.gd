@@ -101,6 +101,8 @@ func run() -> void:
 	check(result.ok and game.xp == before_xp + 18 and game.coins == before_gold + 32, "real dialogue pays exactly one authoritative reward")
 	var before_ore: int = game.pack.count("ore")
 	await village.panel._perform("service")
+	await process_frame
+	await process_frame
 	check(game.pack.count("ore") == before_ore + 2 and village.panel.get_viewport_rect().encloses(village.panel.buttons.service.get_global_rect()), "rebuilt dialogue scrolls its focused service control into view")
 	village.perform("borey", "daily_accept")
 	village.perform("borey", "daily_claim")
