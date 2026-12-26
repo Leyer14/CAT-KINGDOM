@@ -26,6 +26,8 @@ var hp_label: Label
 var stamina_label: Label
 var resource_label: Label
 var quest_label: Label
+var quest_card: PanelContainer
+var quest_toggle: Button
 var clock_label: Label
 var toast_label: Label
 var pause_panel: PanelContainer
@@ -222,7 +224,7 @@ func _build_hud() -> void:
 	resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	resources_panel.add_child(resource_label)
 
-	var quest_card := PanelContainer.new()
+	quest_card = PanelContainer.new()
 	quest_card.name = "QuestCard"
 	quest_card.anchor_top = 1.0
 	quest_card.anchor_bottom = 1.0
@@ -239,7 +241,7 @@ func _build_hud() -> void:
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	quest_card.add_child(quest_label)
 
-	var quest_toggle := Button.new()
+	quest_toggle = Button.new()
 	quest_toggle.text = "ЗАДАНИЯ  ▾"
 	quest_toggle.anchor_top = 1.0
 	quest_toggle.anchor_bottom = 1.0
@@ -249,10 +251,7 @@ func _build_hud() -> void:
 	quest_toggle.offset_bottom = -10
 	quest_toggle.add_theme_font_size_override("font_size", 10)
 	quest_toggle.add_theme_stylebox_override("normal", _button_style(Color("#405b43")))
-	quest_toggle.pressed.connect(func():
-		quest_card.visible = not quest_card.visible
-		quest_toggle.text = "ЗАДАНИЯ  ▴" if quest_card.visible else "ЗАДАНИЯ  ▾"
-	)
+	quest_toggle.pressed.connect(_toggle_quest_card)
 	layer.add_child(quest_toggle)
 
 	var quick_panel := PanelContainer.new()
@@ -273,7 +272,7 @@ func _build_hud() -> void:
 	bag_button.text = "РЮКЗАК  [I]"
 	bag_button.custom_minimum_size = Vector2(108, 30)
 	bag_button.add_theme_font_size_override("font_size", 10)
-	bag_button.pressed.connect(func(): pack_gameplay.open())
+	bag_button.pressed.connect(_open_inventory)
 	quick_bar.add_child(bag_button)
 	var eat_button := Button.new()
 	eat_button.text = "ЯГОДА  [R]"
@@ -309,6 +308,16 @@ func _build_hud() -> void:
 	arsenal_status.name = "ArsenalStatus"
 	arsenal_status.game = self
 	layer.add_child(arsenal_status)
+func _toggle_quest_card() -> void:
+	if quest_card == null or quest_toggle == null:
+		return
+	quest_card.visible = not quest_card.visible
+	quest_toggle.text = "ЗАДАНИЯ  ▴" if quest_card.visible else "ЗАДАНИЯ  ▾"
+
+func _open_inventory() -> void:
+	if pack_gameplay != null:
+		pack_gameplay.open()
+
 func _build_ruins_hud(layer: CanvasLayer) -> void:
 	ruins_panel = PanelContainer.new()
 	ruins_panel.position = Vector2(14, 14)
