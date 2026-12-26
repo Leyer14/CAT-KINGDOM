@@ -1,0 +1,68 @@
+name: CAT KINGDOM Windows x64 verified build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/village-life]
+    paths:
+      - "godot/**"
+      - ".github/workflows/windows-release.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cat-kingdom-windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout integrated game branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/village-life
+
+      - name: Install Godot 4.4.1 stable with Windows export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+
+      - name: Verify source branch and build prerequisites
+        shell: pwsh
+        run: |
+          git log -1 --oneline
+          godot --version
+          python --version
+          python -m unittest discover -s godot/tools -p test_windows_export.py -v
+
+      - name: Import, parse, run gameplay suites, launch checks and export
+        shell: pwsh
+        run: |
+          python godot/tools/windows_export.py build --godot godot --clean
+
+      - name: Upload Windows game executable and packaged distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: CAT-KINGDOM-Windows-x86_64-verified
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            build/windows-x86_64/release/CAT-KINGDOM.exe
+            build/windows-x86_64/release/CAT-KINGDOM-windows-x86_64-release.zip
+            build/windows-x86_64/release/README-WINDOWS.txt
+            build/windows-x86_64/release/build-info.json
+            build/windows-x86_64/release/LICENSES/**
+
+      - name: Preserve build logs if validation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CAT-KINGDOM-Windows-build-logs
+          path: build/windows-x86_64/release/logs/
+          if-no-files-found: ignore
+          retention-days: 14
