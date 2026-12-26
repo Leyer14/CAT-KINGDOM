@@ -14,6 +14,10 @@ func check(ok: bool, message: String) -> void:
 		printerr("INTERACTION FAILED: " + message)
 
 func run() -> void:
+	for suffix in ["", ".bak", ".tmp"]:
+		var existing := ProjectSettings.globalize_path("user://interaction_test.save" + suffix)
+		if FileAccess.file_exists(existing):
+			DirAccess.remove_absolute(existing)
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://interaction_test.save"
 	root.add_child(game)
