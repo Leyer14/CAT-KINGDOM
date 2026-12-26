@@ -11,12 +11,12 @@ func _ready() -> void:
 	add_child(root)
 	var backdrop := ColorRect.new()
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.color = Color("#101d1b")
+	backdrop.color = Color("#101d1bc8")
 	root.add_child(backdrop)
 	var wash := ColorRect.new()
 	wash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	wash.color = Color("#182b24")
-	wash.modulate.a = 0.72
+	wash.modulate.a = 0.24
 	root.add_child(wash)
 	var frame := PanelContainer.new()
 	frame.anchor_left = 0.5
