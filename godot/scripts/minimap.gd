@@ -31,17 +31,24 @@ func _draw() -> void:
 	var map_rect := Rect2(8, 20, size.x - 16, size.y - 28)
 	if game.player.in_dungeon:
 		draw_string(get_theme_default_font(), Vector2(8, 14), "ДРЕВНИЕ РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
-		draw_rect(map_rect, Color("#343d3d"), true)
-		draw_rect(map_rect, Color("#8d9990"), false, 1.0)
-		var room := Rect2(map_rect.position + Vector2(10, 8), map_rect.size - Vector2(20, 16))
-		draw_rect(room, Color("#66665b"), true)
-		var portal_point := Vector2(room.position.x + 5, room.position.y + room.size.y * 0.5)
-		var boss_point := Vector2(room.position.x + room.size.x * 0.83, room.position.y + room.size.y * 0.5)
-		draw_circle(portal_point, 4, Color("#bd9aff"))
-		draw_circle(boss_point, 4, Color("#e35b55"))
-		var p: Vector2 = game.player.position
-		var player_point := Vector2(room.position.x + (p.x - 3450.0) / 620.0 * room.size.x, room.position.y + (p.y - 280.0) / 464.0 * room.size.y)
-		draw_circle(player_point, 4, Color("#83e4db"))
+		var slots := [Vector2(0, 0), Vector2(1, 0), Vector2(2, 0), Vector2(1, 1), Vector2(2, 1), Vector2(0, 1)]
+		var dungeon: KingdomRuins = game.world.ruins
+		var step := map_rect.size / Vector2(3, 2)
+		for link: Vector2i in [Vector2i(0, 1), Vector2i(1, 2), Vector2i(1, 3), Vector2i(3, 4), Vector2i(0, 5)]:
+			if link.y == 5 and not dungeon.secret_open:
+				continue
+			draw_line(map_rect.position + (slots[link.x]+Vector2(0.5, 0.5))*step, map_rect.position + (slots[link.y]+Vector2(0.5, 0.5))*step, Color("#788782"), 2)
+		for id in range(6):
+			var box := Rect2(map_rect.position + slots[id]*step + Vector2(3, 4), step-Vector2(7, 9))
+			var known: bool = id in dungeon.visited
+			var color := Color("#6b756d") if known else Color("#25343e")
+			draw_rect(box, color)
+			draw_rect(box, Color("#d8c391") if id == dungeon.current_room else Color("#516666"), false, 1)
+			if known:
+				draw_string(get_theme_default_font(), box.position+Vector2(4, 12), str(id+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
+			if id == dungeon.current_room:
+				var fraction: Vector2 = (game.player.position-dungeon.ORIGINS[id]) / dungeon.ROOM_SIZE
+				draw_circle(box.position+fraction*box.size, 3, Color("#90e5d4"))
 	else:
 		var region_title: String = game.current_biome.title if game.current_biome != null else "ДИКИЙ ЛЕС"
 		draw_string(get_theme_default_font(), Vector2(8, 14), region_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
@@ -58,7 +65,7 @@ func _draw() -> void:
 		var portal_point := _forest_point(game.world.FOREST_PORTAL, map_rect)
 		draw_circle(portal_point, 4, Color("#bd9aff"))
 		for enemy in game.world.enemies:
-			if enemy.alive and enemy.kind != "boss":
+			if enemy.alive and not enemy.get("ruins", false):
 				draw_circle(_forest_point(enemy.position, map_rect), 2, Color("#e36c60"))
 		var player_point := _forest_point(game.player.position, map_rect)
 		draw_circle(player_point, 4, Color("#83e4db"))

@@ -1,0 +1,45 @@
+name: Ancient Ruins gameplay checks
+on:
+  push:
+    branches: [feat/ancient-ruins]
+    paths: ["godot/**", ".github/workflows/ancient-ruins.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dungeon-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check reproducible original art
+        run: |
+          pip install Pillow==11.3.0
+          python godot/tools/generate_ruins.py --check
+      - name: Import, parse and run all gameplay suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          export HOME="$(mktemp -d)"
+          godot --headless --path godot --import 2>&1 | tee import.log
+          for script in godot/scripts/*.gd; do
+            godot --headless --path godot --check-only --script "res://${script#godot/}" 2>&1 | tee -a parse.log
+          done
+          for suite in smoke_test world_test ruins_test; do
+            godot --headless --path godot --script "res://tests/$suite.gd" 2>&1 | tee "$suite.log"
+          done
+          godot --headless --path godot --quit-after 120 2>&1 | tee launch.log
+          if grep -E "SCRIPT ERROR|Parse Error|Compile Error|ERROR:|TEST FAILED|RUINS FAILED" *.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ancient-ruins-test-logs
+          path: "*.log"

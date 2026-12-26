@@ -17,6 +17,7 @@ var invulnerable_timer := 0.0
 var walk_phase := 0.0
 var gathered := 0
 var in_dungeon := false
+var dungeon_bounds := Rect2(3328, 192, 960, 640)
 var hero_sprite: AnimatedSprite2D
 var camera: Camera2D
 func _ready() -> void:
@@ -107,11 +108,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = direction.normalized() * SPEED
 	move_and_slide()
-	camera.limit_left = 3200 if in_dungeon else 0
-	camera.limit_right = 6400 if in_dungeon else 3200
+	sync_camera_bounds()
 	if in_dungeon:
-		position.x = clampf(position.x, 3450, 4070)
-		position.y = clampf(position.y, 280, 744)
+		position.x = clampf(position.x, dungeon_bounds.position.x + 42, dungeon_bounds.end.x - 42)
+		position.y = clampf(position.y, dungeon_bounds.position.y + 75, dungeon_bounds.end.y - 42)
 	else:
 		position.x = clampf(position.x, 20, 3180)
 		position.y = clampf(position.y, 20, 3180)
@@ -119,6 +119,11 @@ func _physics_process(delta: float) -> void:
 	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
 	_update_cat_animation(direction)
 	queue_redraw()
+func sync_camera_bounds() -> void:
+	camera.limit_left = int(dungeon_bounds.position.x) if in_dungeon else 0
+	camera.limit_right = int(dungeon_bounds.end.x) if in_dungeon else 3200
+	camera.limit_top = int(dungeon_bounds.position.y) if in_dungeon else 0
+	camera.limit_bottom = int(dungeon_bounds.end.y) if in_dungeon else 3200
 func _update_cat_animation(direction: Vector2) -> void:
 	if hero_sprite == null:
 		return

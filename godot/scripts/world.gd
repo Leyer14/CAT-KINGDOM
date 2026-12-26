@@ -2,7 +2,7 @@ extends Node2D
 class_name KingdomWorld
 const WORLD_SIZE := Vector2(6400, 3200)
 const FOREST_PORTAL := Vector2(3100, 500)
-const DUNGEON_PORTAL := Vector2(3480, 500)
+const DUNGEON_PORTAL := Vector2(3408, 528)
 const ATLAS_COLUMNS := 57
 const ATLAS_ROWS := 31
 var resources: Array[Dictionary] = []
@@ -14,13 +14,13 @@ var atlas_tile_set: TileSet
 var original_atlas: Texture2D
 var animation_time := 0.0
 const FOREST_SIZE := 3200.0
-const DUNGEON_ROOM := Rect2(3450, 280, 620, 464)
 const VILLAGE_SPAWN := Vector2(760, 850)
 const BIOME_IDS: Array[String] = ["frost_grove", "ember_marsh"]
 const RESOURCE_COLUMNS := {"tree": 0, "rock": 1, "berry": 2, "herb": 3, "crystal": 4}
 const RESOURCE_SPRITE := Vector2(32, 48)
 const SOLID_RESOURCES: Array[String] = ["tree", "rock", "crystal"]
 var biomes: Array[KingdomBiome] = []
+var ruins: KingdomRuins
 var walk_grid := KingdomWalkGrid.new()
 var spawn_point := VILLAGE_SPAWN
 var resource_atlas: Texture2D
@@ -150,61 +150,9 @@ func _biome_near(cell: Vector2i, margin: int) -> bool:
 			return true
 	return false
 func _build_dungeon_map() -> void:
-	if atlas_tile_set == null:
-		return
-	var map_file := FileAccess.open("res://assets/vendor/kenney/sample_indoor.json", FileAccess.READ)
-	if map_file == null:
-		push_warning("Kenney indoor map not found.")
-		return
-	var parsed: Variant = JSON.parse_string(map_file.get_as_text())
-	if not parsed is Dictionary:
-		push_error("Kenney indoor map JSON is invalid.")
-		return
-	var backdrop := Polygon2D.new()
-	backdrop.name = "Dungeon_Backdrop"
-	backdrop.position = Vector2(3200, 0)
-	backdrop.polygon = PackedVector2Array([Vector2.ZERO, Vector2(3200, 0), Vector2(3200, 3200), Vector2(0, 3200)])
-	backdrop.color = Color("#202b2d")
-	backdrop.z_index = -20
-	add_child(backdrop)
-	var map_width: int = int(parsed.width)
-	var layers: Array = parsed.layers
-	for layer_index in range(layers.size()):
-		var layer_info: Dictionary = layers[layer_index]
-		var map_layer := TileMapLayer.new()
-		map_layer.name = "Dungeon_" + String(layer_info.name).replace("/", "_")
-		map_layer.tile_set = atlas_tile_set
-		map_layer.position = Vector2(3200, 0)
-		map_layer.scale = Vector2(2, 2)
-		map_layer.z_index = -10 + layer_index
-		add_child(map_layer)
-		var cells: Array = layer_info.data
-		for i in range(cells.size()):
-			var gid := int(cells[i])
-			if gid <= 0:
-				continue
-			var atlas_index := gid - 1
-			var atlas_coords := Vector2i(atlas_index % ATLAS_COLUMNS, int(atlas_index / ATLAS_COLUMNS))
-			map_layer.set_cell(Vector2i(i % map_width, int(i / map_width)), 0, atlas_coords)
-	dungeon_loaded = true
-	_add_dungeon_walls()
-func _add_rect_obstacle(obstacle_name: String, position: Vector2, dimensions: Vector2) -> void:
-	var body := StaticBody2D.new()
-	body.name = obstacle_name
-	body.collision_layer = 1
-	body.collision_mask = 0
-	var collision := CollisionShape2D.new()
-	var rectangle := RectangleShape2D.new()
-	rectangle.size = dimensions
-	collision.shape = rectangle
-	collision.position = position + dimensions * 0.5
-	body.add_child(collision)
-	add_child(body)
-func _add_dungeon_walls() -> void:
-	_add_rect_obstacle("DungeonWallNorth", Vector2(3424, 256), Vector2(672, 20))
-	_add_rect_obstacle("DungeonWallSouth", Vector2(3424, 748), Vector2(672, 20))
-	_add_rect_obstacle("DungeonWallWest", Vector2(3424, 256), Vector2(20, 512))
-	_add_rect_obstacle("DungeonWallEast", Vector2(4076, 256), Vector2(20, 512))
+	ruins = KingdomRuins.new()
+	add_child(ruins)
+	dungeon_loaded = ruins.rooms.size() == 6
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
@@ -235,7 +183,7 @@ func _generate_world_entities() -> void:
 		enemies.append({"position": frost_enemy_pos, "kind": "wraith" if i % 2 == 0 else "wolf", "hp": frost_hp, "max_hp": frost_hp, "alive": true, "respawn": 0.0})
 		var marsh_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(2100, 2880))
 		enemies.append({"position": marsh_enemy_pos, "kind": "boar" if i % 2 == 0 else "slime", "hp": 72 if i % 2 == 0 else 52, "max_hp": 72 if i % 2 == 0 else 52, "alive": true, "respawn": 0.0})
-	enemies.append({"position": Vector2(4000, 500), "kind": "boss", "hp": 180, "max_hp": 180, "alive": true, "respawn": 0.0})
+	ruins.ensure_enemies(self)
 
 func biome_at(world_position: Vector2) -> KingdomBiome:
 	for biome in biomes:
@@ -244,8 +192,15 @@ func biome_at(world_position: Vector2) -> KingdomBiome:
 	return null
 func is_walkable(world_position: Vector2) -> bool:
 	if world_position.x >= FOREST_SIZE:
-		return DUNGEON_ROOM.has_point(world_position)
+		return ruins.is_walkable(world_position)
 	return walk_grid.is_walkable(world_position)
+## Terrain-only melee visibility, sampled more finely than a half tile.
+func clear_terrain_between(a: Vector2, b: Vector2) -> bool:
+	var steps := maxi(1, ceili(a.distance_to(b) / 8.0))
+	for i in range(1, steps):
+		if not is_walkable(a.lerp(b, float(i)/steps)):
+			return false
+	return true
 ## Step an enemy, sliding along obstacles instead of passing through them.
 func move_enemy(enemy: Dictionary, motion: Vector2) -> void:
 	for step: Vector2 in [motion, Vector2(motion.x, 0), Vector2(0, motion.y)]:
@@ -264,7 +219,7 @@ func settle_entities() -> void:
 			taken.append(node.position)
 	refresh_resources()
 func safe_position(world_position: Vector2) -> Vector2:
-	return world_position if world_position.x >= FOREST_SIZE else walk_grid.nearest_reachable(world_position)
+	return ruins.safe_position(world_position) if world_position.x >= FOREST_SIZE else walk_grid.nearest_reachable(world_position)
 func refresh_resources() -> void:
 	for body in resource_bodies.get_children():
 		body.queue_free()
@@ -285,6 +240,7 @@ func refresh_resources() -> void:
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
+	animation_time += delta
 	var changed := false
 	var resources_changed := false
 	for node in resources:
@@ -295,7 +251,8 @@ func _process(delta: float) -> void:
 				node.amount = 3 if node.kind == "tree" else 2
 				resources_changed = true
 	for enemy in enemies:
-		if not enemy.alive:
+		enemy.hit_flash = maxf(0.0, float(enemy.get("hit_flash", 0.0)) - delta)
+		if not enemy.alive and not enemy.get("ruins", false):
 			enemy.respawn -= delta
 			if enemy.respawn <= 0.0:
 				enemy.alive = true
@@ -308,7 +265,6 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	_draw_portal(FOREST_PORTAL)
-	_draw_portal(DUNGEON_PORTAL)
 	for structure in structures:
 		_draw_structure(structure)
 	for node in resources:

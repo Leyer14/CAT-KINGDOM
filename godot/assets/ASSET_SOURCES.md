@@ -66,3 +66,8 @@ The sources and license claims below were checked against their author pages. Th
 - Ownership: original project artwork already maintained in this repository; not a third-party pack.
 - Contents: hero, villager variants, slime, wolf, boar, wraith, boss, chest, crystal, herb, tree, rock, flowers, mushroom, log, lantern, crate, sign and campfire.
 - Use in Godot: enemy and world-object atlas regions, complementing the imported CC0 environment and skristi player animations.
+
+
+## Ancient Ruins — original CAT KINGDOM art
+
+`assets/ruins/ancient_tiles.png`, `ancient_props.png`, `ancient_mosaics.png` and `torch_glow.png` are original pixel art/effects authored for CAT KINGDOM. Source: deterministic pixel painters in `tools/generate_ruins.py`; no third-party images, sampled game assets, external fonts or generated image service are used. Tiles are 16×16 pixels; props are 48×64 cells. The dungeon room layouts, lunar inscription/puzzle and encounter progression are original. Existing Kenney/skristi attribution above remains unchanged.

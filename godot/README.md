@@ -11,7 +11,7 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 - Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
 - Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
-- Touch joystick, five mobile action buttons (including dodge), keyboard controls, forest/dungeon minimap and pause/save/exit menu.
+- Desktop keyboard and mouse controls, six-room dungeon minimap and pause/save/exit menu. Current target: Windows 10/11 x64 only. Legacy touch scripts are retained but are not part of current acceptance.
 - Combat, dodge invulnerability, enemy pursuit/respawn and hit flashes, forest guardian boss, resource gathering/regeneration, berry healing, village trader, campfire building/healing, weapon upgrades, hunt/gathering quests, a short story finale, day/night tint, sound toggle and persistent saves.
 - In-game credits dialog and asset/license ledger at assets/ASSET_SOURCES.md.
 
@@ -27,15 +27,34 @@ The separate Android workflow exports an ARM64 debug APK. It uses a temporary CI
 
 ## Current limitations — not release-ready yet
 
-- Current world has a forest village and one small indoor ruin chamber. More hand-authored regions, biomes and dungeon rooms remain to be built.
+- Current world has a forest village, two biomes and the six-room Ancient Ruins dungeon. The rest of the full game campaign is not complete.
 - Village and biome obstacles use tile footprints. Enemy pursuit slides along static terrain but does not yet find routes around obstacles or avoid harvestable nodes.
 - Frost Grove and Ember Marsh use original 16px tilesets, animated waterways and bridges. The shrines and arches are landmarks, not quest encounters yet.
 - Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
-- No physical Android device compatibility/performance test has been completed.
-- The Android debug build must not be presented as a store-ready release; a private release keystore and final app identity/signing are still required.
+- Windows 10/11 x64 is the current target. Automated Linux GL checks do not establish native Windows hardware compatibility. Android/APK delivery is out of scope.
 
 ## Biome maintenance
 
 The art and layouts under `assets/biomes` are original CAT KINGDOM work. Edit `tools/biome_art.py` and `tools/generate_biomes.py`, then run `python3 tools/generate_biomes.py` with Pillow and NumPy installed. Use `--check` to compare the committed maps and decoded pixels. No Python is needed at runtime.
 
 From this folder run `godot --headless --import`, then `godot --headless --script res://tests/world_test.gd` and `godot --headless --script res://tests/smoke_test.gd`. Each test uses a separate save. The world suite checks routes on the static grid, physics clearance, movement across bridges, water barriers and migration from older terrain.
+
+
+## Ancient Ruins (original pixel art)
+
+Enter the eastern forest portal with **E** (or right-click nearby). Six persistent rooms:
+
+1. **Overgrown Vestibule** — safe ancestral fire, healing supplies, inscribed guidance and a cracked masonry secret.
+2. **Spike Gallery** — staggered chasms with stone bridges, amber-warning spike traps, a sentinel and a locked bronze door.
+3. **Moon Archive** — bookshelves, a readable Russian clue, ordered rune puzzle and sealed bronze-key coffer.
+4. **Flooded Forge** — animated water, cross-shaped bridges, two sentinels, rare ore, supplies and a sealed lever.
+5. **Guardian Sanctuary** — two-phase ancient guardian with visible wind-up, dodgeable area slams and the Heart of the Forest relic.
+6. **Root Cache** — optional irregular annex with one-time treasure, rare crystal and moon moss.
+
+Progression: archive runes → bronze key → gallery lock → forge sentinels/lever → guardian → relic → trader finale. Defeated dungeon enemies, consumed keys, opened chests, collected rare nodes, discovered secrets, rune progress, seals and current room survive saves. Forest enemies/resources retain their original regeneration. Older saves retain inventory/story progress and migrate to valid dungeon positions.
+
+Desktop controls: **WASD / arrows** move, **F / left mouse** attack (mouse aims), **E / right mouse** interact, **Space** dodge, **R** eat berry, **Esc** pause, **F5** quick-save, **F9** quick-load. **B/U/Q** retain campfire/weapon/quest shortcuts. A nearby-object prompt explains each interaction.
+
+Original art is baked with `python3 tools/generate_ruins.py` (Pillow required for authoring only). `--check` compares decoded RGBA pixels. Runtime uses 16px TileMapLayers with matching physical collision/walkability, original 48×64 pixel props, carved mosaic inlays and small torch-light VFX; no external source art is used for these dungeon sheets.
+
+Run `godot --headless --script res://tests/ruins_test.gd` in addition to the two existing suites. It checks all six room routes, 2,552 open and 1,048 blocked physics cells, real movement/bridge/water/dodge behavior, full lock/puzzle/combat/relic progression, death recovery, scene-recreated saves and legacy migration. Test positions are fixtures; the separate recorded keyboard walkthrough is stronger end-to-end input evidence. A passing suite or export does not make the entire game release-ready.

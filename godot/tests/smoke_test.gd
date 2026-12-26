@@ -22,7 +22,7 @@ func _run_tests() -> void:
 	await process_frame
 	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
 		return
-	if not _expect(game.world.dungeon_loaded and game.world.get_node_or_null("Dungeon_Floor") != null, "indoor dungeon map loads"):
+	if not _expect(game.world.dungeon_loaded and game.world.ruins.rooms.size() == 6, "indoor dungeon map loads"):
 		return
 	if not _expect(game.world.biomes.size() == 2, "frost grove and ember marsh biomes are loaded"):
 		return
@@ -51,7 +51,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(game.world.original_atlas != null, "original enemy and prop atlas loads"):
 		return
-	if not _expect(not game.world.is_walkable(Vector2(1200, 800)) and game.world.get_node_or_null("DungeonWallNorth") != null, "water and dungeon collision barriers are built"):
+	if not _expect(not game.world.is_walkable(Vector2(1200, 800)) and not game.world.is_walkable(game.world.ruins.point(0, Vector2i(0, 10))), "water and dungeon collision barriers are built"):
 		return
 	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
 		return
@@ -128,10 +128,13 @@ func _run_tests() -> void:
 		return
 	game.player.facing = Vector2.DOWN
 	game.player.attack_timer = 0.0
+	# Combat fixture is on clear terrain; the trader stands beside masonry.
+	game.player.position = game.world.FOREST_PORTAL + Vector2(-70, 0)
 	game.world.enemies.append({"position": game.player.position + Vector2(0, 40), "kind": "boss", "hp": 28, "max_hp": 28, "alive": true, "respawn": 0.0})
 	game.player.do_attack()
 	if not _expect(game.boss_defeated, "forest guardian can be defeated"):
 		return
+	game.player.position = game.trader.position
 	game.player.gather()
 	if not _expect(game.story_stage == 3, "returning to the trader completes the story"):
 		return

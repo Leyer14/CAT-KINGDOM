@@ -41,6 +41,12 @@ var game_minutes := 480.0
 var toast_time := 0.0
 var enemy_hit_cooldown := 0.0
 var current_biome: KingdomBiome
+var overworld_panel: PanelContainer
+var ruins_panel: PanelContainer
+var ruins_title: Label
+var ruins_status: Label
+var ruins_objective: Label
+var interaction_hint: Label
 func _ready() -> void:
 	add_to_group("game_root")
 	world = WorldScript.new()
@@ -66,6 +72,7 @@ func _build_hud() -> void:
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
 	var panel := PanelContainer.new()
+	overworld_panel = panel
 	panel.position = Vector2(14, 14)
 	panel.custom_minimum_size = Vector2(290, 190)
 	panel.add_theme_stylebox_override("panel", _panel_style())
@@ -125,7 +132,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · Esc пауза · B костёр · U меч"
+	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · R ягода · Esc пауза"
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
@@ -141,6 +148,44 @@ func _build_hud() -> void:
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
 	_build_pause_menu(layer)
+	_build_ruins_hud(layer)
+func _build_ruins_hud(layer: CanvasLayer) -> void:
+	ruins_panel = PanelContainer.new()
+	ruins_panel.position = Vector2(14, 14)
+	ruins_panel.custom_minimum_size = Vector2(718, 96)
+	var style := _panel_style()
+	style.bg_color = Color("#15232eea")
+	style.border_color = Color("#a99674")
+	ruins_panel.add_theme_stylebox_override("panel", style)
+	layer.add_child(ruins_panel)
+	var stack := VBoxContainer.new()
+	ruins_panel.add_child(stack)
+	ruins_title = Label.new()
+	ruins_title.add_theme_font_size_override("font_size", 19)
+	ruins_title.add_theme_color_override("font_color", Color("#efddb5"))
+	stack.add_child(ruins_title)
+	ruins_status = Label.new()
+	ruins_status.add_theme_font_size_override("font_size", 13)
+	ruins_status.add_theme_color_override("font_color", Color("#a8d5cd"))
+	stack.add_child(ruins_status)
+	ruins_objective = Label.new()
+	ruins_objective.add_theme_font_size_override("font_size", 12)
+	stack.add_child(ruins_objective)
+	interaction_hint = Label.new()
+	interaction_hint.position = Vector2(150, 494)
+	interaction_hint.size = Vector2(660, 34)
+	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	interaction_hint.add_theme_font_size_override("font_size", 15)
+	interaction_hint.add_theme_color_override("font_color", Color("#f5e7bd"))
+	interaction_hint.add_theme_color_override("font_shadow_color", Color("#101f2b"))
+	interaction_hint.add_theme_constant_override("shadow_offset_x", 2)
+	interaction_hint.add_theme_constant_override("shadow_offset_y", 2)
+	layer.add_child(interaction_hint)
+	toast_label.position = Vector2(130, 122)
+	toast_label.size = Vector2(700, 66)
+	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.add_theme_font_size_override("font_size", 17)
 func _setup_audio() -> void:
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.volume_db = -9.0
@@ -275,19 +320,39 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
 	_update_enemies(delta)
+	world.ruins.tick(self, delta)
+	_update_ruins_hud()
 	_update_footsteps(delta)
 	_update_region()
 	_update_clock()
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			var aim := player.get_local_mouse_position()
+			if aim.length() > 0.5:
+				player.facing = aim.normalized()
+			player.do_attack()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			player.gather()
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.physical_keycode:
+		KEY_F5:
+			_save_game()
+			_show_toast("Игра сохранена · F9 загрузить")
+		KEY_F9:
+			_load_game()
+			_update_hud()
+			_show_toast("Сохранение загружено")
 		KEY_ESCAPE:
 			_toggle_pause()
 		KEY_B:
 			build_campfire()
 		KEY_U:
 			upgrade_weapon()
+		KEY_R:
+			eat_berry()
 		KEY_Q:
 			_claim_quests()
 func _update_region() -> void:
@@ -310,7 +375,7 @@ func _update_clock() -> void:
 		tint = Color("#8794c4")
 	elif hour >= 18:
 		tint = Color("#e9b18a")
-	world.modulate = tint
+	world.modulate = Color.WHITE if player.in_dungeon else tint
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
 	var target_index := -1
@@ -321,7 +386,7 @@ func _on_attack() -> void:
 			continue
 		var offset: Vector2 = enemy.position - player.position
 		var distance := offset.length()
-		if distance < best_distance and (distance == 0.0 or player.facing.dot(offset.normalized()) > 0.05):
+		if distance < best_distance and world.clear_terrain_between(player.position, enemy.position) and (distance == 0.0 or player.facing.dot(offset.normalized()) > 0.05):
 			target_index = i
 			best_distance = distance
 	if target_index >= 0:
@@ -335,11 +400,13 @@ func _on_attack() -> void:
 			kills += 1
 			var xp_reward := 100 if enemy.kind == "boss" else 18
 			var coin_reward := 25 if enemy.kind == "boss" else (4 if enemy.kind == "slime" else 7)
-			if enemy.kind == "boss":
+			if enemy.kind == "boss" and not enemy.get("ruins", false):
 				boss_defeated = true
+			if enemy.get("ruins", false):
+				world.ruins.enemy_defeated(enemy)
 			xp += xp_reward
 			coins += coin_reward
-			_show_toast("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты")
+			_show_toast("Страж повержен! Забери Сердце леса с пьедестала" if enemy.get("ruins", false) and enemy.kind == "boss" else ("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты"))
 		else:
 			_show_toast("Попадание!")
 		world.queue_redraw()
@@ -348,16 +415,12 @@ func _on_attack() -> void:
 		_show_toast("Удар в воздух")
 	_update_hud()
 func _on_gather_requested() -> void:
-	var portal_position: Vector2 = world.FOREST_PORTAL if not player.in_dungeon else world.DUNGEON_PORTAL
-	if player.position.distance_to(portal_position) < 110.0:
-		if not player.in_dungeon:
-			player.in_dungeon = true
-			player.position = world.DUNGEON_PORTAL + Vector2(90, 0)
-			_show_toast("Ты вошёл в древние руины. Лесной страж где-то здесь!")
-		else:
-			player.in_dungeon = false
-			player.position = world.FOREST_PORTAL + Vector2(-70, 0)
-			_show_toast("Ты вернулся в лесную деревню")
+	if player.in_dungeon:
+		world.ruins.interact(self)
+		return
+	if player.position.distance_to(world.FOREST_PORTAL) < 110.0:
+		world.ruins.enter(self, 0, Vector2i(4, 10))
+		_show_toast("Древние руины · E осмотреть · начни с огня и сундука")
 		_save_game()
 		return
 	for structure in world.structures:
@@ -519,6 +582,11 @@ func _update_enemies(delta: float) -> void:
 	for enemy in world.enemies:
 		if not enemy.alive:
 			continue
+		var dungeon_enemy: bool = enemy.get("ruins", false)
+		if dungeon_enemy != player.in_dungeon:
+			continue
+		if dungeon_enemy and (enemy.get("room", -1) != world.ruins.current_room or enemy.kind == "boss"):
+			continue
 		var offset: Vector2 = player.position - enemy.position
 		var distance := offset.length()
 		if distance < 240.0 and distance > 34.0:
@@ -529,19 +597,41 @@ func _update_enemies(delta: float) -> void:
 				continue
 			enemy_hit_cooldown = 1.1
 			var damage := 15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7)
-			player.take_damage(damage)
-			_show_toast("Лесной страж наносит тяжёлый удар!" if enemy.kind == "boss" else "Враг ранил тебя!")
-			if player.health <= 0:
-				player.health = 60
-				player.health_changed.emit(player.health)
-				player.position = world.get_spawn_point()
-				coins = maxi(0, coins - 10)
-				_show_toast("Ты потерял сознание. -10 монет")
-			_save_game()
+			_damage_player(damage, "Враг ранил тебя!")
+func _damage_player(amount: int, message: String) -> void:
+	if player.invulnerable_timer > 0.0:
+		return
+	player.take_damage(amount)
+	_show_toast(message)
+	if player.health <= 0:
+		player.health = 60
+		player.invulnerable_timer = 2.0
+		player.dodge_timer = 0.0
+		coins = maxi(0, coins-10)
+		if player.in_dungeon:
+			world.ruins.enter(self, 0, Vector2i(6, 12))
+		else:
+			player.position = world.get_spawn_point()
+		_show_toast("Ты очнулся у безопасного огня. Потеряно 10 монет")
+	_update_hud()
+	_save_game()
+func _update_ruins_hud() -> void:
+	if ruins_panel == null:
+		return
+	overworld_panel.visible = not player.in_dungeon
+	ruins_panel.visible = player.in_dungeon
+	interaction_hint.visible = player.in_dungeon
+	if player.in_dungeon:
+		var dungeon := world.ruins
+		ruins_title.text = "ДРЕВНИЕ РУИНЫ  /  " + dungeon.TITLES[dungeon.current_room].to_upper()
+		ruins_status.text = "Здоровье %d/100   ·   Силы %d   ·   Ягоды %d [R]   ·   Монеты %d   ·   Ключи %d" % [player.health, int(player.stamina), berries, coins, dungeon.keys.size()]
+		ruins_objective.text = dungeon.objective()
+		interaction_hint.text = dungeon.hint
 func _show_toast(message: String) -> void:
 	toast_label.text = message
-	toast_time = 1.7
+	toast_time = 4.5 if player.in_dungeon else 2.5
 func _update_hud(_value = null) -> void:
+	_update_ruins_hud()
 	if not is_instance_valid(player) or not is_instance_valid(hp_label):
 		return
 	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
@@ -576,6 +666,7 @@ func _save_game() -> void:
 	cfg.set_value("progress", "sound_enabled", sound_enabled)
 	cfg.set_value("progress", "game_day", game_day)
 	cfg.set_value("progress", "game_minutes", game_minutes)
+	cfg.set_value("dungeon", "state", world.ruins.save_state())
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
@@ -608,12 +699,27 @@ func _load_game() -> void:
 		sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
+	world.ruins.restore(cfg.get_value("dungeon", "state", {}))
 	for key in ["structures", "resources", "enemies"]:
+		if not cfg.has_section_key("world", key):
+			continue
 		var saved: Array = cfg.get_value("world", key, [])
 		var target: Array = world.structures if key == "structures" else (world.resources if key == "resources" else world.enemies)
 		target.clear()
 		for entry in saved:
 			if entry is Dictionary:
 				target.append(entry)
+	# The former one-room boss is replaced, not duplicated, when migrating old saves.
+	for index in range(world.enemies.size()-1, -1, -1):
+		var enemy := world.enemies[index]
+		if enemy.position.x >= 3200 and not enemy.get("ruins", false):
+			world.enemies.remove_at(index)
+	world.ruins.ensure_enemies(world)
 	world.settle_entities()
-	player.position = world.safe_position(player.position)
+	player.dungeon_bounds = world.ruins.bounds(world.ruins.current_room)
+	if player.in_dungeon:
+		player.position = world.ruins.safe_position(player.position)
+	else:
+		player.position = world.walk_grid.nearest_reachable(player.position if player.position.x < 3200 else world.get_spawn_point())
+	player.sync_camera_bounds()
+	player.camera.reset_smoothing()
