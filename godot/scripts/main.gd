@@ -141,9 +141,7 @@ func _build_hud() -> void:
 	toast_label.add_theme_font_size_override("font_size", 20)
 	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
 	layer.add_child(toast_label)
-	virtual_controls = ControlsScript.new()
-	virtual_controls.name = "VirtualControls"
-	layer.add_child(virtual_controls)
+	# Desktop target: do not place a full-screen touch Control over mouse input.
 	var mini_map := MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)

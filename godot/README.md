@@ -4,7 +4,7 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 
 ## Current playable foundation
 
-- Godot 4.4.1, mobile GL Compatibility renderer, landscape Android layout.
+- Godot 4.4.1, GL Compatibility renderer, landscape desktop layout (Windows 10/11 x64 target).
 - Kenney Roguelike/RPG 16×16 atlas (CC0) and a converted 100×100 Tiled sample map.
 - A generated forest canopy and flower scatter layered over the imported tilemap.
 - Two additional explorable sub-biomes inside the forest map: the Frost Grove with rare crystals and wraith patrols, and the Ember Marsh with medicinal herbs and tougher wildlife.
@@ -58,3 +58,10 @@ Desktop controls: **WASD / arrows** move, **F / left mouse** attack (mouse aims)
 Original art is baked with `python3 tools/generate_ruins.py` (Pillow required for authoring only). `--check` compares decoded RGBA pixels. Runtime uses 16px TileMapLayers with matching physical collision/walkability, original 48×64 pixel props, carved mosaic inlays and small torch-light VFX; no external source art is used for these dungeon sheets.
 
 Run `godot --headless --script res://tests/ruins_test.gd` in addition to the two existing suites. It checks all six room routes, 2,552 open and 1,048 blocked physics cells, real movement/bridge/water/dodge behavior, full lock/puzzle/combat/relic progression, death recovery, scene-recreated saves and legacy migration. Test positions are fixtures; the separate recorded keyboard walkthrough is stronger end-to-end input evidence. A passing suite or export does not make the entire game release-ready.
+
+
+### Reproducible input evidence
+
+`tests/input_test.gd` sends real mouse-button and R-key events through Godot's input dispatcher. It guards against an invisible full-screen UI layer intercepting desktop clicks. Run it alongside the other suites.
+
+`godot --path godot --audio-driver Dummy --script res://tools/keyboard_walkthrough.gd -- /absolute/proof/directory` runs a fresh, fully active six-room playthrough via ordinary keyboard events and movement inputs, including all five fights, the secret annex, rune puzzle, F5/F9 save/load and return to the forest. Use a real GL display (or `xvfb-run -a` on Linux), **not** `--headless`. Only the initial position outside the forest portal is a fixture; subsequent motion, interactions, combat, healing and dodge use controls. It captures genuine game frames and a final JSON state; it does not alter health, enemy HP, inventory or progress flags to pass. This is not a substitute for native Windows playtesting.

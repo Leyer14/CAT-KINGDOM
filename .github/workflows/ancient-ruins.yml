@@ -33,7 +33,7 @@ jobs:
           for script in godot/scripts/*.gd; do
             godot --headless --path godot --check-only --script "res://${script#godot/}" 2>&1 | tee -a parse.log
           done
-          for suite in smoke_test world_test ruins_test; do
+          for suite in smoke_test world_test ruins_test input_test; do
             godot --headless --path godot --script "res://tests/$suite.gd" 2>&1 | tee "$suite.log"
           done
           godot --headless --path godot --quit-after 120 2>&1 | tee launch.log
