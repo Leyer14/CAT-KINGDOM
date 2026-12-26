@@ -5,6 +5,9 @@ var pack_gameplay: Node2D
 var farm: Node2D
 var village: Node2D
 var appearance_menu: Control
+var title_screen: CanvasLayer
+var settings_menu: Control
+var settings_layer: CanvasLayer
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
@@ -129,9 +132,54 @@ func _ready() -> void:
 	village = preload("res://villagers/village_life.gd").new()
 	village.game = self
 	add_child(village)
+	if DisplayServer.get_name() == "headless":
+		_load_game()
+		_update_music()
+		_update_hud()
+	else:
+		_update_music()
+		_update_hud()
+		_create_settings_menu()
+		_show_title_screen()
+func _create_settings_menu() -> void:
+	settings_layer = CanvasLayer.new()
+	settings_layer.name = "SettingsLayer"
+	settings_layer.layer = 40
+	settings_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(settings_layer)
+	settings_menu = preload("res://scripts/settings_menu.gd").new()
+	settings_menu.name = "SettingsMenu"
+	settings_layer.add_child(settings_menu)
+
+func _show_title_screen() -> void:
+	title_screen = preload("res://scripts/title_screen.gd").new()
+	title_screen.name = "TitleScreen"
+	title_screen.game = self
+	add_child(title_screen)
+	get_tree().paused = true
+
+func _continue_game() -> void:
+	if title_screen == null:
+		return
 	_load_game()
-	_update_music()
 	_update_hud()
+	title_screen.queue_free()
+	title_screen = null
+	get_tree().paused = false
+	_show_toast("С возвращением в королевство!")
+
+func _start_new_game() -> void:
+	get_tree().paused = false
+	for suffix in ["", ".bak", ".tmp"]:
+		var path := ProjectSettings.globalize_path(save_path + suffix)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	get_tree().reload_current_scene()
+
+func _open_settings() -> void:
+	if settings_menu != null and is_instance_valid(settings_menu):
+		settings_menu.open_menu()
+
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUD"
@@ -139,83 +187,119 @@ func _build_hud() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	overworld_panel = panel
-	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(290, 190)
+	panel.position = Vector2(12, 12)
+	panel.custom_minimum_size = Vector2(224, 88)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(panel)
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 3)
+	stack.add_theme_constant_override("separation", 2)
 	panel.add_child(stack)
-	var title := Label.new()
-	title.text = "CAT KINGDOM  ·  WILDWOOD"
-	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 15)
-	stack.add_child(title)
+	var heading := Label.new()
+	heading.text = "CAT KINGDOM  ·  WILDWOOD"
+	heading.add_theme_font_size_override("font_size", 11)
+	heading.add_theme_color_override("font_color", Color("#f3d69a"))
+	stack.add_child(heading)
 	clock_label = Label.new()
+	clock_label.add_theme_font_size_override("font_size", 11)
 	stack.add_child(clock_label)
 	hp_label = Label.new()
+	hp_label.add_theme_font_size_override("font_size", 12)
+	hp_label.add_theme_color_override("font_color", Color("#f0a08c"))
 	stack.add_child(hp_label)
 	stamina_label = Label.new()
+	stamina_label.add_theme_font_size_override("font_size", 12)
+	stamina_label.add_theme_color_override("font_color", Color("#e8d18c"))
 	stack.add_child(stamina_label)
+
+	var resources_panel := PanelContainer.new()
+	resources_panel.position = Vector2(250, 12)
+	resources_panel.custom_minimum_size = Vector2(330, 34)
+	resources_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(resources_panel)
 	resource_label = Label.new()
-	resource_label.add_theme_font_size_override("font_size", 11)
-	stack.add_child(resource_label)
+	resource_label.add_theme_font_size_override("font_size", 12)
+	resource_label.add_theme_color_override("font_color", Color("#d6e2c7"))
+	resource_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	resources_panel.add_child(resource_label)
+
+	var quest_card := PanelContainer.new()
+	quest_card.name = "QuestCard"
+	quest_card.anchor_top = 1.0
+	quest_card.anchor_bottom = 1.0
+	quest_card.offset_left = 12
+	quest_card.offset_right = 322
+	quest_card.offset_top = -112
+	quest_card.offset_bottom = -48
+	quest_card.visible = false
+	quest_card.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(quest_card)
 	quest_label = Label.new()
 	quest_label.add_theme_font_size_override("font_size", 11)
 	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
 	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(quest_label)
-	var quest_button := Button.new()
-	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
-	quest_button.custom_minimum_size = Vector2(0, 30)
-	quest_button.add_theme_font_size_override("font_size", 11)
-	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	quest_button.pressed.connect(_claim_quests)
-	stack.add_child(quest_button)
+	quest_card.add_child(quest_label)
+
+	var quest_toggle := Button.new()
+	quest_toggle.text = "ЗАДАНИЯ  ▾"
+	quest_toggle.anchor_top = 1.0
+	quest_toggle.anchor_bottom = 1.0
+	quest_toggle.offset_left = 12
+	quest_toggle.offset_right = 116
+	quest_toggle.offset_top = -42
+	quest_toggle.offset_bottom = -10
+	quest_toggle.add_theme_font_size_override("font_size", 10)
+	quest_toggle.add_theme_stylebox_override("normal", _button_style(Color("#405b43")))
+	quest_toggle.pressed.connect(func():
+		quest_card.visible = not quest_card.visible
+		quest_toggle.text = "ЗАДАНИЯ  ▴" if quest_card.visible else "ЗАДАНИЯ  ▾"
+	)
+	layer.add_child(quest_toggle)
+
+	var quick_panel := PanelContainer.new()
+	quick_panel.anchor_left = 1.0
+	quick_panel.anchor_right = 1.0
+	quick_panel.anchor_top = 1.0
+	quick_panel.anchor_bottom = 1.0
+	quick_panel.offset_left = -378
+	quick_panel.offset_right = -12
+	quick_panel.offset_top = -52
+	quick_panel.offset_bottom = -10
+	quick_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(quick_panel)
+	var quick_bar := HBoxContainer.new()
+	quick_bar.add_theme_constant_override("separation", 6)
+	quick_panel.add_child(quick_bar)
 	var bag_button := Button.new()
-	bag_button.name = "OpenInventory"
-	bag_button.text = "РЮКЗАК И СНАРЯЖЕНИЕ  ·  I"
-	bag_button.custom_minimum_size = Vector2(0, 28)
-	bag_button.add_theme_font_size_override("font_size", 11)
+	bag_button.text = "РЮКЗАК  [I]"
+	bag_button.custom_minimum_size = Vector2(108, 30)
+	bag_button.add_theme_font_size_override("font_size", 10)
 	bag_button.pressed.connect(func(): pack_gameplay.open())
-	stack.add_child(bag_button)
+	quick_bar.add_child(bag_button)
 	var eat_button := Button.new()
-	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
-	eat_button.custom_minimum_size = Vector2(0, 28)
+	eat_button.text = "ЯГОДА  [R]"
+	eat_button.custom_minimum_size = Vector2(100, 30)
 	eat_button.add_theme_font_size_override("font_size", 10)
 	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
 	eat_button.pressed.connect(eat_berry)
-	stack.add_child(eat_button)
-	var credits_button := Button.new()
-	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
-	credits_button.custom_minimum_size = Vector2(0, 26)
-	credits_button.add_theme_font_size_override("font_size", 9)
-	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	var credits_dialog := AcceptDialog.new()
-	credits_dialog.title = "Авторы и лицензии"
-	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\n\nТайлы, окружение и звуки: Kenney, CC0 1.0.\nhttps://kenney.nl\n\nОригинальные враги и предметы: CAT KINGDOM."
-	layer.add_child(credits_dialog)
-	credits_button.pressed.connect(credits_dialog.popup_centered)
-	stack.add_child(credits_button)
+	quick_bar.add_child(eat_button)
 	var pause_button := Button.new()
-	pause_button.text = "Ⅱ  ПАУЗА"
-	pause_button.custom_minimum_size = Vector2(0, 26)
-	pause_button.add_theme_font_size_override("font_size", 9)
+	pause_button.text = "ПАУЗА  [Esc]"
+	pause_button.custom_minimum_size = Vector2(112, 30)
+	pause_button.add_theme_font_size_override("font_size", 10)
 	pause_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
 	pause_button.pressed.connect(_toggle_pause)
-	stack.add_child(pause_button)
-	var help := Label.new()
-	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · I рюкзак · C облик · H ферма · G добыча · R ягода · 1–4 оружие · U улучшить · Esc пауза"
-	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help.add_theme_font_size_override("font_size", 9)
-	help.add_theme_color_override("font_color", Color("#cbd9c5"))
-	stack.add_child(help)
+	quick_bar.add_child(pause_button)
+
 	toast_label = Label.new()
-	toast_label.position = Vector2(320, 24)
-	toast_label.add_theme_font_size_override("font_size", 20)
+	toast_label.position = Vector2(250, 120)
+	toast_label.size = Vector2(460, 54)
+	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	toast_label.add_theme_font_size_override("font_size", 16)
 	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
+	toast_label.add_theme_color_override("font_shadow_color", Color("#10221b"))
+	toast_label.add_theme_constant_override("shadow_outline_size", 3)
 	layer.add_child(toast_label)
-	# Desktop target: do not place a full-screen touch Control over mouse input.
 	var mini_map := MiniMapScript.new()
 	mini_map.name = "MiniMap"
 	layer.add_child(mini_map)
@@ -346,15 +430,15 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_panel.anchor_right = 0.5
 	pause_panel.anchor_top = 0.5
 	pause_panel.anchor_bottom = 0.5
-	pause_panel.offset_left = -160
-	pause_panel.offset_right = 160
-	pause_panel.offset_top = -140
-	pause_panel.offset_bottom = 140
+	pause_panel.offset_left = -170
+	pause_panel.offset_right = 170
+	pause_panel.offset_top = -170
+	pause_panel.offset_bottom = 170
 	pause_panel.add_theme_stylebox_override("panel", _panel_style())
 	pause_panel.visible = false
 	layer.add_child(pause_panel)
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 10)
+	stack.add_theme_constant_override("separation", 9)
 	pause_panel.add_child(stack)
 	var title := Label.new()
 	title.text = "ПАУЗА"
@@ -364,23 +448,28 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	stack.add_child(title)
 	var resume := Button.new()
 	resume.text = "ПРОДОЛЖИТЬ"
-	resume.custom_minimum_size = Vector2(260, 42)
+	resume.custom_minimum_size = Vector2(280, 38)
 	resume.pressed.connect(_toggle_pause)
 	stack.add_child(resume)
 	var save_button := Button.new()
 	save_button.text = "СОХРАНИТЬ ИГРУ"
-	save_button.custom_minimum_size = Vector2(260, 42)
+	save_button.custom_minimum_size = Vector2(280, 38)
 	save_button.pressed.connect(_save_from_pause)
 	stack.add_child(save_button)
+	var settings_button := Button.new()
+	settings_button.text = "НАСТРОЙКИ ГРАФИКИ И ЭКРАНА"
+	settings_button.custom_minimum_size = Vector2(280, 38)
+	settings_button.pressed.connect(_open_settings)
+	stack.add_child(settings_button)
 	sound_button = Button.new()
 	sound_button.text = "ЗВУК: ВКЛ"
-	sound_button.custom_minimum_size = Vector2(260, 42)
+	sound_button.custom_minimum_size = Vector2(280, 38)
 	sound_button.pressed.connect(_toggle_sound)
 	stack.add_child(sound_button)
 	var exit_button := Button.new()
 	exit_button.name = "ExitGame"
 	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
-	exit_button.custom_minimum_size = Vector2(260, 42)
+	exit_button.custom_minimum_size = Vector2(280, 38)
 	exit_button.pressed.connect(_exit_game)
 	stack.add_child(exit_button)
 func _toggle_pause() -> void:
@@ -459,14 +548,13 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			# Aim from this click's viewport position, not a later OS pointer sample.
-			# This is stable with stretched windows, event injection and rapid input.
 			var aim: Vector2 = player.get_global_transform_with_canvas().affine_inverse() * event.position
 			if aim.length() > 0.5:
 				player.facing = aim.normalized()
 			player.do_attack()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			player.gather()
+			var world_target: Vector2 = world.get_global_transform_with_canvas().affine_inverse() * event.position
+			player.gather(world_target)
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
@@ -583,7 +671,7 @@ func _sync_progression(grant_growth: bool = false) -> void:
 		player.stamina += extra_stamina
 	player.health = clampi(player.health, 0, player.max_health)
 	player.stamina = clampf(player.stamina, 0.0, player.max_stamina)
-func _on_gather_requested() -> void:
+func _on_gather_requested(target_position: Vector2 = Vector2.ZERO) -> void:
 	if is_instance_valid(village) and village.interact():
 		return
 	if is_instance_valid(farm) and farm.interact():
@@ -647,26 +735,47 @@ func _on_gather_requested() -> void:
 		else:
 			pack_gameplay.open("trade")
 		return
+
+	# Mouse interaction selects the resource under the cursor. Keyboard/touch
+	# interaction selects the nearest reachable resource in front of the player.
 	var target_index := -1
-	var best_distance := 64.0
+	var best_score := INF
 	for i in range(world.resources.size()):
 		var node: Dictionary = world.resources[i]
 		if not node.alive:
 			continue
-		var distance: float = player.position.distance_to(node.position)
-		if distance < best_distance:
-			best_distance = distance
+		var resource_point: Vector2 = node.position + Vector2(0, 6)
+		var player_distance := player.position.distance_to(resource_point)
+		if player_distance > 112.0:
+			continue
+		if not world.clear_terrain_between(player.position, resource_point):
+			continue
+		var score := player_distance
+		if target_position != Vector2.ZERO:
+			var cursor_distance := target_position.distance_to(node.position)
+			if cursor_distance > 88.0:
+				continue
+			score = cursor_distance + player_distance * 0.12
+		if score < best_score:
+			best_score = score
 			target_index = i
 	if target_index < 0:
-		_show_toast("Подойди ближе к дереву, камню или кусту")
+		_show_toast("Подойди ближе к ресурсу и нажми E или кликни по нему")
+		return
+	if player.stamina < 8.0:
+		_show_toast("Недостаточно выносливости для сбора")
 		return
 	var node: Dictionary = world.resources[target_index]
-	player.facing = (node.position - player.position).normalized()
-	player.play_interaction(str(node.kind))
+	var facing_delta: Vector2 = node.position - player.position
+	if facing_delta.length() > 0.01:
+		player.facing = facing_delta.normalized()
 	var item_id: String = {"tree": "wood", "rock": "stone", "berry": "berry", "herb": "herb", "crystal": "crystal"}.get(node.kind, "")
-	if not pack.quote("pickup", {"item": item_id}).ok:
+	if item_id.is_empty() or not pack.quote("pickup", {"item": item_id}).ok:
 		_show_toast("Рюкзак полон · освободи место [I]")
 		return
+	player.stamina -= 8.0
+	player.stamina_changed.emit(player.stamina)
+	player.play_interaction(str(node.kind))
 	if node.kind in ["herb", "crystal"]:
 		pack.execute("pickup", {"item": item_id})
 	node.amount -= 1
