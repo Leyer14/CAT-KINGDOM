@@ -5,6 +5,17 @@ const COLORS := ["#9aa9ae", "#80c98b", "#70b9eb", "#c393ef", "#f4c365"]
 const CATEGORIES := {"all": "Все", "weapon": "Оружие", "armor": "Броня", "consumable": "Припасы", "material": "Ресурсы", "relic": "Реликвии"}
 const SLOTS := {"weapon": "Оружие", "head": "Голова", "body": "Доспех", "boots": "Лапы", "charm": "Талисман"}
 const ITEMS := {
+ "seed_carrot": {"name": "Семена моркови", "category": "material", "rarity": 0, "stack": 99, "price": 4, "icon": 4, "farm_icon": [5, 0], "description": "Посади на деревенской грядке клавишей E, затем полей. H — выбрать семена."},
+ "seed_wheat": {"name": "Зёрна пшеницы", "category": "material", "rarity": 0, "stack": 99, "price": 5, "icon": 4, "farm_icon": [5, 1], "description": "Семена для полей у мельницы. Из пшеницы готовят дорожный паёк."},
+ "seed_cabbage": {"name": "Семена капусты", "category": "material", "rarity": 0, "stack": 99, "price": 6, "icon": 4, "farm_icon": [5, 2], "description": "Одна грядка даёт три кочана. Семена продаются в хозяйстве без ограничения."},
+ "seed_tomato": {"name": "Семена томатов", "category": "material", "rarity": 0, "stack": 99, "price": 7, "icon": 4, "farm_icon": [5, 3], "description": "Любят воду и тёплое солнце. Купить можно у полей: H."},
+ "seed_pumpkin": {"name": "Семена тыквы", "category": "material", "rarity": 0, "stack": 99, "price": 9, "icon": 4, "farm_icon": [5, 4], "description": "Крупный осенний урожай. Самый долгий рост и сытная мякоть."},
+ "carrot": {"name": "Свежая морковь", "category": "consumable", "rarity": 0, "stack": 20, "price": 8, "icon": 6, "farm_icon": [4, 0], "heal": 18, "description": "Сладкий хруст. Восстанавливает 18 здоровья. Можно продать или получить семена."},
+ "wheat": {"name": "Сноп пшеницы", "category": "material", "rarity": 0, "stack": 99, "price": 7, "icon": 4, "farm_icon": [4, 1], "description": "Золотое зерно для дорожного пайка. Часть урожая оставь на посев."},
+ "cabbage": {"name": "Кочан капусты", "category": "consumable", "rarity": 0, "stack": 20, "price": 12, "icon": 6, "farm_icon": [4, 2], "heal": 30, "description": "Хрустящие листья с огорода. Восстанавливает 30 здоровья."},
+ "tomato": {"name": "Спелый томат", "category": "consumable", "rarity": 0, "stack": 20, "price": 10, "icon": 6, "farm_icon": [4, 3], "heal": 20, "description": "Сочный деревенский урожай. Восстанавливает 20 здоровья."},
+ "pumpkin": {"name": "Медовая тыква", "category": "consumable", "rarity": 1, "stack": 20, "price": 24, "icon": 6, "farm_icon": [4, 4], "heal": 45, "description": "Тёплая мякоть пахнет осенью. Восстанавливает 45 здоровья."},
+ "farm_ration": {"name": "Деревенский паёк", "category": "consumable", "rarity": 1, "stack": 20, "price": 26, "icon": 8, "heal": 40, "stamina": 25, "description": "Лепёшка с морковью из собственного урожая. Восстанавливает 40 здоровья и 25 выносливости."},
  "wood": {"name": "Сосновое полено", "category": "material", "rarity": 0, "stack": 99, "price": 3, "icon": 0, "description": "Пахнет хвоей. Основа рукоятей и кузнечного угля."},
  "stone": {"name": "Крепкий камень", "category": "material", "rarity": 0, "stack": 99, "price": 3, "icon": 1, "description": "Гладкий речной камень для заточки и укрепления брони."},
  "ore": {"name": "Железная руда", "category": "material", "rarity": 1, "stack": 99, "price": 10, "icon": 2, "description": "Тяжёлые вкрапления металла поблёскивают в породе."},
@@ -34,7 +45,13 @@ const RECIPES := {
  "hood": {"item": "hood", "count": 1, "cost": {"leather": 3, "herb": 2}, "gold": 10},
  "vest": {"item": "vest", "count": 1, "cost": {"leather": 5, "ore": 2}, "gold": 15},
  "moonmail": {"item": "moonmail", "count": 1, "cost": {"ore": 10, "crystal": 5, "leather": 3}, "gold": 70},
- "boots": {"item": "boots", "count": 1, "cost": {"leather": 4, "wood": 2}, "gold": 12}
+ "boots": {"item": "boots", "count": 1, "cost": {"leather": 4, "wood": 2}, "gold": 12},
+ "seed_carrot": {"item": "seed_carrot", "count": 2, "cost": {"carrot": 1}, "gold": 0},
+ "seed_wheat": {"item": "seed_wheat", "count": 2, "cost": {"wheat": 1}, "gold": 0},
+ "seed_cabbage": {"item": "seed_cabbage", "count": 2, "cost": {"cabbage": 1}, "gold": 0},
+ "seed_tomato": {"item": "seed_tomato", "count": 2, "cost": {"tomato": 1}, "gold": 0},
+ "seed_pumpkin": {"item": "seed_pumpkin", "count": 2, "cost": {"pumpkin": 1}, "gold": 0},
+ "farm_ration": {"item": "farm_ration", "count": 1, "cost": {"wheat": 2, "carrot": 1}, "gold": 0}
 }
 const SHOP := {"berry": 18, "potion": 6, "tonic": 6, "ore": 30, "leather": 24, "iron_sword": 2, "hood": 2, "boots": 2}
 const LOOT := {

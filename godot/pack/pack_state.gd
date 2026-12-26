@@ -2,6 +2,7 @@ extends RefCounted
 ## Transactional inventory module. Only execute/restore mutate; snapshots are detached.
 signal changed
 const Catalog = preload("res://pack/pack_catalog.gd")
+const Farming = preload("res://farm/farm_rules.gd")
 const MAX_GOLD := 2000000000
 const MAX_LEVEL := 5
 var _data: Dictionary
@@ -10,6 +11,7 @@ var _rng := RandomNumberGenerator.new()
 func _init(capacity: int = 30, seed_value: int = 73) -> void:
 	_rng.seed = seed_value
 	_data = {"version": 1, "capacity": clampi(capacity, 1, 120), "gold": 0, "next_uid": 1, "entries": [], "equipped": {}, "claimed": [], "drops": {}, "shop": Catalog.SHOP.duplicate(true), "rng": str(_rng.state)}
+	_data.farm = Farming.initial()
 
 func snapshot() -> Dictionary:
 	return _data.duplicate(true)
@@ -63,6 +65,8 @@ func _fail(message: String) -> Dictionary:
 	return {"ok": false, "message": message}
 
 func _apply(action: String, args: Dictionary) -> Dictionary:
+	if action.begins_with("farm_"):
+		return Farming.transact(_data.farm, self, action, args)
 	var uid := int(args.get("uid", 0))
 	var item_id := str(args.get("item", ""))
 	var amount := int(args.get("count", 1))
@@ -278,6 +282,8 @@ func restore(candidate: Dictionary) -> Dictionary:
 	if not _valid(candidate):
 		return _fail("Сохранение повреждено или имеет другую версию.")
 	_data = _integer_snapshot(candidate)
+	# Older version-one packs have no farm. Never replay the starter gift on load.
+	_data.farm = Farming.normalized(candidate.get("farm", Farming.initial()))
 	_rng.state = int(_data.rng)
 	changed.emit()
 	return _ok("Рюкзак восстановлен.")
@@ -303,6 +309,8 @@ func _whole(value: Variant, low: int, high: int) -> bool:
 	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and value >= low and value <= high
 
 func _valid(candidate: Dictionary) -> bool:
+	if candidate.has("farm") and not Farming.valid(candidate.farm):
+		return false
 	for key in ["version", "capacity", "gold", "next_uid", "entries", "equipped", "claimed", "drops", "shop", "rng"]:
 		if not candidate.has(key):
 			return false
