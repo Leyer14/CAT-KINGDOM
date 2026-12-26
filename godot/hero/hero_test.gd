@@ -43,12 +43,12 @@ func run() -> void:
 		var frames := player.hero_sprite.sprite_frames
 		check(frames == Art.frames_for(id), id + " shares the cached immutable frame library")
 		var texture: Texture2D = Art.SHEETS[id]
-		check(texture.get_width() == 512 and texture.get_height() == 3328, id + " atlas has the complete 13 × 4 × 8 layout")
+		check(texture.get_width() == 512 and texture.get_height() == Art.STATES.size() * Art.DIRECTIONS.size() * 64, id + " atlas has the complete 14 × 8 × 8 layout")
 		for state in Art.STATES:
 			for d in Art.DIRECTIONS:
 				var name: String = state + "_" + d
 				check(frames.has_animation(name) and frames.get_frame_count(name) == 8, id + "/" + name + " eight authored poses")
-				check(frames.get_animation_loop(name) == (state in ["idle", "walk"]), id + "/" + name + " correct loop/hold policy")
+				check(frames.get_animation_loop(name) == (state in ["idle", "walk", "run"]), id + "/" + name + " correct loop/hold policy")
 	check(player.health == health and player.stamina == stamina and player.armor == armor, "cosmetics never alter campaign stats")
 	player.set_royal_unlocked(false)
 	check(player.appearance_id == "traveller" and player.available_appearances()[4].locked, "revoked unlock cannot leave royal equipped")

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "cell": [
     64,
     64
@@ -9,7 +9,11 @@
     "down",
     "left",
     "right",
-    "up"
+    "up",
+    "down_left",
+    "down_right",
+    "up_left",
+    "up_right"
   ],
   "appearances": [
     "traveller",
@@ -70,6 +74,10 @@
     "staff": {
       "fps": 16,
       "loop": false
+    },
+    "run": {
+      "fps": 16,
+      "loop": true
     }
   },
   "source_sha256": "ea8443a2c20f0964784af64a23dd98a57eff5cbeecc0b5ce8dc6ce28d9fd6f86",

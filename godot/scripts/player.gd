@@ -7,6 +7,8 @@ signal gather_requested
 signal appearance_changed(id: String)
 const HeroArt = preload("res://hero/hero_visuals.gd")
 const SPEED := 190.0
+const RUN_SPEED := 285.0
+var is_sprinting := false
 const MAX_HEALTH := 100
 const MAX_STAMINA := 100.0
 var max_health := MAX_HEALTH
@@ -37,6 +39,13 @@ var visual_duration := 0.0
 var _prop: Sprite2D
 
 func _ready() -> void:
+	# This feature owns its input without changing the project-wide map. Honor
+	# an existing/rebound action; register the desktop default only once.
+	if not InputMap.has_action("sprint"):
+		InputMap.add_action("sprint")
+		var shift := InputEventKey.new()
+		shift.physical_keycode = KEY_SHIFT
+		InputMap.action_add_event("sprint", shift)
 	collision_layer = 1
 	collision_mask = 1
 	var shape := CollisionShape2D.new()
@@ -101,6 +110,7 @@ func appearance_portrait(id: String) -> Texture2D:
 ## Call after restoring a campaign/checkpoint. This only clears transient art;
 ## the existing game remains responsible for combat timers and character stats.
 func reset_visual_state() -> void:
+	is_sprinting = false
 	visual_action = ""
 	visual_timer = 0.0
 	visual_duration = 0.0
@@ -112,6 +122,7 @@ func _direction_index(direction: Vector2) -> int:
 	return posmod(octant + 2, 8) + 1
 
 func _physics_process(delta: float) -> void:
+	is_sprinting = false
 	dodge_cooldown = maxf(0.0, dodge_cooldown - delta)
 	invulnerable_timer = maxf(0.0, invulnerable_timer - delta)
 	visual_timer = maxf(0.0, visual_timer - delta)
@@ -142,7 +153,11 @@ func _physics_process(delta: float) -> void:
 		velocity = facing * 460.0
 		dodge_timer = maxf(0.0, dodge_timer - delta)
 	else:
-		velocity = direction.normalized() * SPEED
+		# Hold, do not toggle: Shift can precede movement and releasing either
+		# immediately returns to walk/idle. Combat and tools retain their own
+		# authoritative timings, stamina and movement speed.
+		is_sprinting = direction.length() > 0.12 and Input.is_action_pressed("sprint") and pose_timer <= 0.0 and visual_timer <= 0.0
+		velocity = direction.normalized() * (RUN_SPEED if is_sprinting else SPEED)
 	move_and_slide()
 	sync_camera_bounds()
 	if in_dungeon:
@@ -189,7 +204,7 @@ func _update_cat_animation(direction: Vector2) -> void:
 	elif visual_timer > 0.0 and not visual_action.is_empty():
 		_play_animation(visual_action, visual_duration)
 	elif direction.length() > 0.12:
-		_play_animation("walk")
+		_play_animation("run" if is_sprinting else "walk")
 	else:
 		_play_animation("idle")
 	_update_prop()

@@ -1,0 +1,11 @@
+{
+  "base_commit": "d9ed122",
+  "layout": "13 original states x 4 cardinal directions x 8 frames; decoded RGBA row order",
+  "sha256": {
+    "traveller": "5536948a6c83211579b7b57d369a3042d8ccef2976e2a19bd6580b87f6189a0e",
+    "ranger": "a0ed691fd7035dabfc6dc49710b81c5eb3e062db5e0685dce45421d743700dbb",
+    "herbalist": "c5a44b14cb42c099ee357da505ddb75463b5b176d443067d802c970cf338b44a",
+    "explorer": "d05609b269877b377d56494af0a0e70a65a913287fccc3a0df4997f9630cfb71",
+    "royal": "a6461c708836b9a35127f70f2203916417619c17ba0d0e4da556490ae931d746"
+  }
+}

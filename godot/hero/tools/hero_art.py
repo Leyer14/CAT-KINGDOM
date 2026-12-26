@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CELL = 64
 FRAMES = 8
 IDS = ["traveller", "ranger", "herbalist", "explorer", "royal"]
-DIRECTIONS = ["down", "left", "right", "up"]
+DIRECTIONS = ["down", "left", "right", "up", "down_left", "down_right", "up_left", "up_right"]
 STATES = {
     "idle": {"fps": 5, "loop": True},
     "walk": {"fps": 12, "loop": True},
@@ -31,6 +31,7 @@ STATES = {
     "axe": {"fps": 16, "loop": False},
     "bow": {"fps": 24, "loop": False},
     "staff": {"fps": 16, "loop": False},
+    "run": {"fps": 16, "loop": True},
 }
 N = Image.Resampling.NEAREST
 
@@ -62,7 +63,67 @@ def source_sprites(source):
             normalized = Image.new("RGBA", (CELL, CELL))
             normalized.alpha_composite(tile, ((CELL - target_w) // 2, 52 - target_h))
             result[key].append(normalized)
+    # Preserve the four original paintings exactly. The four new views have
+    # their own three-quarter head, shoulder, pack and foot pixel positions.
+    for key in IDS:
+        cardinal = result[key]
+        cardinal.extend([
+            three_quarter(cardinal[0], cardinal[1], False, -1),
+            three_quarter(cardinal[0], cardinal[2], False, 1),
+            three_quarter(cardinal[3], cardinal[1], True, -1),
+            three_quarter(cardinal[3], cardinal[2], True, 1),
+        ])
     return result
+
+
+def three_quarter(front_or_back, profile, back, side):
+    """Pixel-cluster projection of the existing character, not a rotated view.
+
+    Compress the far cheek/ear and shoulder independently; shift the muzzle
+    toward the near cheek and lower the near boot. The source's asymmetrical
+    coat markings, backpack and costume remain specific to each appearance.
+    Back views retain the back painting (no pasted-on face). Every output pixel
+    comes from the character's own palette, on the native 64px grid.
+    """
+    out = Image.new("RGBA", (CELL, CELL))
+    # Cylindrical head projection: the muzzle sits in front of the head, ears
+    # and outer cheeks recede. Per-row spans avoid scaling empty margins.
+    for y in range(0, 30):
+        row = front_or_back.crop((0, y, CELL, y + 1))
+        bbox = row.getbbox()
+        if not bbox:
+            continue
+        left, _, right, _ = bbox
+        center = (left + right - 1) / 2
+        radius = max(1, (right - left) / 2)
+        for x in range(left, right):
+            color = front_or_back.getpixel((x, y))
+            if not color[3]:
+                continue
+            u = (x - center) / radius
+            # Facial centre projects farther than the outline. A rear skull
+            # turns the other way, exposing the near side of its head.
+            depth = (1 - u * u) ** 0.5
+            shift = (2.8 if not back else -1.6) * depth
+            near = (x - center) * side > 0
+            dx = round(32 + (x - 32) * (0.88 if near else 0.73) + side * shift)
+            dy = y + (1 if near and y < 16 else 0)
+            out.putpixel((dx, dy), color)
+    # The three-quarter torso exposes a near-side profile strip (satchel,
+    # cloak hem or bag) while retaining the correct front/back chest panel.
+    body = front_or_back.crop((0, 30, CELL, 47))
+    body = body.resize((56, 17), N)
+    out.alpha_composite(body, (4 - side, 30))
+    strip = profile.crop((0 if side > 0 else 40, 33,
+                          24 if side > 0 else CELL, 46))
+    strip = strip.resize((12, 13), N)
+    out.alpha_composite(strip, (17 if side > 0 else 35, 33))
+    # Separate far and near legs: diagonal idle already has depth, not two
+    # identical straight-on feet under an otherwise changed head.
+    for left, right, near in [(0, 32, side < 0), (32, CELL, side > 0)]:
+        foot = front_or_back.crop((left, 47, right, CELL))
+        out.alpha_composite(foot, (left - side, 48 if near else 46))
+    return binary(out)
 
 
 def cutout(image, box):
@@ -92,8 +153,10 @@ def pose(base, state, direction, frame):
     out = Image.new("RGBA", (CELL, CELL))
     t = frame / 7
     beat = math.sin(frame * math.pi / 4)
-    side = -1 if direction == "left" else 1
+    side = -1 if "left" in direction else 1
     horizontal = direction in ("left", "right")
+    if state == "run":
+        return running_pose(base, direction, frame)
     body = cutout(base, (0, 28, 64, 47))
     left_arm = cutout(base, (0, 32, 26, 47))
     right_arm = cutout(base, (38, 32, 64, 47))
@@ -190,6 +253,45 @@ def pose(base, state, direction, frame):
     return binary(out)
 
 
+def running_pose(base, direction, frame):
+    """Contact, compression, push-off and flight, twice per complete stride.
+
+    Not a faster walk: boots extend behind the hips, knees tuck in flight,
+    the torso leans, arms counter-swing and head/pack lag the push-off.
+    No interpolation or subpixels enter the runtime atlas.
+    """
+    out = Image.new("RGBA", (CELL, CELL))
+    side = -1 if "left" in direction else 1
+    lateral = 1.0 if direction in ("left", "right") else (0.65 if "_" in direction else 0.0)
+    bob = [0, 1, -1, -3, 0, 1, -1, -3][frame]
+    stride = [-4, -2, 2, 4, 4, 2, -2, -4][frame]
+    lift_left = [0, 0, -2, -4, -3, -1, 0, 0][frame]
+    lift_right = [-3, -1, 0, 0, 0, 0, -2, -4][frame]
+    lean = side * (8 if lateral else 2)
+    head = cutout(base, (0, 0, CELL, 30))
+    torso = cutout(base, (0, 30, CELL, 44))
+    left_leg = cutout(base, (0, 44, 32, CELL))
+    right_leg = cutout(base, (32, 44, CELL, CELL))
+    left_arm = cutout(base, (0, 32, 26, 44))
+    right_arm = cutout(base, (38, 32, CELL, 44))
+    torso.paste((0, 0, 0, 0), (0, 32, 26, 44))
+    torso.paste((0, 0, 0, 0), (38, 32, CELL, 44))
+    # Arms and boots are on opposite beats. Far leg is occluded by near leg
+    # during crossover; on upward views the shoulders occlude the hands.
+    place(out, left_leg, round(stride * lateral), lift_left + bob,
+          -stride * 2 if lateral else 0, pivot=(28, 44))
+    place(out, right_leg, -round(stride * lateral), lift_right + bob,
+          stride * 2 if lateral else 0, pivot=(36, 44))
+    place(out, torso, side if lateral else 0, bob, lean)
+    place(out, left_arm, side if lateral else 0, bob - 1,
+          lean + stride * 7, pivot=(26, 33))
+    place(out, right_arm, side if lateral else 0, bob - 1,
+          lean - stride * 7, pivot=(38, 33))
+    place(out, head, side * (2 if lateral else 0), min(bob, 0),
+          lean * 0.3, pivot=(32, 28))
+    return binary(out)
+
+
 def make_props(source):
     result = []
     for index in range(4):
@@ -212,27 +314,27 @@ def make_props(source):
 def main():
     source_path = ROOT / "source/cats.webp"
     cats = source_sprites(Image.open(source_path))
-    contact = Image.new("RGBA", (5 * 80, 4 * 72))
+    contact = Image.new("RGBA", (5 * 80, len(DIRECTIONS) * 72))
     for column, key in enumerate(IDS):
-        atlas = Image.new("RGBA", (FRAMES * CELL, len(STATES) * 4 * CELL))
+        atlas = Image.new("RGBA", (FRAMES * CELL, len(STATES) * len(DIRECTIONS) * CELL))
         for row, state in enumerate(STATES):
             for d, direction in enumerate(DIRECTIONS):
                 for frame in range(FRAMES):
                     image = pose(cats[key][d], state, direction, frame)
-                    atlas.alpha_composite(image, (frame * CELL, (row * 4 + d) * CELL))
+                    atlas.alpha_composite(image, (frame * CELL, (row * len(DIRECTIONS) + d) * CELL))
                 if state == "idle":
                     contact.alpha_composite(cats[key][d], (column * 80 + 8, d * 72 + 4))
         atlas.save(ROOT / (key + ".png"), optimize=True)
-    contact.resize((1200, 864), N).save(ROOT / "appearances.png")
+    contact.resize((1200, len(DIRECTIONS) * 216), N).save(ROOT / "appearances.png")
     make_props(Image.open(ROOT / "source/props.webp"))
     manifest = {
-        "version": 1, "cell": [CELL, CELL], "frames": FRAMES,
+        "version": 2, "cell": [CELL, CELL], "frames": FRAMES,
         "directions": DIRECTIONS, "appearances": IDS, "states": STATES,
         "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
         "anchor": [32, 52], "runtime_sampling": "nearest, binary alpha",
     }
     (ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"Built {len(IDS)} original hero atlases; {len(STATES)*4*FRAMES*len(IDS)} authored frames.")
+    print(f"Built {len(IDS)} original hero atlases; {len(STATES)*len(DIRECTIONS)*FRAMES*len(IDS)} authored frames.")
 
 
 if __name__ == "__main__":

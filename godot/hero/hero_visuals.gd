@@ -2,8 +2,8 @@ extends RefCounted
 ## Original traveller sprite library. Game rules and persistence stay in their
 ## existing owners; this module only supplies textures, timing and appearance data.
 const IDS := ["traveller", "ranger", "herbalist", "explorer", "royal"]
-const DIRECTIONS := ["down", "left", "right", "up"]
-const STATES := ["idle", "walk", "dodge", "interact", "harvest", "chop", "mine", "hurt", "death", "sword", "axe", "bow", "staff"]
+const DIRECTIONS := ["down", "left", "right", "up", "down_left", "down_right", "up_left", "up_right"]
+const STATES := ["idle", "walk", "dodge", "interact", "harvest", "chop", "mine", "hurt", "death", "sword", "axe", "bow", "staff", "run"]
 const NAMES := {
 	"traveller": "Рыжий путешественник",
 	"ranger": "Серый следопыт",
@@ -11,7 +11,7 @@ const NAMES := {
 	"explorer": "Ночной исследователь",
 	"royal": "Королевский кот"
 }
-const FPS := [5.0, 12.0, 40.0, 12.0, 14.0, 14.0, 14.0, 32.0, 10.0, 28.0, 16.0, 24.0, 16.0]
+const FPS := [5.0, 12.0, 40.0, 12.0, 14.0, 14.0, 14.0, 32.0, 10.0, 28.0, 16.0, 24.0, 16.0, 16.0]
 const SHEETS := {
 	"traveller": preload("res://hero/traveller.png"),
 	"ranger": preload("res://hero/ranger.png"),
@@ -23,11 +23,13 @@ const PROPS := preload("res://hero/props.png")
 static var _frames: Dictionary = {}
 
 static func direction_name(direction: Vector2) -> String:
-	# Four authored cardinal views with eight-way movement. Facing is retained on
-	# idle; diagonals use the dominant component rather than a mirrored back.
-	if absf(direction.x) > absf(direction.y):
-		return "right" if direction.x > 0.0 else "left"
-	return "down" if direction.y >= 0.0 else "up"
+	# Eight equal 45-degree sectors; neither keyboard diagonal loses its
+	# authored view to a dominant-axis tie. Zero has a stable default.
+	if direction.is_zero_approx():
+		return "down"
+	var clockwise := ["right", "down_right", "down", "down_left", "left", "up_left", "up", "up_right"]
+	var octant := posmod(int(round(direction.angle() / (PI / 4.0))), 8)
+	return clockwise[octant]
 
 static func animation_name(state: String, direction: Vector2) -> String:
 	return state + "_" + direction_name(direction)
@@ -45,11 +47,11 @@ static func frames_for(id: String) -> SpriteFrames:
 			var animation := state + "_" + str(DIRECTIONS[d])
 			frames.add_animation(animation)
 			frames.set_animation_speed(animation, FPS[state_index])
-			frames.set_animation_loop(animation, state in ["idle", "walk"])
+			frames.set_animation_loop(animation, state in ["idle", "walk", "run"])
 			for frame in range(8):
 				var texture := AtlasTexture.new()
 				texture.atlas = SHEETS[id]
-				texture.region = Rect2(frame * 64, (state_index * 4 + d) * 64, 64, 64)
+				texture.region = Rect2(frame * 64, (state_index * DIRECTIONS.size() + d) * 64, 64, 64)
 				frames.add_frame(animation, texture)
 	# Legacy inspection names remain available for existing smoke/integration
 	# consumers. Gameplay below uses the expressive named states.
@@ -57,7 +59,7 @@ static func frames_for(id: String) -> SpriteFrames:
 	frames.set_animation_speed("idle", FPS[0])
 	for frame in range(8):
 		frames.add_frame("idle", frames.get_frame_texture("idle_down", frame))
-	var legacy_directions := ["up", "up", "right", "down", "down", "down", "left", "up"]
+	var legacy_directions := ["up", "up_right", "right", "down_right", "down", "down_left", "left", "up_left"]
 	for index in range(8):
 		for prefix in ["walk", "attack"]:
 			var alias := "%s_%d" % [prefix, index + 1]
