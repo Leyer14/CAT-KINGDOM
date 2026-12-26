@@ -72,6 +72,8 @@ func run() -> void:
 	check("Ур. 1" in status.level_label.text and "XP 0 / 60" in status.level_label.text, "level and XP threshold remain permanently visible")
 	check(status.mouse_filter == Control.MOUSE_FILTER_IGNORE and status.health_text.mouse_filter == Control.MOUSE_FILTER_IGNORE, "informational HUD regions pass through combat clicks")
 	check("Марсом" in hud.objective.text, "village card shows only the current story objective")
+	if DisplayServer.get_name() != "headless":
+		check(hud.objective_card.get_global_rect().end.y <= hud.dock.position.y, "objective refits above controls after font metrics settle")
 	await key(KEY_J)
 	check(paused and hud.journal.visible and hud.shade.visible, "J opens journal and pauses world")
 	check(root.gui_get_focus_owner() == hud.journal_close, "journal opens with keyboard focus on safe return")
@@ -132,6 +134,8 @@ func run() -> void:
 	check(status.visible and game.boss_health.visible, "vitals persist in ruins alongside boss health")
 	check(game.boss_health.size.y <= 10, "boss health remains a thin strip, not a default tall progress widget")
 	check(hud.objective.text == game.world.ruins.objective(), "ruins card uses real dungeon objective")
+	if DisplayServer.get_name() != "headless":
+		check(hud.objective_card.get_global_rect().end.y <= hud.dock.position.y, "two-line dungeon objective does not overlap controls")
 	var guardian: Dictionary
 	for enemy in game.world.enemies:
 		if enemy.kind == "boss" and enemy.get("room", -1) == 4:
