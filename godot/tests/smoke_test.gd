@@ -20,7 +20,7 @@ func _run_tests() -> void:
 	DirAccess.remove_absolute(game.save_path)
 	root.add_child(game)
 	await process_frame
-	if not _expect(game.world.map_loaded, "Kenney Tiled forest map loads"):
+	if not _expect(game.world.map_loaded and game.world.wildwood != null, "original Wildwood starting world loads"):
 		return
 	if not _expect(game.world.dungeon_loaded and game.world.ruins.rooms.size() == 6, "indoor dungeon map loads"):
 		return
@@ -53,7 +53,7 @@ func _run_tests() -> void:
 		return
 	if not _expect(not game.world.is_walkable(Vector2(1200, 800)) and not game.world.is_walkable(game.world.ruins.point(0, Vector2i(0, 10))), "water and dungeon collision barriers are built"):
 		return
-	if not _expect(game.world.get_node_or_null("Kenney_Forest_Canopy") != null, "forest canopy layer exists"):
+	if not _expect(game.world.get_node_or_null("Wildwood/Overhead") != null and game.world.get_node_or_null("Kenney_Forest_Canopy") == null, "original forest canopy replaces the legacy map"):
 		return
 	if not _expect(load("res://assets/audio/kenney/chop.ogg") != null, "harvesting audio loads"):
 		return

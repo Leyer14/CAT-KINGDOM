@@ -5,8 +5,8 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 ## Current playable foundation
 
 - Godot 4.4.1, GL Compatibility renderer, landscape desktop layout (Windows 10/11 x64 target).
-- Kenney Roguelike/RPG 16×16 atlas (CC0) and a converted 100×100 Tiled sample map.
-- A generated forest canopy and flower scatter layered over the imported tilemap.
+- Original 16×16 starting-world atlas: a 100×100 village and Wildwood map with hand-laid streets, homes, market, fields, river crossings, ledges, shrines and forest clearings.
+- Separate trunk/prop collision and overhead canopy layers. The legacy sample village/forest is no longer instantiated.
 - Two additional explorable sub-biomes inside the forest map: the Frost Grove with rare crystals and wraith patrols, and the Ember Marsh with medicinal herbs and tougher wildlife.
 - Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
@@ -28,7 +28,7 @@ Windows x64 export, prerequisites, verification commands and packaging are docum
 ## Current limitations — not release-ready yet
 
 - Current world has a forest village, two biomes and the six-room Ancient Ruins dungeon. The rest of the full game campaign is not complete.
-- Village and biome obstacles use tile footprints. Enemy pursuit slides along static terrain but does not yet find routes around obstacles or avoid harvestable nodes.
+- Village and biome obstacles share collision and walkability data. Enemy pursuit slides along terrain, respects harvestable solid nodes and cannot enter the village sanctuary; it does not yet perform long-range pathfinding.
 - Frost Grove and Ember Marsh use original 16px tilesets, animated waterways and bridges. The shrines and arches are landmarks, not quest encounters yet.
 - Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
 - Windows 10/11 x64 is the current target. Automated Linux GL checks do not establish native Windows hardware compatibility. Android/APK delivery is out of scope.
@@ -38,6 +38,11 @@ Windows x64 export, prerequisites, verification commands and packaging are docum
 The art and layouts under `assets/biomes` are original CAT KINGDOM work. Edit `tools/biome_art.py` and `tools/generate_biomes.py`, then run `python3 tools/generate_biomes.py` with Pillow and NumPy installed. Use `--check` to compare the committed maps and decoded pixels. No Python is needed at runtime.
 
 From this folder run `godot --headless --import`, then `godot --headless --script res://tests/world_test.gd` and `godot --headless --script res://tests/smoke_test.gd`. Each test uses a separate save. The world suite checks routes on the static grid, physics clearance, movement across bridges, water barriers and migration from older terrain.
+### Starting-world maintenance and input proof
+
+The integrated starting world comes from `feat/wildwood-art` at `d15f314`. Edit `tools/wildwood_art.py` and `tools/generate_wildwood.py`, then run `python3 tools/generate_wildwood.py --check` to verify committed pixels and layout. `tests/wildwood_test.gd` verifies art, routes, collision and movement; `tests/world_integration_test.gd` additionally guards main-scene wiring, sanctuary migration, dynamic resource collision and the minimap.
+
+`godot --path godot --audio-driver Dummy --fixed-fps 60 --script res://tools/world_walkthrough.gd -- /absolute/proof/directory` starts at the normal spawn and uses mapped WASD/E key events to visit 14 destinations, speak to the trader, cross both biomes, return through the village and enter/leave the ruins. It records genuine rendered frames when given an output directory (use a GL display, or `xvfb-run -a` on Linux). Enemies are disabled in this navigation-only run; combat is covered separately by the smoke, arsenal, AV and ruins suites. Without an output directory it can also run headlessly. No location is reached by teleporting in this walkthrough.
 
 
 ## Ancient Ruins (original pixel art)
