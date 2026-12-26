@@ -56,7 +56,7 @@ func _melee(state: Dictionary) -> void:
 			continue
 		if distance > 0.1 and direction.dot(offset / distance) < minimum_dot:
 			continue
-		var contact_point := enemy.position - offset.normalized() * minf(body_radius * 0.65, distance) if distance > 0.1 else enemy.position
+		var contact_point: Vector2 = enemy.position - offset.normalized() * minf(body_radius * 0.65, distance) if distance > 0.1 else enemy.position
 		if game.world.clear_terrain_between(state.position, contact_point):
 			candidates.append(enemy)
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
