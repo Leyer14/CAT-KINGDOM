@@ -116,7 +116,7 @@ class WindowsExportTests(unittest.TestCase):
                                "--", mode], commands)
             self.assertFalse(any("--quit-after" in cmd for cmd in commands if "launch_check.gd" in cmd))
             self.assertTrue(any("res://tests/smoke_test.gd" in cmd for cmd in commands))
-            self.assertTrue(any(cmd[1:] == ["--headless", "--verbose", "--script", "res://scripts/export_smoke.gd"] for cmd in commands))
+            self.assertTrue(any(cmd[1:] == ["--headless", "--verbose", "--script", "res://tools/launch_check.gd", "--", "menu"] for cmd in commands))
 
     def test_linux_template_path_respects_xdg(self):
         with patch.object(export.sys, "platform", "linux"):
