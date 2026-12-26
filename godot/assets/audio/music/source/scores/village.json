@@ -1,0 +1,8756 @@
+{
+  "id": "village",
+  "title": "Огоньки Кошачьей долины",
+  "bpm": 100,
+  "beats_per_bar": 4,
+  "time_signature": "4/4",
+  "bars": 32,
+  "key": "D major",
+  "sample_rate": 44100,
+  "events": [
+    {
+      "voice": "strings",
+      "beat": 0.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 0.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 0.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 0.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 0.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 0.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 1.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 1.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 2.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 2.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 3.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 3.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 0,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 2,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 0.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 1.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 2.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 3.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 0,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 1,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 2,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 3,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 0.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 0.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 1.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 1.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 2.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 2.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 3.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 3.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 4.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 4.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 4.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 4.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 4.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 4.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 5.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 5.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 6.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 6.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 7.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 7.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 4,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 6,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 4.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 5.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 6.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 7.018,
+      "duration": 0.78,
+      "pitch": 80,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 4,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 5,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 6,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 7,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 4.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 4.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 5.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 5.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 6.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 6.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 7.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 7.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 8.0,
+      "duration": 3.96,
+      "pitch": 54,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 8.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 8.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 8.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 8.0,
+      "duration": 0.62,
+      "pitch": 66,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 8.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 9.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 9.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 10.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 10.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 11.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 11.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 8,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 10,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 8.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 8.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 9.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 9.518,
+      "duration": 0.78,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 10.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 10.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 11.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 11.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 8,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 9,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 10,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 11,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 8.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 8.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 9.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 9.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 10.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 10.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 11.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 11.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 12.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 12.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 12.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 12.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 12.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 12.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 13.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 13.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 14.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 14.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 15.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 15.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 12,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 14,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 12.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 12.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 13.018,
+      "duration": 0.43,
+      "pitch": 67,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 13.518,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 14.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 14.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 15.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 12,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 13,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 14,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 15,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 12.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 12.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 13.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 13.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 14.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 14.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 15.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 15.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 16.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 16.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 16.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 16.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 16.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 16.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 17.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 17.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 18.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 18.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 19.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 19.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 16,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 18,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 16.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 16.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 17.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 17.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 18.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 18.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 19.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 19.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 16,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 17,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 18,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 19,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 16.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 16.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 17.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 17.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 18.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 18.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 19.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 19.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 20.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 20.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 20.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 20.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 20.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 20.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 21.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 21.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 22.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 22.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 23.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 23.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 20,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 22,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 20.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 20.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 21.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 21.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 22.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 22.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 23.018,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 20,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 21,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 22,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 23,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 20.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 20.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 21.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 21.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 22.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 22.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 23.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 23.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 24.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 24.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 24.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 24.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 24.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 24.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 25.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 25.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 26.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 26.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 27.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 27.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 24,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 26,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 24.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 24.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 25.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 25.518,
+      "duration": 0.78,
+      "pitch": 86,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 26.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 26.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 27.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 27.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 24,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 25,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 26,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 27,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 24.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 24.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 25.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 25.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 26.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 26.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 27.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 27.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 28.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.03444,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 28.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.03444,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 28.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.03444,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 28.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.03444,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 28.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 28.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 29.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 29.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 30.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 30.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.06806,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 31.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.0943,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 31.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.06806,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 28,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 30,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 28.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 28.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 29.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 29.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 30.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 30.518,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.1271,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 28,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 29,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 30,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.0984,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 31,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 28.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 28.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 29.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 29.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 30.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 30.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 31.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 31.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 32.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 32.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 32.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 32.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 32.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 32.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 33.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 33.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 34.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 34.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 35.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 35.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 32,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 34,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 32.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 32.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 33.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 33.518,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 34.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 34.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 35.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 35.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 32,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 33,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 34,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 35,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 32.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 32.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 33.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 33.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 34.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 34.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 35.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 35.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 36.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 36.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 36.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 36.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 36.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 36.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 37.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 37.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 38.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 38.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 39.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 39.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 36,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 38,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 36.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 36.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 37.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 37.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 38.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 38.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 39.018,
+      "duration": 0.78,
+      "pitch": 80,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 36.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 37.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 38.5,
+      "duration": 0.65,
+      "pitch": 85,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 36,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 37,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 38,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 39,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 36.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 36.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 37.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 37.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 38.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 38.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 39.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 39.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 40.0,
+      "duration": 3.96,
+      "pitch": 54,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 40.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 40.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 40.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 40.0,
+      "duration": 0.62,
+      "pitch": 66,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 40.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 41.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 41.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 42.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 42.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 43.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 43.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 40,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 42,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 40.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 40.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 41.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 41.518,
+      "duration": 0.78,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 42.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 42.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 43.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 43.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 40,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 41,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 42,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 43,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 40.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 40.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 41.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 41.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 42.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 42.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 43.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 43.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 44.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 44.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 44.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 44.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 44.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 44.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 45.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 45.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 46.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 46.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 47.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 47.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 44,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 46,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 44.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 44.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 45.018,
+      "duration": 0.43,
+      "pitch": 67,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 45.518,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 46.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 46.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 47.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 44.5,
+      "duration": 0.65,
+      "pitch": 74,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 45.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 46.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 44,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 45,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 46,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 47,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 44.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 44.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 45.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 45.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 46.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 46.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 47.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 47.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 48.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 48.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 48.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 48.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 48.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 48.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 49.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 49.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 50.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 50.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 51.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 51.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 48,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 50,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 48.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 48.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 49.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 49.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 50.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 50.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 51.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 51.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 48,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 49,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 50,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 51,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 48.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 48.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 49.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 49.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 50.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 50.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 51.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 51.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 52.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 52.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 52.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 52.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 52.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 52.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 53.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 53.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 54.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 54.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 55.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 55.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 52,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 54,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 52.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 52.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 53.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 53.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 54.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 54.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 55.018,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 52.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 53.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 54.5,
+      "duration": 0.65,
+      "pitch": 85,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 52,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 53,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 54,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 55,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 52.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 52.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 53.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 53.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 54.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 54.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 55.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 55.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 56.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 56.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 56.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 56.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 56.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 56.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 57.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 57.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 58.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 58.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 59.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 59.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 56,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 58,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 56.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 56.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 57.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 57.518,
+      "duration": 0.78,
+      "pitch": 86,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 58.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 58.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 59.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 59.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 56,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 57,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 58,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 59,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 56.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 56.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 57.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 57.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 58.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 58.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 59.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 59.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 60.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0399,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 60.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0399,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 60.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0399,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 60.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0399,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 60.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 60.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 61.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 61.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 62.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 62.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.07885,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 63.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.10925,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 63.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.07885,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 60,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 62,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 60.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 60.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 61.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 61.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 62.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 62.518,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.14725,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 60.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 61.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 62.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 60,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 61,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 62,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.114,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 63,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 60.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 60.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 61.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 61.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 62.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 62.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 63.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 63.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 64.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 64.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 64.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 64.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 64.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 64.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 65.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 65.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 66.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 66.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 67.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 67.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 64,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 66,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 64.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 64.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 65.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 65.518,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 66.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 66.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 67.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 67.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 64,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 65,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 66,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 67,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 64.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 64.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 65.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 65.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 66.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 66.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 67.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 67.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 66,
+      "duration": 1.6,
+      "pitch": 73,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 68.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 68.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 68.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 68.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 68.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 68.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 69.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 69.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 70.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 70.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 71.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 71.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 68,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 70,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 68.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 68.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 69.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 69.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 70.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 70.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 71.018,
+      "duration": 0.78,
+      "pitch": 80,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 68.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 69.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 70.5,
+      "duration": 0.65,
+      "pitch": 85,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 68,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 69,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 70,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 71,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 68.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 68.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 69.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 69.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 70.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 70.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 71.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 71.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 70,
+      "duration": 1.6,
+      "pitch": 73,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 72.0,
+      "duration": 3.96,
+      "pitch": 54,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 72.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 72.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 72.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 72.0,
+      "duration": 0.62,
+      "pitch": 66,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 72.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 73.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 73.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 74.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 74.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 75.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 75.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 72,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 74,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 72.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 72.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 73.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 73.518,
+      "duration": 0.78,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 74.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 74.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 75.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 75.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 72,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 73,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 74,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 75,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 72.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 72.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 73.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 73.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 74.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 74.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 75.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 75.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 74,
+      "duration": 1.6,
+      "pitch": 74,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 76.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 76.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 76.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 76.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 76.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 76.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 77.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 77.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 78.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 78.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 79.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 79.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 76,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 78,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 76.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 76.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 77.018,
+      "duration": 0.43,
+      "pitch": 67,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 77.518,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 78.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 78.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 79.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 76.5,
+      "duration": 0.65,
+      "pitch": 74,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 77.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 78.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 76,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 77,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 78,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 79,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 76.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 76.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 77.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 77.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 78.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 78.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 79.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 79.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 78,
+      "duration": 1.6,
+      "pitch": 71,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 80.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 80.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 80.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 80.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 80.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 80.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 81.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 81.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 82.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 82.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 83.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 83.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 80,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 82,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 80.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 80.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 81.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 81.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 82.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 82.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 83.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 83.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 80,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 81,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 82,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 83,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 80.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 80.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 81.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 81.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 82.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 82.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 83.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 83.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 82,
+      "duration": 1.6,
+      "pitch": 71,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 84.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 84.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 84.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 84.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 84.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 84.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 85.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 85.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 86.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 86.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 87.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 87.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 84,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 86,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 84.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 84.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 85.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 85.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 86.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 86.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 87.018,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 84.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 85.5,
+      "duration": 0.65,
+      "pitch": 79,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 86.5,
+      "duration": 0.65,
+      "pitch": 85,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 84,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 85,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 86,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 87,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 84.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 84.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 85.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 85.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 86.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 86.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 87.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 87.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 86,
+      "duration": 1.6,
+      "pitch": 73,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 88.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 88.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 88.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 88.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 88.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 88.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 89.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 89.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 90.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 90.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 91.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 91.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 88,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 90,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 88.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 88.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 89.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 89.518,
+      "duration": 0.78,
+      "pitch": 86,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 90.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 90.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 91.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 91.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 88,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 89,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 90,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 91,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 88.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 88.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 89.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 89.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 90.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 90.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 91.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 91.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 90,
+      "duration": 1.6,
+      "pitch": 74,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 92.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.042,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 92.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.042,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 92.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.042,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 92.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.042,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 92.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 92.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 93.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 93.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 94.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 94.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.083,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 95.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.115,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 95.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.083,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 92,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 94,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 92.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 92.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 93.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 93.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 94.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 94.518,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.155,
+      "pan": 0.13
+    },
+    {
+      "voice": "bell",
+      "beat": 92.5,
+      "duration": 0.65,
+      "pitch": 76,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 93.5,
+      "duration": 0.65,
+      "pitch": 81,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "bell",
+      "beat": 94.5,
+      "duration": 0.65,
+      "pitch": 83,
+      "gain": 0.041,
+      "pan": -0.4
+    },
+    {
+      "voice": "kick",
+      "beat": 92,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 93,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 94,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.12,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 95,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 92.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 92.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 93.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 93.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 94.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 94.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 95.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 95.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "flute",
+      "beat": 94,
+      "duration": 1.6,
+      "pitch": 71,
+      "gain": 0.085,
+      "pan": -0.2
+    },
+    {
+      "voice": "strings",
+      "beat": 96.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 96.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 96.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 96.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 96.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 96.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 97.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 97.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 98.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 98.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 99.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 99.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 96,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 98,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 96.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 96.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 97.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 97.518,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 98.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 98.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 99.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 99.518,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 96,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 97,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 98,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 99,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 96.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 96.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 97.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 97.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 98.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 98.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 99.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 99.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 100.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 100.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 100.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 100.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 100.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 100.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 101.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 101.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 102.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 102.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 103.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 103.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 100,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 102,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 100.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 100.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 101.018,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 101.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 102.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 102.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 103.018,
+      "duration": 0.78,
+      "pitch": 80,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 100,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 101,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 102,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 103,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 100.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 100.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 101.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 101.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 102.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 102.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 103.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 103.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 104.0,
+      "duration": 3.96,
+      "pitch": 54,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 104.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 104.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 104.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 104.0,
+      "duration": 0.62,
+      "pitch": 66,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 104.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 105.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 105.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 106.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 106.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 107.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 107.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 104,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 106,
+      "duration": 1.35,
+      "pitch": 47,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 104.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 104.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 105.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 105.518,
+      "duration": 0.78,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 106.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 106.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 107.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 107.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 104,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 105,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 106,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 107,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 104.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 104.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 105.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 105.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 106.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 106.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 107.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 107.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 108.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 108.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 108.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 108.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 108.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 108.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 109.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 109.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 110.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 110.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 111.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 111.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 108,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 110,
+      "duration": 1.35,
+      "pitch": 43,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 108.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 108.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 109.018,
+      "duration": 0.43,
+      "pitch": 67,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 109.518,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 110.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 110.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 111.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 108,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 109,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 110,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 111,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 108.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 108.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 109.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 109.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 110.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 110.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 111.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 111.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 112.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 112.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 112.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 112.105,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 112.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 112.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 113.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 113.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 114.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 114.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 115.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 115.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 112,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 114,
+      "duration": 1.35,
+      "pitch": 40,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 112.018,
+      "duration": 0.78,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 112.518,
+      "duration": 0.43,
+      "pitch": 79,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 113.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 113.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 114.018,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 114.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 115.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 115.518,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 112,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 113,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 114,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 115,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 112.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 112.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 113.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 113.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 114.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 114.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 115.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 115.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 116.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 116.035,
+      "duration": 3.96,
+      "pitch": 55,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 116.07,
+      "duration": 3.96,
+      "pitch": 61,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 116.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 116.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 116.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 117.0,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 117.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 118.0,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 118.513,
+      "duration": 0.62,
+      "pitch": 67,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 119.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 119.513,
+      "duration": 0.62,
+      "pitch": 73,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 116,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 118,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 116.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 116.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 117.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 117.518,
+      "duration": 0.78,
+      "pitch": 79,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 118.018,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 118.518,
+      "duration": 0.43,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 119.018,
+      "duration": 0.78,
+      "pitch": 71,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 116,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 117,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 118,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 119,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 116.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 116.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 117.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 117.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 118.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 118.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 119.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 119.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 120.0,
+      "duration": 3.96,
+      "pitch": 50,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 120.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 120.07,
+      "duration": 3.96,
+      "pitch": 62,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 120.105,
+      "duration": 3.96,
+      "pitch": 66,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 120.0,
+      "duration": 0.62,
+      "pitch": 62,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 120.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 121.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 121.513,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 122.0,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 122.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 123.0,
+      "duration": 0.62,
+      "pitch": 78,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 123.513,
+      "duration": 0.62,
+      "pitch": 74,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 120,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 122,
+      "duration": 1.35,
+      "pitch": 38,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 120.018,
+      "duration": 0.78,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 120.518,
+      "duration": 0.43,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 121.018,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 121.518,
+      "duration": 0.78,
+      "pitch": 86,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 122.018,
+      "duration": 0.43,
+      "pitch": 83,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 122.518,
+      "duration": 0.43,
+      "pitch": 81,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 123.018,
+      "duration": 0.78,
+      "pitch": 78,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 123.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 120,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 121,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 122,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 123,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 120.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 120.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 121.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 121.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 122.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 122.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 123.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 123.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "strings",
+      "beat": 124.0,
+      "duration": 3.96,
+      "pitch": 52,
+      "gain": 0.0378,
+      "pan": -0.55
+    },
+    {
+      "voice": "strings",
+      "beat": 124.035,
+      "duration": 3.96,
+      "pitch": 57,
+      "gain": 0.0378,
+      "pan": 0.3
+    },
+    {
+      "voice": "strings",
+      "beat": 124.07,
+      "duration": 3.96,
+      "pitch": 59,
+      "gain": 0.0378,
+      "pan": -0.25
+    },
+    {
+      "voice": "strings",
+      "beat": 124.105,
+      "duration": 3.96,
+      "pitch": 64,
+      "gain": 0.0378,
+      "pan": 0.55
+    },
+    {
+      "voice": "harp",
+      "beat": 124.0,
+      "duration": 0.62,
+      "pitch": 64,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 124.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 125.0,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 125.513,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 126.0,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "harp",
+      "beat": 126.513,
+      "duration": 0.62,
+      "pitch": 69,
+      "gain": 0.0747,
+      "pan": 0.24
+    },
+    {
+      "voice": "harp",
+      "beat": 127.0,
+      "duration": 0.62,
+      "pitch": 76,
+      "gain": 0.1035,
+      "pan": -0.36
+    },
+    {
+      "voice": "harp",
+      "beat": 127.513,
+      "duration": 0.62,
+      "pitch": 71,
+      "gain": 0.0747,
+      "pan": -0.06
+    },
+    {
+      "voice": "bass",
+      "beat": 124,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "bass",
+      "beat": 126,
+      "duration": 1.35,
+      "pitch": 45,
+      "gain": 0.15,
+      "pan": -0.05
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 124.018,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 124.518,
+      "duration": 0.43,
+      "pitch": 76,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 125.018,
+      "duration": 0.43,
+      "pitch": 74,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 125.518,
+      "duration": 0.78,
+      "pitch": 73,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 126.018,
+      "duration": 0.43,
+      "pitch": 71,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "dulcimer",
+      "beat": 126.518,
+      "duration": 0.43,
+      "pitch": 69,
+      "gain": 0.1395,
+      "pan": 0.13
+    },
+    {
+      "voice": "kick",
+      "beat": 124,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 125,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "kick",
+      "beat": 126,
+      "duration": 0.3,
+      "pitch": 36,
+      "gain": 0.108,
+      "pan": 0
+    },
+    {
+      "voice": "wood",
+      "beat": 127,
+      "duration": 0.12,
+      "pitch": 76,
+      "gain": 0.055,
+      "pan": 0.22
+    },
+    {
+      "voice": "shaker",
+      "beat": 124.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 124.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 125.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 125.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 126.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 126.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 127.0,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.017,
+      "pan": -0.23
+    },
+    {
+      "voice": "shaker",
+      "beat": 127.5,
+      "duration": 0.11,
+      "pitch": 70,
+      "gain": 0.024,
+      "pan": -0.23
+    }
+  ]
+}
