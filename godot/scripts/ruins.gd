@@ -369,6 +369,7 @@ func interact(game: Node) -> bool:
 				game.coins += 80
 				game.xp += 150
 				game._show_toast("СЕРДЦЕ ЛЕСА ВОЗВРАЩЕНО! +80 монет · вернись к Марсу")
+		game.spawn_chest_loot(id)
 		game._play_sfx("handleCoins.ogg")
 	game._update_hud()
 	game._save_game()

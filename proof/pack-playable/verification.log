@@ -1,0 +1,100 @@
+CAT KINGDOM: integrated pack/playable verification
+Godot 4.4.1 stable, GL Compatibility, Windows x64 target.
+Integration base: feat/hero-arsenal 157e08f.
+Standalone source content included from 4851180 and 7862dae.
+
+Headless suites, isolated HOME per process:
+  smoke_test.gd: PASS, 44 assertions; no ERROR/FAIL.
+  world_test.gd: PASS, 37 assertions; no ERROR/FAIL.
+  ruins_test.gd: PASS, 60 assertions; no ERROR/FAIL.
+  input_test.gd: PASS, 4 assertions; no ERROR/FAIL.
+  av_test.gd: PASS, 148 assertions; no ERROR/FAIL.
+  arsenal_test.gd: PASS, 74 assertions; no ERROR/FAIL.
+  pack_test.gd: PASS, 460 assertions; no ERROR/FAIL.
+  pack_ui_test.gd: PASS, 25 assertions; no ERROR/FAIL.
+  pack_campaign_test.gd: PASS, 54 assertions; no ERROR/FAIL.
+Unique GDScript assertions: 906.
+Windows export Python unit tests: 11 passed.
+check-only: scripts/*.gd, pack/*.gd, pack_campaign_test.gd passed.
+git diff --check: passed.
+
+Desktop: main campaign scene under Linux Xvfb/llvmpipe, real Godot input dispatch.
+54 campaign assertions repeated successfully with actual GL-rendered PNGs.
+Crafting/economy fixture materials are test-only; production new game is empty.
+Before frame: unchanged 157e08f main scene. After frames: integrated main scene.
+
+Windows Desktop x64 resource PCK exported (8.4 MiB).
+Controlled packaged scene startup/UI/font/arsenal check passed without errors.
+No final Windows EXE created here: combined export belongs to coordinator.
+Native Windows mouse/DPI/audio/restart acceptance is not performed on Linux.
+
+Known unchanged engine shutdown diagnostic:
+Raw --quit-after 30 reports 2 resources still in use both at 157e08f and head.
+Controlled scene cleanup avoids it; no new resource leak appears in test suites.
+
+Campaign desktop transcript:
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 22.3.6 - Compatibility - Using Device: Mesa/X.org - llvmpipe (LLVM 15.0.6, 256 bits)
+
+CAMPAIGN PACK OK: new campaign contains no standalone demo fixture rewards
+CAMPAIGN PACK OK: campaign binds one authoritative pack and external arsenal
+CAMPAIGN PACK OK: I opens live campaign inventory and pauses combat
+CAMPAIGN PACK OK: crafting is unavailable away from the village trader
+CAMPAIGN PACK OK: Escape closes inventory without opening the pause menu
+CAMPAIGN PACK OK: real mouse attack grants the original kill reward exactly once
+CAMPAIGN PACK OK: combat also creates item-only loot without duplicate coins
+CAMPAIGN PACK OK: enemy drop uses its real world position and room
+CAMPAIGN PACK OK: G inspects nearby gameplay loot
+CAMPAIGN PACK OK: mouse collects wolf materials once with no extra currency
+CAMPAIGN PACK OK: collected loot cannot be replayed
+CAMPAIGN PACK OK: real E opens a campaign chest and retains its original single reward
+CAMPAIGN PACK OK: unopened chest additionally creates one item-only spatial cache
+CAMPAIGN PACK OK: pressing E on an opened chest cannot reroll or duplicate its contents
+CAMPAIGN PACK OK: chest UI collection grants materials without paying the old coins twice
+CAMPAIGN PACK OK: sixth-room secret chest keeps exact position, room and one-time ownership after load
+CAMPAIGN PACK OK: old scalar inventory and money migrate into pack exactly
+CAMPAIGN PACK OK: migration preserves arsenal, health and claimed quest flags
+CAMPAIGN PACK OK: already-open old chest cannot grant the new items on migration
+CAMPAIGN PACK OK: second load does not repeat migration or rewards
+CAMPAIGN PACK OK: legacy scalar caller updates the same pack instead of a duplicate wallet
+CAMPAIGN PACK OK: pack transactions are immediately visible to legacy progression
+CAMPAIGN PACK OK: mouse opens the actual village crafting station
+CAMPAIGN PACK OK: armor crafting charges its exact recipe once
+CAMPAIGN PACK OK: equipped crafted armor changes the real player's defense
+CAMPAIGN PACK OK: live damage calculation consumes equipment defense
+CAMPAIGN PACK OK: armor upgrade adds defense and charges once
+CAMPAIGN PACK OK: unequip removes the armor bonus
+CAMPAIGN PACK OK: re-equip restores but never stacks armor
+CAMPAIGN PACK OK: equipped armor cannot be discarded or sold
+CAMPAIGN PACK OK: equipping a crafted blade selects swords and adds only its delta, never another base weapon hit
+CAMPAIGN PACK OK: external arsenal handoff itself costs nothing
+CAMPAIGN PACK OK: arsenal confirmation charges the sole family-rank recipe exactly once
+CAMPAIGN PACK OK: family rank is never copied into pack enhancement
+CAMPAIGN PACK OK: canceling the arsenal handoff cannot charge resources
+CAMPAIGN PACK OK: live merchant purchase shares coins and finite stock
+CAMPAIGN PACK OK: merchant sell removes one item and gives its exact half-price
+CAMPAIGN PACK OK: switching to axe does not inherit the equipped sword blade bonus
+CAMPAIGN PACK OK: consumable UI applies healing to the campaign player
+CAMPAIGN PACK OK: second potion clamps to the current progression health maximum
+CAMPAIGN PACK OK: full health disables use without consuming the remaining potion
+CAMPAIGN PACK OK: tonic applies stamina exactly once while the world is paused
+CAMPAIGN PACK OK: discarding an unequipped item creates one persistent ground item
+CAMPAIGN PACK OK: F9 preserves exact drop position, room, contents and ownership
+CAMPAIGN PACK OK: loot UI cannot collect distant items from the other side of the world
+CAMPAIGN PACK OK: returning to its world location allows the saved item to be collected
+CAMPAIGN PACK OK: equipment, enhancements, stock, money and claims survive another load without stacking
+CAMPAIGN PACK OK: campaign save retains a last-good backup
+CAMPAIGN PACK OK: missing primary save recovers its last-good backup without duplicate rewards
+CAMPAIGN PACK OK: invalid new pack save aborts instead of replaying legacy scalar rewards
+CAMPAIGN PACK OK: full pack cannot deplete a resource or advance gathering rewards
+CAMPAIGN PACK OK: legacy reward overflow becomes a recoverable spatial bag rather than disappearing
+CAMPAIGN PACK OK: full-bag collect stays disabled and the complete reward remains on the ground
+CAMPAIGN PACK OK: full-bag overflow is saved and reloaded without loss or extra rewards
+CAT KINGDOM CAMPAIGN PACK: 54 checks, 0 failed
+
+Packaged resource transcript:
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PACKAGED OK: main campaign, authored pack UI/font and arsenal delegation load from exported Windows PCK

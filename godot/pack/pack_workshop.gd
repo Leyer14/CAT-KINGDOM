@@ -8,6 +8,12 @@ const Catalog = preload("res://pack/pack_catalog.gd")
 const ICONS = preload("res://pack/assets/items.png")
 const PORTRAIT = preload("res://pack/assets/portrait.png")
 const FLOOR = preload("res://pack/assets/workshop_floor.png")
+var campaign_damage := 0
+var campaign_rank := 1
+var trade_allowed := true
+var crafting_allowed := true
+var restrict_loot := false
+var accessible_drops: Array = []
 var state: RefCounted
 var mode := "bag"
 var category := "all"
@@ -206,6 +212,9 @@ func _build() -> void:
 	_label("ЛКМ — выбор  ·  Tab / стрелки / Enter — навигация  ·  I / Esc — закрыть", Rect2(25, 517, 880, 18), 14, "#9eb3af")
 
 func _set_mode(value: String) -> void:
+	if (value == "trade" and not trade_allowed) or (value == "craft" and not crafting_allowed):
+		_status.text = "Подойди к Марсу в деревне: торговля и кузня доступны рядом с ним."
+		return
 	mode = value
 	page = 0
 	selected_item = ""
@@ -226,6 +235,8 @@ func _refresh() -> void:
 	_wallet.text = "%d  МОНЕТ" % int(data.gold)
 	var totals: Dictionary = state.stats()
 	_stats.text = "АТК +%d  /  ЗАЩ +%d\nЗдоровье %d/%d" % [int(totals.attack), int(totals.defense), context.health, context.max_health]
+	if external_weapon_upgrades:
+		_stats.text = "УРОН %d / ЗАЩ +%d\nЗдоровье %d/%d" % [campaign_damage, totals.defense, context.health, context.max_health]
 	for key in _tabs:
 		_tabs[key].add_theme_color_override("font_color", Color("#ffe1a2" if mode == key else "#a5beb8"))
 	_clear(_equipment)
@@ -258,13 +269,15 @@ func _refresh() -> void:
 				if category == "all" or Catalog.ITEMS[key].category == category:
 					values.append({"item": key, "count": 1, "uid": 0, "level": 0})
 		"trade":
-			_heading.text = "ЛАВКА ЛИСА"
+			_heading.text = "ЛАВКА МАРСА" if external_weapon_upgrades else "ЛАВКА ЛИСА"
 			for key in Catalog.SHOP:
 				if category == "all" or Catalog.ITEMS[key].category == category:
 					values.append({"item": key, "count": int(data.shop[key]), "uid": 0, "level": 0})
 		"loot":
 			_heading.text = "НА ЗЕМЛЕ / СУНДУКИ"
 			for key in data.drops:
+				if restrict_loot and key not in accessible_drops:
+					continue
 				values.append({"token": key})
 	var per_page := 30 if mode == "bag" else 8
 	var pages := maxi(1, ceili(float(values.size()) / per_page))
@@ -285,7 +298,7 @@ func _refresh() -> void:
 			else:
 				_label("·", Rect2(20, 13, 15, 22), 16, "#40565b", empty)
 	if mode == "loot" and values.is_empty():
-		_label("Добычи пока нет.\nОткройте сундук в испытательной комнате.", Rect2(0, 0, 320, 80), 16, "#9eb6b0", _grid)
+		_label("Рядом нет добычи.\nПобеждай врагов и открывай сундуки.", Rect2(0, 0, 320, 80), 16, "#9eb6b0", _grid)
 	_capacity.text = "%d / %d ячеек" % [data.entries.size(), int(data.capacity)]
 	_page_label.text = "%d / %d" % [page + 1, pages]
 	_previous.disabled = page <= 0
@@ -401,9 +414,13 @@ func _show_detail() -> void:
 	_rarity.text = Catalog.RARITIES[int(item.rarity)].to_upper() + " · " + Catalog.CATEGORIES[item.category]
 	_rarity.add_theme_color_override("font_color", Color(Catalog.COLORS[int(item.rarity)]))
 	_description.text = item.description
+	if external_weapon_upgrades and item.category == "weapon":
+		_description.text = "Клинок семейства мечей. Бонус действует только с мечом; ранг 1–5 задаёт арсенал."
 	var attack: int = int(item.get("attack", 0)) + (level * 3 if item.category == "weapon" else 0)
 	var defense: int = int(item.get("defense", 0)) + (level * 2 if item.category == "armor" else 0)
 	_detail_stats.text = ("АТК +%d  " % attack if attack > 0 else "") + ("ЗАЩ +%d" % defense if defense > 0 else "")
+	if item.category == "weapon" and external_weapon_upgrades:
+		_detail_stats.text = "К мечу +%d · ранг семьи %d/5" % [maxi(0, int(item.attack) - int(Catalog.ITEMS.sword.attack)), campaign_rank]
 	if item.category == "consumable":
 		_detail_stats.text = "Здоровье +%d" % int(item.heal) if item.has("heal") else "Выносливость +%d" % int(item.stamina)
 	_requirements.text = "В рюкзаке: %d · Продажа: %d монет/шт." % [state.count(key), maxi(1, int(item.price) / 2)]
@@ -418,7 +435,7 @@ func _show_detail() -> void:
 				var cost: Dictionary = state.upgrade_cost(selected_uid)
 				_requirements.text = "Достигнут предел улучшения +5." if level >= PackState.MAX_LEVEL else "Улучшение: " + _cost_text(cost.materials) + " · %d монет" % int(cost.gold)
 				if item.category == "weapon" and external_weapon_upgrades:
-					_requirements.text = "Улучшение оружия — в арсенале.\nМастерская не спишет ресурсы за этот переход."
+					_requirements.text = "Ранги 1–5 улучшает арсенал.\nЗа переход ресурсы не списываются."
 					_secondary.visible = true
 					_secondary.disabled = false
 					_secondary.text = "В АРСЕНАЛ"
@@ -470,6 +487,10 @@ func _cost_text(materials: Dictionary) -> String:
 func _configure(button: Button, text: String, action: String, args: Dictionary) -> void:
 	button.visible = true
 	button.text = text
+	if (action in ["buy", "sell"] and not trade_allowed) or (action == "craft" and not crafting_allowed):
+		button.disabled = true
+		button.tooltip_text = "Нужен торговец Марс в деревне."
+		return
 	var preview: Dictionary = state.quote(action, args)
 	button.disabled = not preview.ok
 	button.tooltip_text = preview.message if not preview.ok else text
@@ -482,6 +503,10 @@ func _use_args() -> Dictionary:
 	return args
 
 func _dispatch(action: String, args: Dictionary) -> void:
+	if (action in ["buy", "sell"] and not trade_allowed) or (action == "craft" and not crafting_allowed):
+		return
+	if action == "collect" and restrict_loot and str(args.get("token", "")) not in accessible_drops:
+		return
 	var result: Dictionary = state.execute(action, args)
 	_status.text = result.message
 	_status.add_theme_color_override("font_color", Color("#c7dfb0" if result.ok else "#efa78b"))

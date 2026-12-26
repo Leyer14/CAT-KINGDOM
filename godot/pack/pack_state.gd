@@ -67,6 +67,37 @@ func _apply(action: String, args: Dictionary) -> Dictionary:
 	var item_id := str(args.get("item", ""))
 	var amount := int(args.get("count", 1))
 	match action:
+		"store_reward":
+			var token := str(args.get("token", ""))
+			if token.is_empty() or token in _data.claimed or _data.drops.has(token) or not Catalog.ITEMS.has(item_id) or amount < 1 or amount > 11880:
+				return _fail("Неверная отложенная награда.")
+			var contents: Array = []
+			while amount > 0:
+				var moved := mini(amount, int(Catalog.ITEMS[item_id].stack))
+				contents.append({"item": item_id, "count": moved, "level": 0})
+				amount -= moved
+			if contents.size() > 120:
+				return _fail("Слишком большая награда.")
+			_data.claimed.append(token)
+			_data.drops[token] = {"entries": contents, "gold": 0}
+			return _ok("Рюкзак полон. Награда оставлена рядом.", {"drop_id": token})
+		"set_count":
+			# Trusted campaign bridge for legacy scalar callers; still transactional.
+			if not Catalog.ITEMS.has(item_id) or amount < 0 or amount > 11880:
+				return _fail("Неверное количество ресурсов.")
+			for value in _data.entries.duplicate():
+				if value.item == item_id:
+					if int(value.uid) in _data.equipped.values():
+						return _fail("Нельзя заменить надетый предмет.")
+					_remove_uid(int(value.uid), int(value.count))
+			if amount > 0 and not _add(item_id, amount):
+				return _fail("Нет места в рюкзаке.")
+			return _ok("Ресурсы обновлены.")
+		"set_gold":
+			if amount < 0 or amount > MAX_GOLD:
+				return _fail("Неверное количество монет.")
+			_data.gold = amount
+			return _ok("Монеты обновлены.")
 		"pickup":
 			if not _add(item_id, amount):
 				return _fail("Не хватает места или неверный предмет.")
@@ -173,7 +204,7 @@ func _apply(action: String, args: Dictionary) -> Dictionary:
 					contents.append({"item": choice[0], "count": 1, "level": 0})
 					break
 			_data.claimed.append(token)
-			_data.drops[token] = {"entries": contents, "gold": _rng.randi_range(int(profile.coins[0]), int(profile.coins[1]))}
+			_data.drops[token] = {"entries": contents, "gold": 0 if args.get("item_only", false) else _rng.randi_range(int(profile.coins[0]), int(profile.coins[1]))}
 			return _ok("Сундук открыт. Заберите добычу." if action == "open_chest" else "Выпала добыча.", {"drop_id": token})
 		"collect":
 			var token := str(args.get("token", ""))

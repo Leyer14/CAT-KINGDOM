@@ -1,4 +1,7 @@
 extends Node2D
+const PackState = preload("res://pack/pack_state.gd")
+var pack = PackState.new()
+var pack_gameplay: Node2D
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
@@ -23,12 +26,28 @@ var pause_panel: PanelContainer
 var virtual_controls: Control
 var sound_button: Button
 var sound_enabled := true
-var wood := 0
+var wood: int = 0:
+	get:
+		return pack.count("wood")
+	set(value):
+		_set_campaign_count("wood", value)
 var wood_gathered_total := 0
-var stone := 0
+var stone: int = 0:
+	get:
+		return pack.count("stone")
+	set(value):
+		_set_campaign_count("stone", value)
 var stone_gathered_total := 0
-var berries := 0
-var coins := 0
+var berries: int = 0:
+	get:
+		return pack.count("berry")
+	set(value):
+		_set_campaign_count("berry", value)
+var coins: int = 0:
+	get:
+		return int(pack.snapshot().gold)
+	set(value):
+		pack.execute("set_gold", {"count": value})
 var kills := 0
 var arsenal := preload("res://scripts/arsenal.gd").new()
 var combat: KingdomCombat
@@ -93,6 +112,9 @@ func _ready() -> void:
 	_create_trader()
 	_setup_audio()
 	_build_hud()
+	pack_gameplay = preload("res://pack/pack_gameplay.gd").new()
+	pack_gameplay.game = self
+	add_child(pack_gameplay)
 	_load_game()
 	_update_music()
 	_update_hud()
@@ -136,6 +158,13 @@ func _build_hud() -> void:
 	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
 	quest_button.pressed.connect(_claim_quests)
 	stack.add_child(quest_button)
+	var bag_button := Button.new()
+	bag_button.name = "OpenInventory"
+	bag_button.text = "РЮКЗАК И СНАРЯЖЕНИЕ  ·  I"
+	bag_button.custom_minimum_size = Vector2(0, 28)
+	bag_button.add_theme_font_size_override("font_size", 11)
+	bag_button.pressed.connect(func(): pack_gameplay.open())
+	stack.add_child(bag_button)
 	var eat_button := Button.new()
 	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
 	eat_button.custom_minimum_size = Vector2(0, 28)
@@ -162,7 +191,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · R ягода · 1–4 оружие · U улучшить · Esc пауза"
+	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · I рюкзак · G добыча · R ягода · 1–4 оружие · U улучшить · Esc пауза"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
@@ -283,7 +312,7 @@ func _create_trader() -> void:
 		trader.play("idle")
 	add_child(trader)
 	var name_tag := Label.new()
-	name_tag.text = "МАРС · ТОРГОВЕЦ"
+	name_tag.text = "МАРС · ТОРГОВЕЦ\nI · ЛАВКА И КУЗНЯ"
 	name_tag.position = trader.position + Vector2(-50, -42)
 	name_tag.add_theme_font_size_override("font_size", 10)
 	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
@@ -332,6 +361,9 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	exit_button.pressed.connect(_exit_game)
 	stack.add_child(exit_button)
 func _toggle_pause() -> void:
+	if pack_gameplay != null and pack_gameplay.window.visible:
+		pack_gameplay.close()
+		return
 	var should_pause := not get_tree().paused
 	pause_panel.visible = should_pause
 	if virtual_controls != null:
@@ -346,8 +378,8 @@ func _toggle_sound() -> void:
 	sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	_save_game()
 func _save_from_pause() -> void:
-	_save_game()
-	_show_toast("Игра сохранена")
+	if _save_game():
+		_show_toast("Игра сохранена")
 	_toggle_pause()
 func _exit_game() -> void:
 	get_tree().paused = false
@@ -407,6 +439,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().paused and event.physical_keycode != KEY_ESCAPE:
 		return
 	match event.physical_keycode:
+		KEY_G:
+			pack_gameplay.interact()
+		KEY_I:
+			pack_gameplay.open()
 		KEY_1:
 			equip_weapon("sword")
 		KEY_2:
@@ -416,8 +452,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_4:
 			equip_weapon("staff")
 		KEY_F5:
-			_save_game()
-			_show_toast("Игра сохранена · F9 загрузить")
+			if _save_game():
+				_show_toast("Игра сохранена · F9 загрузить")
 		KEY_F9:
 			_load_game()
 			_update_hud()
@@ -455,7 +491,7 @@ func _update_clock() -> void:
 	world.modulate = Color.WHITE if player.in_dungeon else tint
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
-	combat.attack(arsenal.stats())
+	combat.attack(weapon_profile())
 	_update_hud()
 
 func equip_weapon(id: String) -> bool:
@@ -471,6 +507,30 @@ func equip_weapon(id: String) -> bool:
 func award_xp(amount: int) -> void:
 	xp += maxi(0, amount)
 
+func _set_campaign_count(item: String, value: int) -> void:
+	var previous: int = pack.count(item)
+	if value > previous:
+		award_item(item, value - previous)
+	else:
+		pack.execute("set_count", {"item": item, "count": value})
+
+func award_item(item: String, amount: int) -> void:
+	var result: Dictionary = pack.execute("pickup", {"item": item, "count": amount})
+	if not result.ok and pack_gameplay != null:
+		pack_gameplay.store_reward(item, amount)
+
+func weapon_profile() -> Dictionary:
+	var profile: Dictionary = arsenal.stats()
+	if pack_gameplay != null:
+		profile.damage += pack_gameplay.attack_bonus()
+	return profile
+
+func spawn_enemy_loot(enemy: Dictionary) -> void:
+	pack_gameplay.spawn_enemy_loot(enemy)
+
+func spawn_chest_loot(id: String) -> void:
+	pack_gameplay.spawn_chest_loot(id)
+
 func _sync_progression(grant_growth: bool = false) -> void:
 	var stats: Dictionary = arsenal.hero_stats()
 	var extra_health := maxi(0, int(stats.max_health) - player.max_health)
@@ -479,7 +539,7 @@ func _sync_progression(grant_growth: bool = false) -> void:
 	player.max_stamina = float(stats.max_stamina)
 	player.armor = int(stats.armor) + player.equipment_armor_bonus
 	player.critical_chance = float(arsenal.stats().crit)
-	player.attack_profile = arsenal.stats()
+	player.attack_profile = weapon_profile()
 	if grant_growth:
 		player.health += extra_health
 		player.stamina += extra_stamina
@@ -528,12 +588,12 @@ func _on_gather_requested() -> void:
 			var sold := berries
 			coins += sold * 4
 			berries = 0
-			_show_toast("Марс купил ягоды: +%d монет" % (sold * 4))
+			_show_toast("Марс купил ягоды: +%d монет · I открыть лавку" % (sold * 4))
 			_play_sfx("handleCoins.ogg")
 			_update_hud()
 			_save_game()
 		else:
-			_show_toast("Марс: ягоды куплю по 4 монеты. Лесной страж ждёт на востоке!")
+			pack_gameplay.open("trade")
 		return
 	var target_index := -1
 	var best_distance := 64.0
@@ -549,6 +609,12 @@ func _on_gather_requested() -> void:
 		_show_toast("Подойди ближе к дереву, камню или кусту")
 		return
 	var node: Dictionary = world.resources[target_index]
+	var item_id: String = {"tree": "wood", "rock": "stone", "berry": "berry", "herb": "herb", "crystal": "crystal"}.get(node.kind, "")
+	if not pack.quote("pickup", {"item": item_id}).ok:
+		_show_toast("Рюкзак полон · освободи место [I]")
+		return
+	if node.kind in ["herb", "crystal"]:
+		pack.execute("pickup", {"item": item_id})
 	node.amount -= 1
 	match node.kind:
 		"tree":
@@ -566,7 +632,6 @@ func _on_gather_requested() -> void:
 			_play_sfx("handleCoins.ogg")
 			_show_toast("Получены: ягоды")
 		"herb":
-			berries += 1
 			herbs_gathered_total += 1
 			xp += 3
 			_play_sfx("handleCoins.ogg")
@@ -608,8 +673,8 @@ func build_campfire() -> void:
 	_show_toast("Костёр построен! Подойди к нему и нажми E")
 	_update_hud()
 	_save_game()
-func upgrade_weapon() -> void:
-	if get_tree().paused:
+func upgrade_weapon(from_workshop: bool = false) -> void:
+	if get_tree().paused and not from_workshop:
 		return
 	var cost: Dictionary = arsenal.upgrade_cost()
 	if cost.is_empty():
@@ -778,7 +843,7 @@ func _update_hud(_value = null) -> void:
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
 	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
-func _save_game() -> void:
+func _save_game() -> bool:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
@@ -808,20 +873,38 @@ func _save_game() -> void:
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
-	cfg.save(save_path)
+	pack_gameplay.save_to_config(cfg)
+	var target := ProjectSettings.globalize_path(save_path)
+	var temporary := target + ".tmp"
+	var backup := target + ".bak"
+	if cfg.save(temporary) != OK:
+		_show_toast("Не удалось сохранить игру · прежнее сохранение не изменено")
+		return false
+	if FileAccess.file_exists(target):
+		if FileAccess.file_exists(backup):
+			DirAccess.remove_absolute(backup)
+		if DirAccess.rename_absolute(target, backup) != OK:
+			_show_toast("Не удалось создать резервную копию сохранения")
+			return false
+	if DirAccess.rename_absolute(temporary, target) != OK:
+		if FileAccess.file_exists(backup):
+			DirAccess.rename_absolute(backup, target)
+		_show_toast("Ошибка замены сохранения · восстановлена прежняя копия")
+		return false
+	return true
 func _load_game() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(save_path) != OK:
+		if cfg.load(save_path + ".bak") != OK:
+			return
+		_show_toast("Загружена последняя резервная копия сохранения")
+	if not pack_gameplay.restore_from_config(cfg):
 		return
 	player.position = cfg.get_value("player", "position", player.position)
 	player.health = int(cfg.get_value("player", "health", 100))
 	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
-	wood = int(cfg.get_value("inventory", "wood", 0))
 	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
-	stone = int(cfg.get_value("inventory", "stone", 0))
 	stone_gathered_total = int(cfg.get_value("inventory", "stone_gathered_total", stone))
-	berries = int(cfg.get_value("inventory", "berries", 0))
-	coins = int(cfg.get_value("progress", "coins", 0))
 	kills = int(cfg.get_value("progress", "kills", 0))
 	_restoring_progression = true
 	arsenal.restore(cfg.get_value("arsenal", "state", {}), int(cfg.get_value("progress", "weapon_level", 1)))

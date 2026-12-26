@@ -73,6 +73,7 @@ func hit_enemy(enemy: Dictionary, stats: Dictionary, direction: Vector2) -> void
 	game._play_sfx("impactPunch_medium_000.ogg", true)
 	if enemy.hp <= 0:
 		enemy.alive = false
+		game.spawn_enemy_loot(enemy)
 		enemy.respawn = 24.0
 		game.kills += 1
 		var boss: bool = enemy.kind == "boss"
