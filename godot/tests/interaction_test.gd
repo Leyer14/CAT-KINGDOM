@@ -30,11 +30,11 @@ func run() -> void:
 	var rock := {"position": game.player.position + Vector2(76, 0), "kind": "rock", "amount": 2, "alive": true, "respawn": 0.0}
 	game.world.resources.append(rock)
 	game.world.refresh_resources()
-	var old_stone := game.stone
+	var old_stone: int = game.stone
 	game.player.gather(rock.position)
 	check(game.stone == old_stone + 1 and rock.amount == 1, "right-click target selection collects the rock in range")
 	check(is_equal_approx(game.player.stamina, 92.0), "stamina is charged only after a successful collection")
-	var old_stamina := game.player.stamina
+	var old_stamina: float = game.player.stamina
 	game.player.gather(Vector2(2900, 1800))
 	check(is_equal_approx(game.player.stamina, old_stamina), "a missed click does not consume stamina")
 	game.world.resources.clear()
