@@ -1,0 +1,17 @@
+CAT KINGDOM village resident art: provenance
+
+Covers every image in this folder: the Borey, Leya and Sova sprite sheets and
+portraits, props.png, and the files in source/.
+
+Origin: original artwork made for the CAT KINGDOM project. The source images
+were generated with an AI image model (GPT Image 2.6) from descriptions written
+for this project, then reduced to pixel sprites by tools/villager_art.py.
+Style reference: the project's own herbalist hero and Mars merchant sprites.
+
+No third-party asset pack, downloaded sprite or other game's artwork was used.
+The Kenney CC0 licences elsewhere in this repository do not cover these files.
+
+This file records origin only. It grants no separate public licence; terms of
+use are for the CAT KINGDOM project owner to set.
+
+Source file hashes: manifest.json, "provenance".
