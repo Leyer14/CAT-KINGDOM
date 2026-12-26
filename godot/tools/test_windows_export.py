@@ -17,7 +17,7 @@ class WindowsExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             tests = Path(folder) / 'tests'
             tests.mkdir()
-            for name in ['smoke', 'world', 'ruins', 'input', 'av', 'farm', 'farm_campaign']:
+            for name in ['smoke', 'world', 'ruins', 'input', 'av', 'farm', 'farm_campaign', 'homestead']:
                 (tests / f'{name}_test.gd').touch()
             (tests / 'fixtures.gd').touch()
             (Path(folder) / 'hero').mkdir()
@@ -25,7 +25,7 @@ class WindowsExportTests(unittest.TestCase):
             with patch.object(export, 'PROJECT', Path(folder)):
                 self.assertEqual(export.gameplay_suites(),
                                  ['hero/hero_test.gd', 'tests/av_test.gd', 'tests/farm_campaign_test.gd',
-                                  'tests/farm_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
+                                  'tests/farm_test.gd', 'tests/homestead_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
                                   'tests/smoke_test.gd', 'tests/world_test.gd'])
                 (tests / 'world_test.gd').unlink()
                 with self.assertRaisesRegex(ValueError, 'world_test'):

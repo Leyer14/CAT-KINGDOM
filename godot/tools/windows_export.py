@@ -192,7 +192,7 @@ def gameplay_suites() -> list[str]:
                     for path in (PROJECT / folder).glob('*_test.gd'))
     missing = {'tests/smoke_test.gd', 'tests/world_test.gd', 'tests/ruins_test.gd',
                'tests/input_test.gd', 'tests/farm_test.gd',
-               'tests/farm_campaign_test.gd', 'hero/hero_test.gd'}.difference(suites)
+               'tests/farm_campaign_test.gd', 'tests/homestead_test.gd', 'hero/hero_test.gd'}.difference(suites)
     if missing:
         raise ValueError('Missing required suites: ' + ', '.join(sorted(missing)))
     return suites

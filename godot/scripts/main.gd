@@ -331,7 +331,7 @@ func _create_trader() -> void:
 	add_child(trader)
 	var name_tag := Label.new()
 	name_tag.text = "МАРС · ТОРГОВЕЦ\nI · ЛАВКА И КУЗНЯ"
-	name_tag.position = trader.position + Vector2(-50, -42)
+	name_tag.position = trader.position + Vector2(-50, -78)
 	name_tag.add_theme_font_size_override("font_size", 10)
 	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
 	add_child(name_tag)

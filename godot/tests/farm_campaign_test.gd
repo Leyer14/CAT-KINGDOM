@@ -1,6 +1,6 @@
 extends SceneTree
 ## The real campaign, real field tile layers, real E/H and mouse events.
-## Attaches at the documented seam so feature tests run without changing shared main.gd.
+## Uses the production main-scene adapter; never attaches a duplicate or rewires input.
 const Farm = preload("res://farm/farm_gameplay.gd")
 const Rules = preload("res://farm/farm_rules.gd")
 var game: Node2D
@@ -52,8 +52,6 @@ func capture(file: String) -> void:
 	root.get_texture().get_image().save_png(proof.path_join(file + ".png"))
 
 func _initialize() -> void:
-	# Headless defaults to a 64x64 square; use the actual supported desktop aspect.
-	root.size = Vector2i(1280, 720)
 	if not OS.get_cmdline_user_args().is_empty():
 		proof = OS.get_cmdline_user_args()[0]
 		DirAccess.make_dir_recursive_absolute(proof)
@@ -80,13 +78,13 @@ func run() -> void:
 		quit(1)
 		return
 	check(details != null, "proof uses actual authored Wildwood village, not legacy world")
-	await capture("before-authored-field")
+	await capture("field-empty")
 	var default_zoom: Vector2 = game.player.camera.zoom
 	game.player.position = Vector2(560, 1960)
 	game.player.camera.zoom = Vector2(1.7, 1.7)
 	game.player.camera.offset = Vector2(0, -80)
 	game.player.camera.reset_smoothing()
-	await capture("before-growth-gallery-in-game")
+	await capture("field-empty-gallery")
 	game.player.position = Vector2(400, 1810)
 	game.player.camera.zoom = default_zoom
 	game.player.camera.offset = Vector2.ZERO
@@ -94,7 +92,7 @@ func run() -> void:
 	farm = game.farm
 	check(is_instance_valid(farm) and farm.name == "VillageFarm", "normal campaign owns exactly one connected farm")
 	await process_frame
-	await capture("after-authored-field")
+	await capture("field-connected")
 	var clears := true
 	if details != null:
 		for cell in Rules.cells():

@@ -44,6 +44,8 @@ func click(button: Button) -> void:
 func capture(file: String) -> void:
 	if proof.is_empty() or DisplayServer.get_name() == "headless":
 		return
+	await physics_frame
+	game.player.camera.force_update_scroll()
 	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(proof.path_join(file + ".png"))
@@ -56,8 +58,6 @@ func freeze() -> void:
 	game.player.camera.position_smoothing_enabled = false
 
 func _initialize() -> void:
-	# Headless defaults to a 64x64 square; use the actual supported desktop aspect.
-	root.size = Vector2i(1280, 720)
 	if not OS.get_cmdline_user_args().is_empty():
 		proof = OS.get_cmdline_user_args()[0]
 		DirAccess.make_dir_recursive_absolute(proof)
@@ -158,7 +158,7 @@ func run() -> void:
 		check(not node.is_empty(), "campaign has gatherable " + kind)
 		if node.is_empty():
 			continue
-		game.player.position = node.position + Vector2(1, 0)
+		game.player.position = node.position + Vector2(25, 0)
 		game.player.stamina = 100.0
 		var old_amount: int = node.amount
 		var old_max: float = game.player.max_stamina
