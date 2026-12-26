@@ -397,6 +397,10 @@ func _tick_boss(e: Dictionary, delta: float) -> void:
 			elif attack_name == "roots":
 				if absf(p.x-origin.x) < 35 or absf(p.y-origin.y) < 35:
 					_hurt(29,"Крест корней! Безопасны диагонали")
+			# Damage can synchronously respawn at the landing. Do not recreate
+			# the impact/recovery that enter() just cancelled in that call.
+			if not active or current_room != 2:
+				return
 			pulses.append({"kind":attack_name,"marks":marks.duplicate(),"origin":origin,"time":0.0})
 			attack_name = ""
 			marks.clear()
