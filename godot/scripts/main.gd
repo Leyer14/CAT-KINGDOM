@@ -127,6 +127,7 @@ func _ready() -> void:
 	appearance_menu.game = self
 	get_node("HUD").add_child(appearance_menu)
 	_load_game()
+	world.bog.game = self
 	_update_music()
 	_update_hud()
 func _build_hud() -> void:
@@ -220,6 +221,9 @@ func _notification(what: int) -> void:
 func _exit_game() -> void:
 	if _exiting:
 		return
+	# A failed save leaves the running scene intact, so the player can retry.
+	if not _save_game():
+		return
 	_exiting = true
 	var tree := get_tree()
 	tree.paused = false
@@ -259,7 +263,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		player.gather()
 	_update_enemies(delta)
-	world.ruins.tick(self, delta)
+	world.bog.tick(self, delta)
+	if not world.bog.active:
+		world.ruins.tick(self, delta)
 	_update_ruins_hud()
 	_update_footsteps(delta)
 	_update_region()
@@ -393,6 +399,8 @@ func _sync_progression(grant_growth: bool = false) -> void:
 	player.health = clampi(player.health, 0, player.max_health)
 	player.stamina = clampf(player.stamina, 0.0, player.max_stamina)
 func _on_gather_requested() -> void:
+	if world.bog.interact(self):
+		return
 	if is_instance_valid(farm) and farm.interact():
 		player.play_interaction("harvest")
 		return
@@ -437,11 +445,14 @@ func _on_gather_requested() -> void:
 			_update_hud()
 			_save_game()
 			return
-		if story_stage == 2 and boss_defeated:
+		if story_stage == 2 and recovered_forest_heart():
 			story_stage = 3
 			_show_toast("Марс: ты спас лес! Теперь это королевство котов.")
 			_update_hud()
 			_save_game()
+			return
+		if story_stage == 2:
+			_show_toast("Марс: " + campaign_objective())
 			return
 		if berries > 0:
 			var sold := berries
@@ -581,6 +592,8 @@ func _claim_quests() -> void:
 	_save_game()
 func _update_enemies(delta: float) -> void:
 	for enemy in world.enemies:
+		if enemy.get("bog", false) or world.bog.active:
+			continue
 		if not enemy.alive:
 			continue
 		world.creatures.prepare(enemy)
@@ -626,6 +639,8 @@ func _update_enemies(delta: float) -> void:
 			world.creatures.pose(enemy, "idle")
 
 func music_context() -> String:
+	if world.bog.active:
+		return "boss" if world.bog.current_room == 2 and not world.bog.boss_defeated else "ruins"
 	for enemy in world.enemies:
 		var sanctuary := not player.in_dungeon and world.is_village_safe(player.position)
 		if not sanctuary and enemy.alive and enemy.kind == "boss" and enemy.get("ruins", false) == player.in_dungeon:
@@ -660,7 +675,9 @@ func _damage_player(amount: int, message: String) -> void:
 		player.invulnerable_timer = 2.0
 		player.dodge_timer = 0.0
 		coins = maxi(0, coins-10)
-		if player.in_dungeon:
+		if world.bog.active:
+			world.bog.enter(self, 0, Vector2i(6, 10))
+		elif player.in_dungeon:
 			world.ruins.enter(self, 0, Vector2i(6, 12))
 		else:
 			player.position = world.get_spawn_point()
@@ -675,11 +692,23 @@ func _show_toast(message: String) -> void:
 	toast_time = 4.5 if player.in_dungeon else 2.5
 ## Access is derived from the actual dungeon achievement, never a cosmetic flag,
 ## story-stage shortcut, legacy boss flag or merely visiting the guardian room.
+func recovered_forest_heart() -> bool:
+	var ruins := world.ruins
+	return ruins.victory_claimed and "relic" in ruins.opened and "ancient_guardian" in ruins.defeated
+
+func campaign_objective() -> String:
+	if recovered_forest_heart():
+		return "Лес спасён. Исследуй королевство" if story_stage >= 3 else "Сердце леса у тебя. Вернись к Марсу в деревню"
+	if story_stage == 0:
+		return "Поговори с Марсом у деревни"
+	if story_stage == 1:
+		return "Собери дерево %d/10 и камень %d/5" % [mini(wood_gathered_total, 10), mini(stone_gathered_total, 5)]
+	return "Забери Сердце леса в древних руинах" if "ancient_guardian" in world.ruins.defeated else "Найди Лесного стража в древних руинах"
+
 func _sync_royal_access() -> void:
 	if not is_instance_valid(player):
 		return
-	var ruins := world.ruins
-	player.set_royal_unlocked(ruins.victory_claimed and "relic" in ruins.opened and "ancient_guardian" in ruins.defeated)
+	player.set_royal_unlocked(recovered_forest_heart())
 
 func _update_hud(_value = null) -> void:
 	_sync_royal_access()
@@ -692,7 +721,7 @@ func _update_hud(_value = null) -> void:
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
-	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
+	var story_text := campaign_objective()
 	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
 func _save_game() -> bool:
 	# Flush before pack snapshot: keep even a fraction of an active second.
@@ -725,6 +754,7 @@ func _save_game() -> bool:
 	cfg.set_value("progress", "game_day", game_day)
 	cfg.set_value("progress", "game_minutes", game_minutes)
 	cfg.set_value("dungeon", "state", world.ruins.save_state())
+	cfg.set_value("bog_shrine", "state", world.bog.save_state())
 	cfg.set_value("world", "structures", world.structures)
 	cfg.set_value("world", "resources", world.resources)
 	cfg.set_value("world", "enemies", world.enemies)
@@ -788,6 +818,8 @@ func _load_game() -> void:
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
 	world.ruins.restore(cfg.get_value("dungeon", "state", {}))
+	world.bog.restore(cfg.get_value("bog_shrine", "state", {}))
+	world.bog.active = world.bog.active and player.in_dungeon
 	_sync_royal_access()
 	if not player.set_appearance(str(cfg.get_value("player", "appearance", "traveller"))):
 		player.set_appearance("traveller")
@@ -809,6 +841,7 @@ func _load_game() -> void:
 		if enemy.position.x >= 3200 and not enemy.get("ruins", false):
 			world.enemies.remove_at(index)
 	world.ruins.ensure_enemies(world)
+	world.bog.ensure_enemies(world)
 	# Saved inventory/progression survives; transient poses cannot land stale hits.
 	for enemy in world.enemies:
 		world.creatures.reset(enemy)
@@ -818,11 +851,15 @@ func _load_game() -> void:
 		enemy.erase("windup")
 		enemy.erase("cooldown")
 	world.settle_entities()
-	player.dungeon_bounds = world.ruins.bounds(world.ruins.current_room)
-	if player.in_dungeon:
+	player.dungeon_bounds = world.bog.bounds(world.bog.current_room) if world.bog.active else world.ruins.bounds(world.ruins.current_room)
+	if world.bog.active:
+		player.position = world.bog.safe_position(player.position)
+	elif player.in_dungeon:
 		player.position = world.ruins.safe_position(player.position)
 	else:
 		player.position = world.walk_grid.nearest_reachable(player.position if player.position.x < 3200 else world.get_spawn_point())
 	player.sync_camera_bounds()
 	player.camera.reset_smoothing()
 	_update_music()
+	_update_region()
+	_update_hud()

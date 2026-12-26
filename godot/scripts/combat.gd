@@ -20,6 +20,8 @@ func reset() -> void:
 	queue_redraw()
 
 func context() -> int:
+	if game.world.bog.active:
+		return 100 + game.world.bog.current_room
 	return game.world.ruins.current_room if game.player.in_dungeon else -1
 
 func valid_enemy(enemy: Dictionary, room: int) -> bool:
@@ -62,6 +64,7 @@ func hit_enemy(enemy: Dictionary, stats: Dictionary, direction: Vector2) -> void
 		return
 	var critical := rng.randf() < float(stats.crit)
 	var amount := int(round(float(stats.damage) * (float(stats.critical_multiplier) if critical else 1.0)))
+	amount = maxi(1, int(round(amount * game.world.bog.damage_multiplier(enemy))))
 	enemy.hp -= amount
 	damage_numbers.append({"position": enemy.position + Vector2(0, -30), "text": ("КРИТ! " if critical else "") + str(amount), "critical": critical, "time": 0.0})
 	impacts.append({"position": enemy.position, "time": 0.0, "magic": stats.id == "staff"})
@@ -81,7 +84,9 @@ func hit_enemy(enemy: Dictionary, stats: Dictionary, direction: Vector2) -> void
 		game.coins += 25 if boss else (4 if enemy.kind == "slime" else 7)
 		if boss and not enemy.get("ruins", false):
 			game.boss_defeated = true
-		if enemy.get("ruins", false):
+		if enemy.get("bog", false):
+			game.world.bog.enemy_defeated(enemy)
+		elif enemy.get("ruins", false):
 			game.world.ruins.enemy_defeated(enemy)
 		game.award_xp(reward)
 		if boss:

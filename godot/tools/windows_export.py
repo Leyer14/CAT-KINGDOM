@@ -141,13 +141,16 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
     licenses = output / "LICENSES"
     licenses.mkdir()
     for asset_root, prefix in ((PROJECT / "assets", Path()),
-                               (PROJECT / "pack/assets", Path("pack"))):
+                               (PROJECT / "pack/assets", Path("pack")),
+                               (PROJECT / "hero", Path("hero")),
+                               (PROJECT / "farm", Path("farm")),
+                               (PROJECT / "bog", Path("bog"))):
         for source in sorted(asset_root.rglob("*")):
             relative = source.relative_to(asset_root)
             if any(relative.is_relative_to(Path("audio/music") / directory)
                    for directory in ("masters", "source")):
                 continue
-            if source.is_file() and (source.suffix.lower() == ".txt" or source.name == "ASSET_SOURCES.md"):
+            if source.is_file() and (source.suffix.lower() == ".txt" or source.name in ("ASSET_SOURCES.md", "README.md")):
                 target = licenses / prefix / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
@@ -156,7 +159,8 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
         "Target: Windows 10/11 x64; OpenGL 3.3 compatible graphics driver.\n"
         "Extract the entire ZIP, then run CAT-KINGDOM.exe. No Godot install is needed.\n"
         "WASD/arrows: move; left mouse/F: attack; right mouse/E: interact;\n"
-        "Space: dodge; R: berry; Esc: pause; F5/F9: save/load.\n"
+        "Space: dodge; R: berry; I: inventory; J: quests; C: appearance; H: farm;\n"
+        "G: loot; 1-4: weapons; U: upgrade; Esc: pause; F5/F9: save/load.\n"
         "Saves: %APPDATA%\\Godot\\app_userdata\\CAT KINGDOM\\cat_kingdom.save\n"
         "Unsigned development EXE; native Windows playtesting is still required.\n"
         "Engine: Godot 4.4.1, MIT license https://godotengine.org/license/\n"
@@ -188,11 +192,13 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
 
 def gameplay_suites() -> list[str]:
     suites = sorted(path.relative_to(PROJECT).as_posix()
-                    for folder in ('tests', 'hero')
+                    for folder in ('tests', 'hero', 'bog/tests')
                     for path in (PROJECT / folder).glob('*_test.gd'))
     missing = {'tests/smoke_test.gd', 'tests/world_test.gd', 'tests/ruins_test.gd',
                'tests/input_test.gd', 'tests/farm_test.gd',
-               'tests/farm_campaign_test.gd', 'tests/homestead_test.gd', 'hero/hero_test.gd'}.difference(suites)
+               'tests/farm_campaign_test.gd', 'tests/homestead_test.gd', 'hero/hero_test.gd',
+               'tests/crossroads_test.gd', 'tests/desktop_hud_test.gd',
+               'bog/tests/bog_shrine_test.gd'}.difference(suites)
     if missing:
         raise ValueError('Missing required suites: ' + ', '.join(sorted(missing)))
     return suites

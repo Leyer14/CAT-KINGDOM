@@ -17,14 +17,17 @@ class WindowsExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             tests = Path(folder) / 'tests'
             tests.mkdir()
-            for name in ['smoke', 'world', 'ruins', 'input', 'av', 'farm', 'farm_campaign', 'homestead']:
+            for name in ['smoke', 'world', 'ruins', 'input', 'av', 'farm', 'farm_campaign', 'homestead', 'crossroads', 'desktop_hud']:
                 (tests / f'{name}_test.gd').touch()
             (tests / 'fixtures.gd').touch()
             (Path(folder) / 'hero').mkdir()
             (Path(folder) / 'hero/hero_test.gd').touch()
+            (Path(folder) / 'bog/tests').mkdir(parents=True)
+            (Path(folder) / 'bog/tests/bog_shrine_test.gd').touch()
             with patch.object(export, 'PROJECT', Path(folder)):
                 self.assertEqual(export.gameplay_suites(),
-                                 ['hero/hero_test.gd', 'tests/av_test.gd', 'tests/farm_campaign_test.gd',
+                                 ['bog/tests/bog_shrine_test.gd', 'hero/hero_test.gd', 'tests/av_test.gd',
+                                  'tests/crossroads_test.gd', 'tests/desktop_hud_test.gd', 'tests/farm_campaign_test.gd',
                                   'tests/farm_test.gd', 'tests/homestead_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
                                   'tests/smoke_test.gd', 'tests/world_test.gd'])
                 (tests / 'world_test.gd').unlink()
@@ -139,6 +142,9 @@ class WindowsExportTests(unittest.TestCase):
             with zipfile.ZipFile(archive) as bundle:
                 names = bundle.namelist()
                 self.assertIn("CAT-KINGDOM.exe", names)
+                for component in ("hero", "farm"):
+                    self.assertIn(f"LICENSES/{component}/README.md", names)
+                self.assertIn("LICENSES/bog/ASSET_SOURCES.md", names)
                 self.assertTrue(any(name.startswith("LICENSES/") for name in names))
                 self.assertEqual(bundle.read("LICENSES/pack/Tiny5-OFL.txt"),
                                  (export.PROJECT / "pack/assets/Tiny5-OFL.txt").read_bytes())

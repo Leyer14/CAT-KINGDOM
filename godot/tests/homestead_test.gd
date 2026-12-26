@@ -44,6 +44,8 @@ func click(button: Button) -> void:
 func capture(file: String) -> void:
 	if proof.is_empty() or DisplayServer.get_name() == "headless":
 		return
+	game._update_region()
+	game._update_hud()
 	await physics_frame
 	game.player.camera.force_update_scroll()
 	await process_frame

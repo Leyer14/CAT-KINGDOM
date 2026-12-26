@@ -205,11 +205,11 @@ func build_pause() -> void:
 	button(quick, "Ягода  ·  R", "Съесть ягоду и восстановить 25 здоровья", game.eat_berry, "EatBerry")
 	button(quick, "Костёр  ·  B", "Построить костёр из дерева и камня", game.build_campfire, "Campfire")
 	button(quick, "Оружие  ·  U", "Улучшить активное оружие", game.upgrade_weapon.bind(true), "Upgrade")
-	var help := text(stack, "WASD / стрелки — движение\nЛКМ / F — удар · ПКМ / E — взаимодействие\nSpace — рывок · 1–4 — оружие\nI — рюкзак · G — добыча · J — задания\nR — ягода · B — костёр · U — улучшение\nF5 — сохранить · F9 — загрузить", 13, MUTED)
+	var help := text(stack, "WASD / стрелки — движение\nЛКМ / F — удар · ПКМ / E — взаимодействие\nSpace — рывок · 1–4 — оружие\nI — рюкзак · G — добыча · J — задания\nC — облик · H — ферма\nR — ягода · B — костёр · U — улучшение\nF5 — сохранить · F9 — загрузить", 13, MUTED)
 	help.add_theme_constant_override("line_spacing", 3)
 	var credits := AcceptDialog.new()
 	credits.title = "Авторы и лицензии"
-	credits.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\nТайлы и звуки: Kenney, CC0 1.0 · https://kenney.nl\nОкружение, враги, предметы и UI: CAT KINGDOM.\nTiny5: Stefan Schmidt, SIL Open Font License.\nПолный список: assets/ASSET_SOURCES.md и ASSET_NOTICES.txt."
+	credits.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nПрежний кот: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\nТайлы и звуки: Kenney, CC0 1.0 · https://kenney.nl\nГерой, Марс, ферма, святилище, окружение, враги, предметы и UI: CAT KINGDOM.\nTiny5: Stefan Schmidt, SIL Open Font License.\nПолный список: assets/ASSET_SOURCES.md и ASSET_NOTICES.txt."
 	layer.add_child(credits)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 8)
@@ -291,21 +291,19 @@ func refresh_context() -> void:
 	if game == null or not is_instance_valid(game.player) or objective == null:
 		return
 	var dungeon: KingdomRuins = game.world.ruins
-	var in_ruins: bool = game.player.in_dungeon
+	var shrine: KingdomBogShrine = game.world.bog
+	var in_bog: bool = game.player.in_dungeon and shrine.active
+	var in_ruins: bool = game.player.in_dungeon and not in_bog
 	var place: String = game.current_biome.title if game.current_biome != null else ("Деревня" if game.world.is_village_safe(game.player.position) else "Дикий лес")
 	var hour := int(game.game_minutes) / 60
 	var minute := int(game.game_minutes) % 60
-	if in_ruins:
-		place = dungeon.TITLES[dungeon.current_room]
+	if in_bog:
+		place = "Святилище / " + shrine.TITLES[shrine.current_room]
+	elif in_ruins:
+		place = "Руины / " + dungeon.TITLES[dungeon.current_room]
 	region.text = "%s  ·  %02d:%02d" % [place, hour, minute]
-	var story := "Поговори с Марсом у деревни"
-	if game.story_stage == 1:
-		story = "Собери дерево %d/10 и камень %d/5" % [mini(game.wood_gathered_total, 10), mini(game.stone_gathered_total, 5)]
-	elif game.story_stage == 2:
-		story = "Найди Лесного стража в древних руинах"
-	elif game.story_stage >= 3:
-		story = "Лес спасён. Исследуй королевство"
-	objective.text = dungeon.objective() if in_ruins else story
+	var story: String = game.campaign_objective()
+	objective.text = shrine.objective() if in_bog else (dungeon.objective() if in_ruins else story)
 	# A panel may have grown while fallback font metrics were warming up.
 	# Refit it to the actual one/two-line objective rather than retaining that height.
 	objective_card.reset_size()
@@ -316,30 +314,52 @@ func refresh_context() -> void:
 	var wood := "получено" if game.gather_claimed else "%d / 10" % mini(game.wood_gathered_total, 10)
 	var rare := "получено" if game.rare_quest_claimed else "%d / 3 кристалла · %d / 5 трав" % [mini(game.crystals_gathered_total, 3), mini(game.herbs_gathered_total, 5)]
 	journal_text.text = "%s\n\nОхота: %s\nДревесина: %s\nРедкие находки: %s\n\nЗапасы: дерево %d · камень %d · ягоды %d" % [story, hunt, wood, rare, game.wood, game.stone, game.berries]
-	game.interaction_hint.visible = in_ruins
-	game.interaction_hint.text = dungeon.hint if in_ruins else ""
-	game.ruins_title.text = "ДРЕВНИЕ РУИНЫ / " + dungeon.TITLES[dungeon.current_room].to_upper()
-	game.ruins_status.text = "Ключи %d · Ягоды %d [R]" % [dungeon.keys.size(), game.berries]
-	game.ruins_objective.text = dungeon.objective()
+	game.overworld_panel.hide()
+	game.ruins_panel.hide()
+	# Refresh from stable object state, not a hint cached before F9/claim/exit.
+	# HUD still runs while the campaign process loop is paused or frozen.
+	if in_bog:
+		var nearby := shrine.nearest(game.player.position)
+		shrine.hint = "[E] " + str(nearby.label) if not nearby.is_empty() else "WASD движение · F / ЛКМ удар · Space рывок · R ягода"
+	elif in_ruins:
+		var nearby := dungeon.nearest(game.player.position)
+		dungeon.hint = "[E] " + str(nearby.label) if not nearby.is_empty() else "WASD движение · F / ЛКМ удар · Space рывок · R ягода"
+	game.interaction_hint.visible = in_ruins or in_bog
+	game.interaction_hint.text = shrine.hint if in_bog else (dungeon.hint if in_ruins else "")
+	game.ruins_title.text = "СВЯТИЛИЩЕ ТРЯСИНЫ / " + shrine.TITLES[shrine.current_room].to_upper() if in_bog else ("ДРЕВНИЕ РУИНЫ / " + dungeon.TITLES[dungeon.current_room].to_upper() if in_ruins else "")
+	game.ruins_status.text = "Затворы %d/2 · Ягоды %d [R]" % [shrine.valves.size(), game.berries] if in_bog else ("Ключи %d · Ягоды %d [R]" % [dungeon.keys.size(), game.berries] if in_ruins else "")
+	game.ruins_objective.text = objective.text if in_ruins or in_bog else ""
 	var guardian: Dictionary = {}
-	for enemy in game.world.enemies:
-		if enemy.kind == "boss" and enemy.alive:
-			var nearby: bool = game.player.position.distance_to(enemy.position) < 400
-			var same_room: bool = enemy.get("ruins", false) and in_ruins and enemy.get("room", -1) == dungeon.current_room
-			if same_room or (not in_ruins and not enemy.get("ruins", false) and nearby):
-				guardian = enemy
-				break
+	if in_bog:
+		if shrine.current_room == 2:
+			guardian = shrine.guardian()
+			if not guardian.get("alive", false):
+				guardian = {}
+	else:
+		for enemy in game.world.enemies:
+			if enemy.kind == "boss" and enemy.alive and not enemy.get("bog", false):
+				var nearby: bool = game.player.position.distance_to(enemy.position) < 400
+				var same_room: bool = enemy.get("ruins", false) and in_ruins and enemy.get("room", -1) == dungeon.current_room
+				if same_room or (not in_ruins and not enemy.get("ruins", false) and nearby):
+					guardian = enemy
+					break
 	game.boss_status.visible = not guardian.is_empty()
 	game.boss_health.visible = not guardian.is_empty()
+	game.boss_health.modulate = Color.WHITE
+	game.boss_status.add_theme_font_size_override("font_size", 12 if in_bog else 14)
+	# Two shrine cue lines remain above the same thin health strip and never
+	# overlap the bottom interaction hint.
+	game.boss_status.position.y = get_viewport().get_visible_rect().size.y - (112 if in_bog else 100)
 	if not guardian.is_empty():
 		game.boss_health.max_value = guardian.max_hp
 		game.boss_health.value = guardian.hp
-		game.boss_status.text = "ЛЕСНОЙ СТРАЖ  ·  %d / %d" % [guardian.hp, guardian.max_hp]
-		if guardian.get("mode", "") == "slam":
-			game.boss_status.text = "УДАР ПО КРУГУ · РЫВОК [SPACE]"
-			game.boss_health.modulate = Color("#ffe0a4")
+		if in_bog:
+			game.boss_status.text = "СТРАЖ ТРЯСИНЫ · ФАЗА %d · %d/%d\n%s" % [shrine.phase, guardian.hp, guardian.max_hp, shrine.boss_caption()]
 		else:
-			game.boss_health.modulate = Color.WHITE
+			game.boss_status.text = "ЛЕСНОЙ СТРАЖ  ·  %d / %d" % [guardian.hp, guardian.max_hp]
+			if guardian.get("mode", "") == "slam":
+				game.boss_status.text = "УДАР ПО КРУГУ · РЫВОК [SPACE]"
+				game.boss_health.modulate = Color("#ffe0a4")
 
 func ignore_mouse(node: Node) -> void:
 	if node is Control:

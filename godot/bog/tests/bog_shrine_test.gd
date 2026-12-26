@@ -211,6 +211,14 @@ func _run() -> void:
 	game._damage_player(1000,"fixture")
 	check(bog.active and bog.current_room==0 and game.player.health==60, "shrine death returns to its own safe checkpoint, not ruins")
 	check(bog.reward_claimed and bog.valves.size()==2, "death preserves valves, secret and unique charm")
+	check(game.player.visual_action == "death", "integrated hero preserves its full collapse after checkpoint transition")
+	# The fixture freezes physics. Let the actual hero's intentional collapse
+	# finish before attempting another gameplay action; do not erase its pose.
+	game.player.set_physics_process(true)
+	for frame in range(60):
+		await physics_frame
+	game.player.set_physics_process(false)
+	check(game.player.visual_action != "death", "actual physics ends collapse and re-enables normal controls")
 	use_at(0,Vector2i(2,10))
 	check(not bog.active and not game.player.in_dungeon and game.player.position.x<3200, "normal shrine exit restores overworld movement and camera")
 	game.player.dodge_timer=0

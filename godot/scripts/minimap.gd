@@ -18,6 +18,9 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#142a30f2"), true)
 	var map_rect := Rect2(8, 20, size.x - 16, size.y - 28)
+	if game.world.bog.active:
+		game.world.bog.draw_minimap(self, map_rect, game.player.position)
+		return
 	if game.player.in_dungeon:
 		draw_string(get_theme_default_font(), Vector2(8, 14), "ДРЕВНИЕ РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
 		var slots := [Vector2(0, 0), Vector2(1, 0), Vector2(2, 0), Vector2(1, 1), Vector2(2, 1), Vector2(0, 1)]

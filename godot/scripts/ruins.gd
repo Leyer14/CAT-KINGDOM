@@ -265,7 +265,7 @@ func objects(id: int) -> Array[Dictionary]:
 			result.append({"id": "ore", "cell": Vector2i(24, 15), "prop": 16, "label": "Собрать древний кристалл"})
 			result.append({"id": "forge_cache", "cell": Vector2i(4, 16), "prop": 0, "label": "Открыть сундук кузнеца"})
 		4:
-			result.append({"id": "relic", "cell": Vector2i(15, 6), "prop": 21, "label": "Забрать Сердце леса"})
+			result.append({"id": "relic", "cell": Vector2i(15, 6), "prop": 21, "label": "Сердце леса уже у тебя" if victory_claimed else "Забрать Сердце леса"})
 		5:
 			result.append({"id": "secret_cache", "cell": Vector2i(22, 10), "prop": 0, "label": "Открыть тайный сундук"})
 			result.append({"id": "root_crystal", "cell": Vector2i(9, 13), "prop": 16, "label": "Собрать корневой кристалл"})
@@ -371,6 +371,8 @@ func interact(game: Node) -> bool:
 				game._show_toast("СЕРДЦЕ ЛЕСА ВОЗВРАЩЕНО! +80 монет · вернись к Марсу")
 		game.spawn_chest_loot(id)
 		game._play_sfx("handleCoins.ogg")
+	var nearby := nearest(game.player.position)
+	hint = "[E]  " + str(nearby.label) if not nearby.is_empty() else ""
 	game._update_hud()
 	game._save_game()
 	queue_redraw()

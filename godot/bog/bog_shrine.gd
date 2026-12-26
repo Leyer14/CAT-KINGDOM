@@ -215,7 +215,7 @@ func objects(room: int) -> Array[Dictionary]:
 	elif room == 2:
 		result = [
 			{"id":"retreat","cell":Vector2i(2,10),"prop":0,"label":"Отступить к затворам"},
-			{"id":"reward","cell":Vector2i(15,4),"prop":6,"label":"Забрать Угольный оберег"}]
+			{"id":"reward","cell":Vector2i(15,4),"prop":6,"label":"Угольный оберег уже с тобой" if reward_claimed else "Забрать Угольный оберег"}]
 	else:
 		result = [
 			{"id":"return","cell":Vector2i(2,10),"prop":0,"label":"Вернуться к пристани"},
@@ -301,6 +301,8 @@ func interact(host: Node) -> bool:
 				game._show_toast("УГОЛЬНЫЙ ОБЕРЕГ · каждый рывок возвращает 6 сил · +60 монет, +120 опыта")
 			else:
 				game._show_toast("Угольный оберег с тобой · рывок возвращает 6 сил")
+	var nearby := nearest(game.player.position)
+	hint = "[E] " + str(nearby.label) if active and not nearby.is_empty() else ""
 	game._update_hud()
 	game._save_game()
 	queue_redraw()

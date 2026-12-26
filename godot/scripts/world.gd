@@ -20,6 +20,7 @@ const RESOURCE_SPRITE := Vector2(32, 48)
 const SOLID_RESOURCES: Array[String] = ["tree", "rock", "crystal"]
 var biomes: Array[KingdomBiome] = []
 var wildwood: KingdomWildwood
+var bog: KingdomBogShrine
 var ruins: KingdomRuins
 var walk_grid := KingdomWalkGrid.new()
 var spawn_point := VILLAGE_SPAWN
@@ -70,6 +71,8 @@ func _build_dungeon_map() -> void:
 	ruins = KingdomRuins.new()
 	add_child(ruins)
 	dungeon_loaded = ruins.rooms.size() == 6
+	bog = KingdomBogShrine.new()
+	add_child(bog)
 func _generate_world_entities() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 140126
@@ -101,6 +104,7 @@ func _generate_world_entities() -> void:
 		var marsh_enemy_pos := Vector2(rng.randf_range(2200, 2960), rng.randf_range(2100, 2880))
 		enemies.append({"position": marsh_enemy_pos, "kind": "boar" if i % 2 == 0 else "slime", "hp": 72 if i % 2 == 0 else 52, "max_hp": 72 if i % 2 == 0 else 52, "alive": true, "respawn": 0.0})
 	ruins.ensure_enemies(self)
+	bog.ensure_enemies(self)
 
 func biome_at(world_position: Vector2) -> KingdomBiome:
 	for biome in biomes:
@@ -108,6 +112,8 @@ func biome_at(world_position: Vector2) -> KingdomBiome:
 			return biome
 	return null
 func is_walkable(world_position: Vector2) -> bool:
+	if bog != null and bog.contains(world_position):
+		return bog.is_walkable(world_position)
 	if world_position.x >= FOREST_SIZE:
 		return ruins.is_walkable(world_position)
 	return walk_grid.is_walkable(world_position)
@@ -151,6 +157,8 @@ func settle_entities() -> void:
 			enemy.position = walk_grid.nearest_reachable(enemy.position, _enemy_ground)
 	refresh_resources()
 func safe_position(world_position: Vector2) -> Vector2:
+	if bog != null and bog.contains(world_position):
+		return bog.safe_position(world_position)
 	return ruins.safe_position(world_position) if world_position.x >= FOREST_SIZE else walk_grid.nearest_reachable(world_position)
 func refresh_resources() -> void:
 	for body in resource_bodies.get_children():
@@ -226,6 +234,8 @@ func _draw_resource(node: Dictionary) -> void:
 	var region := Rect2(Vector2(RESOURCE_COLUMNS[node.kind], row) * RESOURCE_SPRITE, RESOURCE_SPRITE)
 	draw_texture_rect_region(resource_atlas, Rect2(node.position - Vector2(32, 82), RESOURCE_SPRITE * 2.0), region)
 func _draw_enemy(enemy: Dictionary) -> void:
+	if enemy.get("bog", false):
+		return
 	creatures.draw(self, enemy)
 func get_spawn_point() -> Vector2:
 	return spawn_point

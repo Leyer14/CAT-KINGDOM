@@ -145,7 +145,16 @@ func _run_tests() -> void:
 		return
 	game.player.position = game.trader.position
 	game.player.gather()
-	if not _expect(game.story_stage == 3, "returning to the trader completes the story"):
+	if not _expect(game.story_stage == 2 and not game.player.royal_unlocked, "legacy boss flag alone cannot complete relic story or unlock royal"):
+		return
+	game.world.ruins.defeated.append("ancient_guardian")
+	game.world.ruins.enter(game, 4, Vector2i(15, 6))
+	game.world.ruins.interact(game)
+	game.player.in_dungeon = false
+	game.player.position = game.trader.position
+	game.player.stamina = game.player.max_stamina
+	game.player.gather()
+	if not _expect(game.story_stage == 3, "returning with the actual relic completes the story"):
 		return
 	var coins_before_trade: int = game.coins
 	game.player.gather()
