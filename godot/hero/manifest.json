@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "cell": [
+    64,
+    64
+  ],
+  "frames": 8,
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "appearances": [
+    "traveller",
+    "ranger",
+    "herbalist",
+    "explorer",
+    "royal"
+  ],
+  "states": {
+    "idle": {
+      "fps": 5,
+      "loop": true
+    },
+    "walk": {
+      "fps": 12,
+      "loop": true
+    },
+    "dodge": {
+      "fps": 40,
+      "loop": false
+    },
+    "interact": {
+      "fps": 12,
+      "loop": false
+    },
+    "harvest": {
+      "fps": 14,
+      "loop": false
+    },
+    "chop": {
+      "fps": 14,
+      "loop": false
+    },
+    "mine": {
+      "fps": 14,
+      "loop": false
+    },
+    "hurt": {
+      "fps": 32,
+      "loop": false
+    },
+    "death": {
+      "fps": 10,
+      "loop": false
+    },
+    "sword": {
+      "fps": 28,
+      "loop": false
+    },
+    "axe": {
+      "fps": 16,
+      "loop": false
+    },
+    "bow": {
+      "fps": 24,
+      "loop": false
+    },
+    "staff": {
+      "fps": 16,
+      "loop": false
+    }
+  },
+  "source_sha256": "ea8443a2c20f0964784af64a23dd98a57eff5cbeecc0b5ce8dc6ce28d9fd6f86",
+  "anchor": [
+    32,
+    52
+  ],
+  "runtime_sampling": "nearest, binary alpha"
+}
