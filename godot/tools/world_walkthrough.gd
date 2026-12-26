@@ -88,7 +88,8 @@ func run() -> void:
 		DirAccess.make_dir_recursive_absolute(output)
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://world_walkthrough.save"
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await physics_frame
 	await physics_frame
@@ -130,6 +131,7 @@ func run() -> void:
 	# --fixed-fps runs frames faster than the separate streaming-audio thread.
 	OS.delay_msec(350)
 	await create_timer(0.3).timeout
-	DirAccess.remove_absolute("user://world_walkthrough.save")
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://world_walkthrough.save" + suffix))
 	print("CAT KINGDOM: world walkthrough finished, %d failed" % failures)
 	quit(1 if failures else 0)

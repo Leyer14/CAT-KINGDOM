@@ -17,7 +17,8 @@ func _run_tests() -> void:
 		return
 	var game := packed.instantiate()
 	game.save_path = "user://smoke_test.save"
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await process_frame
 	if not _expect(game.world.map_loaded and game.world.wildwood != null, "original Wildwood starting world loads"):
@@ -195,7 +196,8 @@ func _run_tests() -> void:
 	if not _expect(game.hunt_claimed and game.gather_claimed and game.rare_quest_claimed, "all quest claims persist"):
 		return
 	print("CAT KINGDOM: all gameplay smoke tests passed")
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	game.queue_free()
 	# Allow pending Ogg playbacks to leave the mixer before tearing down the engine.
 	await create_timer(0.3).timeout

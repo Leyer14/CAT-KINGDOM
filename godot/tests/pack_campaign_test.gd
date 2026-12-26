@@ -69,7 +69,8 @@ func _initialize() -> void:
 func run() -> void:
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://pack_campaign_test.save"
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path))
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await process_frame
 	game.set_process(false)

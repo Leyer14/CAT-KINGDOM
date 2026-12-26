@@ -26,7 +26,8 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(output)
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://hero_walkthrough.save"
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await create_timer(0.3).timeout
 	game.player.camera.reset_smoothing()

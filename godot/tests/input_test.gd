@@ -40,7 +40,8 @@ func click(button: MouseButton, p: Vector2) -> void:
 func run() -> void:
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://input_test.save"
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await physics_frame
 	game.player.camera.position_smoothing_enabled = false
@@ -71,7 +72,8 @@ func run() -> void:
 	key.pressed = false
 	Input.parse_input_event(key)
 	check(game.player.health == 65 and game.berries == 3, "real R key consumes a healing berry")
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	game.queue_free()
 	await create_timer(0.3).timeout
 	print("CAT KINGDOM INPUT: %d failed" % failures)

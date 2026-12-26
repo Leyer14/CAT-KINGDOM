@@ -147,7 +147,8 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output_dir))
 	game = load("res://scenes/main.tscn").instantiate()
 	game.save_path = "user://keyboard_walkthrough.save"
-	DirAccess.remove_absolute(game.save_path)
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path + suffix))
 	root.add_child(game)
 	await create_timer(0.15).timeout
 	# Initial scenario fixture only. Everything below uses normal game inputs.
