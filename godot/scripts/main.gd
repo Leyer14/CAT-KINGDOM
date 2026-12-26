@@ -24,6 +24,7 @@ var resource_label: Label
 var quest_label: Label
 var clock_label: Label
 var toast_label: Label
+var desktop_hud: Node
 var pause_panel: PanelContainer
 var virtual_controls: Control
 var sound_button: Button
@@ -133,155 +134,10 @@ func _build_hud() -> void:
 	layer.name = "HUD"
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(layer)
-	var panel := PanelContainer.new()
-	overworld_panel = panel
-	panel.position = Vector2(14, 14)
-	panel.custom_minimum_size = Vector2(290, 190)
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	layer.add_child(panel)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 3)
-	panel.add_child(stack)
-	var title := Label.new()
-	title.text = "CAT KINGDOM  ·  WILDWOOD"
-	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 15)
-	stack.add_child(title)
-	clock_label = Label.new()
-	stack.add_child(clock_label)
-	hp_label = Label.new()
-	stack.add_child(hp_label)
-	stamina_label = Label.new()
-	stack.add_child(stamina_label)
-	resource_label = Label.new()
-	resource_label.add_theme_font_size_override("font_size", 11)
-	stack.add_child(resource_label)
-	quest_label = Label.new()
-	quest_label.add_theme_font_size_override("font_size", 11)
-	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
-	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	stack.add_child(quest_label)
-	var quest_button := Button.new()
-	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
-	quest_button.custom_minimum_size = Vector2(0, 30)
-	quest_button.add_theme_font_size_override("font_size", 11)
-	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
-	quest_button.pressed.connect(_claim_quests)
-	stack.add_child(quest_button)
-	var bag_button := Button.new()
-	bag_button.name = "OpenInventory"
-	bag_button.text = "РЮКЗАК И СНАРЯЖЕНИЕ  ·  I"
-	bag_button.custom_minimum_size = Vector2(0, 28)
-	bag_button.add_theme_font_size_override("font_size", 11)
-	bag_button.pressed.connect(func(): pack_gameplay.open())
-	stack.add_child(bag_button)
-	var eat_button := Button.new()
-	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
-	eat_button.custom_minimum_size = Vector2(0, 28)
-	eat_button.add_theme_font_size_override("font_size", 10)
-	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
-	eat_button.pressed.connect(eat_berry)
-	stack.add_child(eat_button)
-	var credits_button := Button.new()
-	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
-	credits_button.custom_minimum_size = Vector2(0, 26)
-	credits_button.add_theme_font_size_override("font_size", 9)
-	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
-	var credits_dialog := AcceptDialog.new()
-	credits_dialog.title = "Авторы и лицензии"
-	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\n\nТайлы, окружение и звуки: Kenney, CC0 1.0.\nhttps://kenney.nl\n\nОригинальные враги и предметы: CAT KINGDOM."
-	layer.add_child(credits_dialog)
-	credits_button.pressed.connect(credits_dialog.popup_centered)
-	stack.add_child(credits_button)
-	var pause_button := Button.new()
-	pause_button.text = "Ⅱ  ПАУЗА"
-	pause_button.custom_minimum_size = Vector2(0, 26)
-	pause_button.add_theme_font_size_override("font_size", 9)
-	pause_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
-	pause_button.pressed.connect(_toggle_pause)
-	stack.add_child(pause_button)
-	var help := Label.new()
-	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · I рюкзак · C облик · H ферма · G добыча · R ягода · 1–4 оружие · U улучшить · Esc пауза"
-	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help.add_theme_font_size_override("font_size", 9)
-	help.add_theme_color_override("font_color", Color("#cbd9c5"))
-	stack.add_child(help)
-	toast_label = Label.new()
-	toast_label.position = Vector2(320, 24)
-	toast_label.add_theme_font_size_override("font_size", 20)
-	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
-	layer.add_child(toast_label)
-	# Desktop target: do not place a full-screen touch Control over mouse input.
-	var mini_map := MiniMapScript.new()
-	mini_map.name = "MiniMap"
-	layer.add_child(mini_map)
-	_build_pause_menu(layer)
-	_build_ruins_hud(layer)
-	var arsenal_status := preload("res://scripts/arsenal_status.gd").new()
-	arsenal_status.name = "ArsenalStatus"
-	arsenal_status.game = self
-	layer.add_child(arsenal_status)
-func _build_ruins_hud(layer: CanvasLayer) -> void:
-	ruins_panel = PanelContainer.new()
-	ruins_panel.position = Vector2(14, 14)
-	ruins_panel.custom_minimum_size = Vector2(718, 96)
-	var style := _panel_style()
-	style.bg_color = Color("#15232eea")
-	style.border_color = Color("#a99674")
-	ruins_panel.add_theme_stylebox_override("panel", style)
-	layer.add_child(ruins_panel)
-	var stack := VBoxContainer.new()
-	ruins_panel.add_child(stack)
-	ruins_title = Label.new()
-	ruins_title.add_theme_font_size_override("font_size", 19)
-	ruins_title.add_theme_color_override("font_color", Color("#efddb5"))
-	stack.add_child(ruins_title)
-	ruins_status = Label.new()
-	ruins_status.add_theme_font_size_override("font_size", 13)
-	ruins_status.add_theme_color_override("font_color", Color("#a8d5cd"))
-	stack.add_child(ruins_status)
-	ruins_objective = Label.new()
-	ruins_objective.add_theme_font_size_override("font_size", 12)
-	stack.add_child(ruins_objective)
-	boss_status = Label.new()
-	boss_status.name = "GuardianStatus"
-	boss_status.position = Vector2(260, 441)
-	boss_status.size = Vector2(440, 26)
-	boss_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	boss_status.add_theme_font_size_override("font_size", 15)
-	boss_status.add_theme_color_override("font_color", Color("#ffe2ac"))
-	boss_status.add_theme_color_override("font_shadow_color", Color("#101a25"))
-	boss_status.add_theme_constant_override("shadow_outline_size", 4)
-	layer.add_child(boss_status)
-	boss_health = ProgressBar.new()
-	boss_health.name = "GuardianHealth"
-	boss_health.position = Vector2(300, 470)
-	boss_health.size = Vector2(360, 10)
-	boss_health.show_percentage = false
-	var health_back := StyleBoxFlat.new()
-	health_back.bg_color = Color("#202a35")
-	health_back.border_color = Color("#d8b988")
-	health_back.set_border_width_all(1)
-	boss_health.add_theme_stylebox_override("background", health_back)
-	var health_fill := StyleBoxFlat.new()
-	health_fill.bg_color = Color("#d67b60")
-	boss_health.add_theme_stylebox_override("fill", health_fill)
-	layer.add_child(boss_health)
-	interaction_hint = Label.new()
-	interaction_hint.position = Vector2(150, 494)
-	interaction_hint.size = Vector2(660, 34)
-	interaction_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	interaction_hint.add_theme_font_size_override("font_size", 15)
-	interaction_hint.add_theme_color_override("font_color", Color("#f5e7bd"))
-	interaction_hint.add_theme_color_override("font_shadow_color", Color("#101f2b"))
-	interaction_hint.add_theme_constant_override("shadow_offset_x", 2)
-	interaction_hint.add_theme_constant_override("shadow_offset_y", 2)
-	layer.add_child(interaction_hint)
-	toast_label.position = Vector2(130, 122)
-	toast_label.size = Vector2(700, 66)
-	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	toast_label.add_theme_font_size_override("font_size", 17)
+	desktop_hud = preload("res://scripts/desktop_hud.gd").new()
+	desktop_hud.name = "DesktopHUD"
+	layer.add_child(desktop_hud)
+	desktop_hud.build(self, layer)
 func _setup_audio() -> void:
 	music = preload("res://scripts/music.gd").new()
 	music.name = "MusicDirector"
@@ -335,56 +191,13 @@ func _create_trader() -> void:
 	name_tag.add_theme_font_size_override("font_size", 10)
 	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
 	add_child(name_tag)
-func _build_pause_menu(layer: CanvasLayer) -> void:
-	pause_panel = PanelContainer.new()
-	pause_panel.name = "PauseMenu"
-	pause_panel.anchor_left = 0.5
-	pause_panel.anchor_right = 0.5
-	pause_panel.anchor_top = 0.5
-	pause_panel.anchor_bottom = 0.5
-	pause_panel.offset_left = -160
-	pause_panel.offset_right = 160
-	pause_panel.offset_top = -140
-	pause_panel.offset_bottom = 140
-	pause_panel.add_theme_stylebox_override("panel", _panel_style())
-	pause_panel.visible = false
-	layer.add_child(pause_panel)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 10)
-	pause_panel.add_child(stack)
-	var title := Label.new()
-	title.text = "ПАУЗА"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_color_override("font_color", Color("#f3d69a"))
-	title.add_theme_font_size_override("font_size", 22)
-	stack.add_child(title)
-	var resume := Button.new()
-	resume.text = "ПРОДОЛЖИТЬ"
-	resume.custom_minimum_size = Vector2(260, 42)
-	resume.pressed.connect(_toggle_pause)
-	stack.add_child(resume)
-	var save_button := Button.new()
-	save_button.text = "СОХРАНИТЬ ИГРУ"
-	save_button.custom_minimum_size = Vector2(260, 42)
-	save_button.pressed.connect(_save_from_pause)
-	stack.add_child(save_button)
-	sound_button = Button.new()
-	sound_button.text = "ЗВУК: ВКЛ"
-	sound_button.custom_minimum_size = Vector2(260, 42)
-	sound_button.pressed.connect(_toggle_sound)
-	stack.add_child(sound_button)
-	var exit_button := Button.new()
-	exit_button.name = "ExitGame"
-	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
-	exit_button.custom_minimum_size = Vector2(260, 42)
-	exit_button.pressed.connect(_exit_game)
-	stack.add_child(exit_button)
 func _toggle_pause() -> void:
 	if pack_gameplay != null and pack_gameplay.window.visible:
 		pack_gameplay.close()
 		return
 	var should_pause := not get_tree().paused
 	pause_panel.visible = should_pause
+	desktop_hud.pause_changed(should_pause)
 	if virtual_controls != null:
 		virtual_controls.visible = not should_pause
 	music.set_paused(should_pause)
@@ -855,30 +668,8 @@ func _damage_player(amount: int, message: String) -> void:
 	_update_hud()
 	_save_game()
 func _update_ruins_hud() -> void:
-	if ruins_panel == null:
-		return
-	var guardian: Dictionary = {}
-	if player.in_dungeon:
-		for enemy in world.enemies:
-			if enemy.kind == "boss" and enemy.alive and enemy.get("room", -1) == world.ruins.current_room:
-				guardian = enemy
-	boss_status.visible = not guardian.is_empty()
-	boss_health.visible = boss_status.visible
-	if not guardian.is_empty():
-		boss_health.max_value = guardian.max_hp
-		boss_health.value = guardian.hp
-		boss_status.text = "ДРЕВНИЙ СТРАЖ  ·  %d / %d" % [guardian.hp, guardian.max_hp]
-		if guardian.get("mode", "") == "slam":
-			boss_status.text = "УДАР ПО КРУГУ  ·  УЙДИ ИЛИ РЫВОК [SPACE]"
-	overworld_panel.visible = not player.in_dungeon
-	ruins_panel.visible = player.in_dungeon
-	interaction_hint.visible = player.in_dungeon
-	if player.in_dungeon:
-		var dungeon := world.ruins
-		ruins_title.text = "ДРЕВНИЕ РУИНЫ  /  " + dungeon.TITLES[dungeon.current_room].to_upper()
-		ruins_status.text = "Здоровье %d/%d   ·   Силы %d   ·   Ягоды %d [R]   ·   Монеты %d   ·   Ключи %d" % [player.health, player.max_health, int(player.stamina), berries, coins, dungeon.keys.size()]
-		ruins_objective.text = dungeon.objective()
-		interaction_hint.text = dungeon.hint
+	if desktop_hud != null:
+		desktop_hud.refresh_context()
 func _show_toast(message: String) -> void:
 	toast_label.text = message
 	toast_time = 4.5 if player.in_dungeon else 2.5

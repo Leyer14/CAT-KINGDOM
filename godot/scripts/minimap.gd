@@ -1,23 +1,13 @@
 extends Control
 class_name KingdomMiniMap
 func _ready() -> void:
-	custom_minimum_size = Vector2(180, 122)
+	custom_minimum_size = Vector2(154, 108)
 	anchor_left = 1.0
 	anchor_right = 1.0
-	anchor_top = 0.0
-	anchor_bottom = 0.0
-	offset_left = -194
+	offset_left = -168
 	offset_right = -14
 	offset_top = 14
-	offset_bottom = 136
-	if DisplayServer.is_touchscreen_available():
-		custom_minimum_size = Vector2(140, 96)
-		anchor_left = 0.0
-		anchor_right = 0.0
-		offset_left = 8
-		offset_right = 148
-		offset_top = 270
-		offset_bottom = 366
+	offset_bottom = 122
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _process(_delta: float) -> void:
@@ -26,8 +16,7 @@ func _draw() -> void:
 	var game := get_tree().get_first_node_in_group("game_root")
 	if game == null or game.player == null or game.world == null:
 		return
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#10251fdd"), true)
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#d9c18c"), false, 2.0)
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#142a30f2"), true)
 	var map_rect := Rect2(8, 20, size.x - 16, size.y - 28)
 	if game.player.in_dungeon:
 		draw_string(get_theme_default_font(), Vector2(8, 14), "ДРЕВНИЕ РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
