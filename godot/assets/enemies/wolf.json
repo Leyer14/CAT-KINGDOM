@@ -1,0 +1,65 @@
+{
+ "name": "wolf",
+ "title": "Волк",
+ "image": "wolf.png",
+ "cell": [
+  80,
+  64
+ ],
+ "anchor": [
+  38,
+  54
+ ],
+ "scale": 2,
+ "faces": "right",
+ "columns": 8,
+ "body": [
+  -14,
+  -24,
+  32,
+  24
+ ],
+ "animations": {
+  "idle": {
+   "row": 0,
+   "frames": 6,
+   "fps": 7,
+   "loop": true
+  },
+  "move": {
+   "row": 1,
+   "frames": 8,
+   "fps": 14,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "frames": 8,
+   "fps": 13,
+   "loop": false,
+   "hit_frame": 4,
+   "reach": [
+    14,
+    -26,
+    24,
+    22
+   ]
+  },
+  "hurt": {
+   "row": 3,
+   "frames": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "frames": 8,
+   "fps": 10,
+   "loop": false
+  }
+ },
+ "shadow": {
+  "row": 5,
+  "column": 0
+ }
+}
