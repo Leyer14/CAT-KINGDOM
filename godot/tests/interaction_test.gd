@@ -39,11 +39,33 @@ func run() -> void:
 	check(is_equal_approx(game.player.stamina, old_stamina), "a missed click does not consume stamina")
 	game.world.resources.clear()
 	game.world.refresh_resources()
-	var enemy := {"position": game.player.position + Vector2(64, 34), "kind": "slime", "hp": 90, "max_hp": 90, "alive": true, "respawn": 0.0}
-	game.world.enemies.append(enemy)
-	game.player.facing = Vector2.RIGHT
-	game.combat.attack(game.weapon_profile())
-	check(enemy.hp < 90, "melee connects against a target slightly off the facing axis")
+	var attack_origin: Vector2 = game.player.position
+	var enemy_position := Vector2.ZERO
+	var found_attack_lane := false
+	for base: Vector2 in [Vector2(2600, 1500), Vector2(2400, 1400), Vector2(1000, 1100), Vector2(1500, 1500), Vector2(2800, 1600)]:
+		var origin: Vector2 = game.world.walk_grid.nearest_reachable(base)
+		for offset: Vector2 in [Vector2(-8, 72), Vector2(-16, 80), Vector2(0, 80), Vector2(-24, 80)]:
+			var candidate: Vector2 = game.world.walk_grid.nearest_reachable(origin + offset)
+			var delta_to_target: Vector2 = candidate - origin
+			var angle := absf(delta_to_target.angle())
+			if delta_to_target.length() < 40.0 or delta_to_target.length() > 100.0 or angle < 1.55 or angle > 2.0:
+				continue
+			var contact: Vector2 = candidate - delta_to_target.normalized() * 12.0
+			if game.world.clear_terrain_between(origin, contact):
+				attack_origin = origin
+				enemy_position = candidate
+				found_attack_lane = true
+				break
+		if found_attack_lane:
+			break
+	check(found_attack_lane, "test finds an open melee lane just outside the old narrow arc")
+	if found_attack_lane:
+		game.player.position = attack_origin
+		var enemy := {"position": enemy_position, "kind": "slime", "hp": 90, "max_hp": 90, "alive": true, "respawn": 0.0}
+		game.world.enemies.append(enemy)
+		game.player.facing = Vector2.RIGHT
+		game.combat.attack(game.weapon_profile())
+		check(enemy.hp < 90, "melee connects against a target slightly beyond the old facing angle")
 	for suffix in ["", ".bak", ".tmp"]:
 		var path := ProjectSettings.globalize_path(game.save_path + suffix)
 		if FileAccess.file_exists(path):
