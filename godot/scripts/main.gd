@@ -5,8 +5,8 @@ var pack_gameplay: Node2D
 var farm: Node2D
 var village: Node2D
 var appearance_menu: Control
-var title_screen: CanvasLayer
-var settings_menu: Control
+var title_screen
+var settings_menu
 var settings_layer: CanvasLayer
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
@@ -744,7 +744,7 @@ func _on_gather_requested(target_position: Vector2 = Vector2.ZERO) -> void:
 		var node: Dictionary = world.resources[i]
 		if not node.alive:
 			continue
-		var resource_point: Vector2 = node.position + Vector2(0, 6)
+		var resource_point: Vector2 = node.position
 		var player_distance := player.position.distance_to(resource_point)
 		if player_distance > 112.0:
 			continue
