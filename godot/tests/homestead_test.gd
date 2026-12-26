@@ -152,13 +152,13 @@ func run() -> void:
 	for kind: String in ["tree", "rock", "berry", "herb", "crystal"]:
 		var node: Dictionary = {}
 		for candidate: Dictionary in game.world.resources:
-			if candidate.kind == kind and candidate.alive:
+			if candidate.kind == kind and candidate.alive and Rect2(680, 420, 1850, 2350).has_point(candidate.position):
 				node = candidate
 				break
 		check(not node.is_empty(), "campaign has gatherable " + kind)
 		if node.is_empty():
 			continue
-		game.player.position = node.position + Vector2(25, 0)
+		game.player.position = node.position + Vector2(55 if kind == "tree" else 25, 0)
 		game.player.stamina = 100.0
 		var old_amount: int = node.amount
 		var old_max: float = game.player.max_stamina
