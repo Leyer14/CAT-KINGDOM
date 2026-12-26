@@ -233,6 +233,16 @@ func run() -> void:
 		return
 	if not ensure(game.world.ruins.victory_claimed and game.boss_defeated, "normal keyboard play retrieves Heart of the Forest"):
 		return
+	if not ensure(game.player.royal_unlocked, "actual relic achievement unlocks royal appearance"):
+		return
+	await key(KEY_C)
+	if not ensure(game.appearance_menu.visible and game.appearance_menu.buttons.royal.disabled == false, "C opens earned royal selection"):
+		return
+	game.appearance_menu.buttons.royal.grab_focus()
+	await key(KEY_ENTER)
+	await key(KEY_ESCAPE)
+	if not ensure(game.player.appearance_id == "royal", "ordinary menu control equips royal reward"):
+		return
 	await capture("victory")
 	if not await use(4, Vector2i(2, 10)):
 		return

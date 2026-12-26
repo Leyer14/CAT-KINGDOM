@@ -8,7 +8,7 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 - Original 16×16 starting-world atlas: a 100×100 village and Wildwood map with hand-laid streets, homes, market, fields, river crossings, ledges, shrines and forest clearings.
 - Separate trunk/prop collision and overhead canopy layers. The legacy sample village/forest is no longer instantiated.
 - Two additional explorable sub-biomes inside the forest map: the Frost Grove with rare crystals and wraith patrols, and the Ember Marsh with medicinal herbs and tougher wildlife.
-- Eight-direction 64×64 cat walk animations and eight-direction attack animations from skristi's Gray Cat Asset Pack (CC BY 4.0).
+- Five original 64×64 rigged pixel-art hero outfits with four authored cardinal views and eight-way movement; royal form is earned by retrieving the ruins relic. Original merchant Mars has his own sprite, not a copy of the hero.
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
 - Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
 - Desktop keyboard and mouse controls, six-room dungeon minimap and pause/save/exit menu. Current target: Windows 10/11 x64 only. Legacy touch scripts are retained but are not part of current acceptance.
@@ -110,3 +110,28 @@ Ogg-петель, переходы/паузу/mute/load, все анимацио
 Это автоматизированные клавиатурные события в настоящем Godot-процессе,
 не ручная приёмка на физическом Windows-ПК. Linux/Xvfb, headless и
 успешная сборка не заменяют нативную Windows-проверку или финальную приёмку игры.
+
+### Homestead integration
+
+`feat/homestead` starts at verified Kingdom Trails `ade04fe`, then integrates
+Traveller `55ac7b7` and Village Farm `8061d24`.
+**C** opens the five-outfit wardrobe. Four looks are available immediately;
+royal requires the real Ancient Guardian defeat and collected Heart of the Forest
+(dungeon achievement, not a cosmetic save flag or legacy `boss_defeated`).
+Selection survives F5/F9 and process restart. Cosmetics never change stats.
+**H** near the southern village fields opens farming; **E** plants, waters and
+harvests there before normal resource interaction. Crops grow while adventuring
+and stop in menus; farming remains optional and does not gate the ruins.
+Fractional active growth is flushed before saves and discarded on successful load.
+
+`tests/homestead_test.gd` covers production wiring, mouse/C outfit selection,
+save/load and recreated-scene persistence, locked/invalid save choices, earned
+royal access, contextual tools, weapon suppression and fractional crop growth.
+`tests/farm_campaign_test.gd` uses the actual connected farm; a missing map fails
+instead of silently skipping. Windows build discovery includes `hero/hero_test.gd`
+as well as every `tests/*_test.gd`, and parses all GDScript modules.
+
+Game evidence uses real Linux GL viewports and mapped inputs. Explicit position,
+economy or accelerated-growth fixtures are labelled in their test source.
+Native Windows execution, DPI, GPU drivers and physical mouse play remain unverified;
+this tested development snapshot is not a completed campaign or release.

@@ -17,12 +17,16 @@ class WindowsExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             tests = Path(folder) / 'tests'
             tests.mkdir()
-            for name in ['smoke', 'world', 'ruins', 'input', 'av']:
+            for name in ['smoke', 'world', 'ruins', 'input', 'av', 'farm', 'farm_campaign']:
                 (tests / f'{name}_test.gd').touch()
             (tests / 'fixtures.gd').touch()
+            (Path(folder) / 'hero').mkdir()
+            (Path(folder) / 'hero/hero_test.gd').touch()
             with patch.object(export, 'PROJECT', Path(folder)):
                 self.assertEqual(export.gameplay_suites(),
-                                 ['av_test', 'input_test', 'ruins_test', 'smoke_test', 'world_test'])
+                                 ['hero/hero_test.gd', 'tests/av_test.gd', 'tests/farm_campaign_test.gd',
+                                  'tests/farm_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
+                                  'tests/smoke_test.gd', 'tests/world_test.gd'])
                 (tests / 'world_test.gd').unlink()
                 with self.assertRaisesRegex(ValueError, 'world_test'):
                     export.gameplay_suites()
@@ -95,7 +99,7 @@ class WindowsExportTests(unittest.TestCase):
                                       skip_tests=False)
             with patch.object(export, "PROJECT", project), \
                  patch.object(export, "preflight", return_value="fake"), \
-                 patch.object(export, "gameplay_suites", return_value=["smoke_test"]), \
+                 patch.object(export, "gameplay_suites", return_value=["tests/smoke_test.gd"]), \
                  patch.object(export, "inspect_exe", return_value={}), \
                  patch.object(export, "package"), \
                  patch.object(export, "run") as run:

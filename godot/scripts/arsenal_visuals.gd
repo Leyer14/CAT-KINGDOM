@@ -29,6 +29,10 @@ func _effect(row: int, point: Vector2, angle: float, frame: int, size: float = 1
 	draw_texture_rect_region(EFFECTS, Rect2(-size/2, -size/2, size, size), Rect2(clampi(frame, 0, 7) * 64, row * 64, 64, 64))
 	draw_set_transform(Vector2.ZERO)
 
+func held_weapon_visible() -> bool:
+	var player: KingdomPlayer = game.player
+	return player.health > 0 and not (player.visual_timer > 0.0 and player.visual_action in ["interact", "harvest", "chop", "mine", "hurt", "death"])
+
 func _draw() -> void:
 	if game == null or game.player == null or game.combat == null:
 		return
@@ -54,10 +58,11 @@ func _draw() -> void:
 		else:
 			turn = lerpf(-1.3, 1.6, progress)
 		var grip: Vector2 = player.position + Vector2(0, -8) + swing.direction * 16
-		_weapon(stats.id, grip, angle + turn, mini(7, int(progress*8)), 1.25 if stats.id == "axe" else 1.15)
+		if held_weapon_visible():
+			_weapon(stats.id, grip, angle + turn, mini(7, int(progress*8)), 1.25 if stats.id == "axe" else 1.15)
 		if stats.id == "sword" or progress > 0.34:
 			_effect(0 if stats.id == "sword" else 1, swing.position, angle, mini(7, int(progress*8)), float(stats.reach)*2.05)
-	if not has_swing:
+	if not has_swing and held_weapon_visible():
 		var rest_angle := aim
 		if id == "axe":
 			rest_angle += 0.75

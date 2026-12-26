@@ -187,8 +187,12 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
 
 
 def gameplay_suites() -> list[str]:
-    suites = sorted(path.stem for path in (PROJECT / 'tests').glob('*_test.gd'))
-    missing = {'smoke_test', 'world_test', 'ruins_test', 'input_test'}.difference(suites)
+    suites = sorted(path.relative_to(PROJECT).as_posix()
+                    for folder in ('tests', 'hero')
+                    for path in (PROJECT / folder).glob('*_test.gd'))
+    missing = {'tests/smoke_test.gd', 'tests/world_test.gd', 'tests/ruins_test.gd',
+               'tests/input_test.gd', 'tests/farm_test.gd',
+               'tests/farm_campaign_test.gd', 'hero/hero_test.gd'}.difference(suites)
     if missing:
         raise ValueError('Missing required suites: ' + ', '.join(sorted(missing)))
     return suites
@@ -216,11 +220,13 @@ def build(args: argparse.Namespace) -> None:
     if not args.skip_tests:
         with tempfile.TemporaryDirectory(prefix="cat-kingdom-test-") as folder:
             env = isolated_environment(Path(folder))
-            for script in sorted((PROJECT / "scripts").glob("*.gd")):
-                run([*base, "--check-only", "--script", "res://scripts/" + script.name],
+            for script in sorted(PROJECT.rglob("*.gd")):
+                if ".godot" in script.parts:
+                    continue
+                run([*base, "--check-only", "--script", "res://" + script.relative_to(PROJECT).as_posix()],
                     logs / ("parse-" + script.stem + ".log"), env)
             for suite in gameplay_suites():
-                run([*base, "--script", f"res://tests/{suite}.gd"], logs / f"{suite}.log", env)
+                run([*base, "--script", f"res://{suite}"], logs / (Path(suite).stem + ".log"), env)
             for exit_mode in ("menu", "window"):
                 run([*base, "--script", "res://tools/launch_check.gd", "--", exit_mode], logs / f"launch-{exit_mode}.log", env)
     exe = output / "CAT-KINGDOM.exe"

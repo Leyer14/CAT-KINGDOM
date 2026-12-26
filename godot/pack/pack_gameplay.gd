@@ -338,6 +338,10 @@ func _draw() -> void:
 		var drop: Dictionary = drops[token]
 		var item: Dictionary = Catalog.ITEMS[drop.entries[0].item] if not drop.entries.is_empty() else Catalog.ITEMS.charm
 		var icon := int(item.icon)
-		draw_texture_rect_region(ICONS, Rect2(point - Vector2(12, 20), Vector2(24, 24)), Rect2((icon % 10) * 24, (icon / 10) * 24, 24, 24))
+		var destination := Rect2(point - Vector2(12, 20), Vector2(24, 24))
+		if item.has("farm_icon"):
+			draw_texture_rect_region(preload("res://farm/assets/crops.png"), destination, Rect2(int(item.farm_icon[0]) * 16, int(item.farm_icon[1]) * 16, 16, 16))
+		else:
+			draw_texture_rect_region(ICONS, destination, Rect2((icon % 10) * 24, (icon / 10) * 24, 24, 24))
 		if game.player.position.distance_to(point) < 88.0:
 			draw_string(font, point + Vector2(-32, -25), "G · добыча", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffe1a2"))

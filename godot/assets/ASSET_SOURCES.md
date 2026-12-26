@@ -90,3 +90,14 @@ The sources and license claims below were checked against their author pages. Th
 `pack/assets/items.png`, `portrait.png` and `workshop_floor.png` are original CAT KINGDOM pixel art authored by `pack/tools/generate_pack_art.py`.
 
 The Cyrillic UI font `pack/assets/Tiny5-Regular.ttf` is Tiny5 by The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5), under SIL Open Font License 1.1. Full notice: `pack/assets/Tiny5-OFL.txt`; Windows ZIP distributions additionally include it at `LICENSES/pack/Tiny5-OFL.txt`.
+
+
+## Original Homestead characters and crops
+- Five hero outfits and props: original CAT KINGDOM generated source artwork and
+  nearest-neighbour cutout rig; provenance and limitations in `hero/README.md`.
+- Mars: original hand-authored indexed-pixel cat merchant in `hero/mars.png`,
+  burgundy cap, blue-grey fur, pale moustache, indigo vest and gold apron/belt.
+  Editable raster source is the pixel matrix in `hero/tools/mars_art.py`.
+  No player frames, third-party packs or other games are used for Mars.
+- Farm crops/soil/watering can: original pixel atlas, source and provenance in
+  `farm/README.md`. All are textured sprites, not runtime polygon stand-ins.

@@ -2,6 +2,8 @@ extends Node2D
 const PackState = preload("res://pack/pack_state.gd")
 var pack = PackState.new()
 var pack_gameplay: Node2D
+var farm: Node2D
+var appearance_menu: Control
 const WorldScript = preload("res://scripts/world.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const ControlsScript = preload("res://scripts/virtual_controls.gd")
@@ -117,6 +119,12 @@ func _ready() -> void:
 	pack_gameplay = preload("res://pack/pack_gameplay.gd").new()
 	pack_gameplay.game = self
 	add_child(pack_gameplay)
+	farm = preload("res://farm/farm_gameplay.gd").new()
+	farm.game = self
+	add_child(farm)
+	appearance_menu = preload("res://hero/appearance_menu.gd").new()
+	appearance_menu.game = self
+	get_node("HUD").add_child(appearance_menu)
 	_load_game()
 	_update_music()
 	_update_hud()
@@ -193,7 +201,7 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · I рюкзак · G добыча · R ягода · 1–4 оружие · U улучшить · Esc пауза"
+	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · I рюкзак · C облик · H ферма · G добыча · R ягода · 1–4 оружие · U улучшить · Esc пауза"
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
@@ -305,10 +313,18 @@ func _update_footsteps(delta: float) -> void:
 func _create_trader() -> void:
 	trader = AnimatedSprite2D.new()
 	trader.name = "TraderMars"
-	trader.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
+	trader.sprite_frames = SpriteFrames.new()
+	trader.sprite_frames.add_animation("idle")
+	trader.sprite_frames.set_animation_speed("idle", 2.0)
+	for i in range(4):
+		var frame := AtlasTexture.new()
+		frame.atlas = preload("res://hero/mars.png")
+		frame.region = Rect2(i * 48, 0, 48, 64)
+		trader.sprite_frames.add_frame("idle", frame)
+	trader.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	trader.offset = Vector2(0, -15)
 	trader.position = Vector2(920, 900)
-	trader.scale = Vector2(0.82, 0.82)
-	trader.modulate = Color("#e8bf83")
+	trader.scale = Vector2.ONE
 	trader.z_index = 1
 	if trader.sprite_frames != null:
 		trader.play("idle")
@@ -453,6 +469,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().paused and event.physical_keycode != KEY_ESCAPE:
 		return
 	match event.physical_keycode:
+		KEY_C:
+			appearance_menu.open()
 		KEY_G:
 			pack_gameplay.interact()
 		KEY_I:
@@ -562,7 +580,15 @@ func _sync_progression(grant_growth: bool = false) -> void:
 	player.health = clampi(player.health, 0, player.max_health)
 	player.stamina = clampf(player.stamina, 0.0, player.max_stamina)
 func _on_gather_requested() -> void:
+	if is_instance_valid(farm) and farm.interact():
+		player.play_interaction("harvest")
+		return
 	if player.in_dungeon:
+		var target := world.ruins.nearest(player.position)
+		if not target.is_empty():
+			var kind := str(target.id)
+			player.facing = (world.ruins.point(world.ruins.current_room, target.cell) - player.position).normalized()
+			player.play_interaction("mine" if kind in ["ore", "root_crystal"] else ("harvest" if kind == "root_herb" else "interact"))
 		world.ruins.interact(self)
 		return
 	if player.position.distance_to(world.FOREST_PORTAL) < 110.0:
@@ -572,6 +598,8 @@ func _on_gather_requested() -> void:
 		return
 	for structure in world.structures:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
+			player.facing = (structure.position - player.position).normalized()
+			player.play_interaction("campfire")
 			player.heal(30)
 			player.stamina = player.max_stamina
 			player.stamina_changed.emit(player.stamina)
@@ -579,6 +607,8 @@ func _on_gather_requested() -> void:
 			_save_game()
 			return
 	if trader != null and player.position.distance_to(trader.position) < 76.0:
+		player.facing = (trader.position - player.position).normalized()
+		player.play_interaction("talk")
 		if story_stage == 0:
 			story_stage = 1
 			_show_toast("Марс: лесу грозит беда. Собери 10 дерева и 5 камня!")
@@ -625,6 +655,8 @@ func _on_gather_requested() -> void:
 		_show_toast("Подойди ближе к дереву, камню или кусту")
 		return
 	var node: Dictionary = world.resources[target_index]
+	player.facing = (node.position - player.position).normalized()
+	player.play_interaction(str(node.kind))
 	var item_id: String = {"tree": "wood", "rock": "stone", "berry": "berry", "herb": "herb", "crystal": "crystal"}.get(node.kind, "")
 	if not pack.quote("pickup", {"item": item_id}).ok:
 		_show_toast("Рюкзак полон · освободи место [I]")
@@ -850,7 +882,16 @@ func _update_ruins_hud() -> void:
 func _show_toast(message: String) -> void:
 	toast_label.text = message
 	toast_time = 4.5 if player.in_dungeon else 2.5
+## Access is derived from the actual dungeon achievement, never a cosmetic flag,
+## story-stage shortcut, legacy boss flag or merely visiting the guardian room.
+func _sync_royal_access() -> void:
+	if not is_instance_valid(player):
+		return
+	var ruins := world.ruins
+	player.set_royal_unlocked(ruins.victory_claimed and "relic" in ruins.opened and "ancient_guardian" in ruins.defeated)
+
 func _update_hud(_value = null) -> void:
+	_sync_royal_access()
 	_update_ruins_hud()
 	if not is_instance_valid(player) or not is_instance_valid(hp_label):
 		return
@@ -863,11 +904,15 @@ func _update_hud(_value = null) -> void:
 	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
 	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
 func _save_game() -> bool:
+	# Flush before pack snapshot: keep even a fraction of an active second.
+	if is_instance_valid(farm):
+		farm.flush_growth()
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
 	cfg.set_value("player", "stamina", player.stamina)
 	cfg.set_value("player", "in_dungeon", player.in_dungeon)
+	cfg.set_value("player", "appearance", player.appearance_id)
 	cfg.set_value("inventory", "wood", wood)
 	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
 	cfg.set_value("inventory", "stone", stone)
@@ -952,6 +997,12 @@ func _load_game() -> void:
 	game_day = int(cfg.get_value("progress", "game_day", 1))
 	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
 	world.ruins.restore(cfg.get_value("dungeon", "state", {}))
+	_sync_royal_access()
+	if not player.set_appearance(str(cfg.get_value("player", "appearance", "traveller"))):
+		player.set_appearance("traveller")
+	player.reset_visual_state()
+	if is_instance_valid(farm):
+		farm.reset_pending_time()
 	for key in ["structures", "resources", "enemies"]:
 		if not cfg.has_section_key("world", key):
 			continue

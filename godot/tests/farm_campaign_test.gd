@@ -34,6 +34,7 @@ func click(button: Button) -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = point
 	Input.parse_input_event(motion)
+	await process_frame
 	for pressed in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
@@ -51,6 +52,8 @@ func capture(file: String) -> void:
 	root.get_texture().get_image().save_png(proof.path_join(file + ".png"))
 
 func _initialize() -> void:
+	# Headless defaults to a 64x64 square; use the actual supported desktop aspect.
+	root.size = Vector2i(1280, 720)
 	if not OS.get_cmdline_user_args().is_empty():
 		proof = OS.get_cmdline_user_args()[0]
 		DirAccess.make_dir_recursive_absolute(proof)
@@ -71,10 +74,10 @@ func run() -> void:
 	await process_frame
 	var details := game.world.get_node_or_null("Wildwood/Details") as TileMapLayer
 	if details == null:
-		print("FARM CAMPAIGN SKIP: authored Wildwood 31a6bb0 is required for spatial proof")
+		check(false, "authored Wildwood is required")
 		game.queue_free()
 		await create_timer(0.3).timeout
-		quit(0)
+		quit(1)
 		return
 	check(details != null, "proof uses actual authored Wildwood village, not legacy world")
 	await capture("before-authored-field")
@@ -88,14 +91,8 @@ func run() -> void:
 	game.player.camera.zoom = default_zoom
 	game.player.camera.offset = Vector2.ZERO
 	game.player.camera.reset_smoothing()
-	farm = Farm.new()
-	farm.game = game
-	game.add_child(farm)
-	game.player.gather_requested.disconnect(game._on_gather_requested)
-	game.player.gather_requested.connect(func(): 
-		if not farm.interact():
-			game._on_gather_requested()
-	)
+	farm = game.farm
+	check(is_instance_valid(farm) and farm.name == "VillageFarm", "normal campaign owns exactly one connected farm")
 	await process_frame
 	await capture("after-authored-field")
 	var clears := true
@@ -111,8 +108,14 @@ func run() -> void:
 	await key(KEY_H)
 	check(farm.panel.visible and paused, "H near fields opens farm ledger and pauses combat")
 	# Buttons are real Controls: use mouse at their final screen positions.
-	await click(farm.panel._kit)
-	check(game.pack.snapshot().farm.kit_claimed and game.pack.count("seed_carrot") == 3, "mouse claims a single starter kit into the campaign pack")
+	# The headless display is a fixed 64x64 dummy window. Exercise the same
+	# focused button with Enter there; rendered GL proof exercises actual mouse.
+	if DisplayServer.get_name() == "headless":
+		farm.panel._kit.grab_focus()
+		await key(KEY_ENTER)
+	else:
+		await click(farm.panel._kit)
+	check(game.pack.snapshot().farm.kit_claimed and game.pack.count("seed_carrot") == 3, "mapped UI input claims a single starter kit into the campaign pack")
 	await capture("after-farm-ledger")
 	await key(KEY_ESCAPE)
 	check(not farm.panel.visible and not paused and not game.pause_panel.visible, "Escape returns to the field without a second pause menu")

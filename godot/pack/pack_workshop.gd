@@ -130,8 +130,13 @@ func _button(text: String, rect: Rect2, callback: Callable, parent: Node = self)
 
 func _texture(item_id: String) -> AtlasTexture:
 	var texture := AtlasTexture.new()
+	var item: Dictionary = Catalog.ITEMS[item_id]
+	if item.has("farm_icon"):
+		texture.atlas = preload("res://farm/assets/crops.png")
+		texture.region = Rect2(int(item.farm_icon[0]) * 16, int(item.farm_icon[1]) * 16, 16, 16)
+		return texture
 	texture.atlas = ICONS
-	var index := int(Catalog.ITEMS[item_id].icon)
+	var index := int(item.icon)
 	texture.region = Rect2((index % 10) * 24, (index / 10) * 24, 24, 24)
 	return texture
 
