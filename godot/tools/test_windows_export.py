@@ -21,12 +21,17 @@ class WindowsExportTests(unittest.TestCase):
                 (tests / f'{name}_test.gd').touch()
             (tests / 'fixtures.gd').touch()
             (Path(folder) / 'hero').mkdir()
-            (Path(folder) / 'hero/hero_test.gd').touch()\n            (Path(folder) / 'villagers').mkdir()\n            for name in ['ledger', 'package', 'village']:\n                (Path(folder) / f'villagers/{name}_test.gd').touch()
+            (Path(folder) / 'hero/hero_test.gd').touch()
+            (Path(folder) / 'villagers').mkdir()
+            for name in ['ledger', 'package', 'village']:
+                (Path(folder) / f'villagers/{name}_test.gd').touch()
             with patch.object(export, 'PROJECT', Path(folder)):
                 self.assertEqual(export.gameplay_suites(),
                                  ['hero/hero_test.gd', 'tests/av_test.gd', 'tests/farm_campaign_test.gd',
                                   'tests/farm_test.gd', 'tests/homestead_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
-                                  'tests/smoke_test.gd', 'tests/world_test.gd',\n                                  'villagers/ledger_test.gd', 'villagers/package_test.gd',\n                                  'villagers/village_test.gd'])
+                                  'tests/smoke_test.gd', 'tests/world_test.gd',
+                                  'villagers/ledger_test.gd', 'villagers/package_test.gd',
+                                  'villagers/village_test.gd'])
                 (tests / 'world_test.gd').unlink()
                 with self.assertRaisesRegex(ValueError, 'world_test'):
                     export.gameplay_suites()
