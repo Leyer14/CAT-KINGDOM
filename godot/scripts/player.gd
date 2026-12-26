@@ -3,7 +3,7 @@ class_name KingdomPlayer
 signal health_changed(value: int)
 signal stamina_changed(value: float)
 signal attacked
-signal gather_requested
+signal gather_requested(target_position: Vector2)
 signal appearance_changed(id: String)
 const HeroArt = preload("res://hero/hero_visuals.gd")
 const SPEED := 190.0
@@ -258,13 +258,11 @@ func do_attack() -> void:
 	attacked.emit()
 	queue_redraw()
 
-func gather() -> void:
-	if health <= 0 or visual_action == "death" or stamina < 8.0:
+func gather(target_position: Vector2 = Vector2.ZERO) -> void:
+	if health <= 0 or visual_action == "death":
 		return
-	stamina -= 8.0
-	play_interaction()
-	stamina_changed.emit(stamina)
-	gather_requested.emit()
+	# Target and backpack are validated before the game charges stamina.
+	gather_requested.emit(target_position)
 
 func take_damage(amount: int) -> void:
 	health = maxi(0, health - maxi(1, amount - armor))
