@@ -84,3 +84,9 @@ The sources and license claims below were checked against their author pages. Th
 ## Starting village and Wildwood — original CAT KINGDOM art
 
 `assets/biomes/wildwood.png` and `wildwood.json` are original pixel art and level design: terrain, buildings, trees, props and animation frames are drawn by the deterministic painters in `tools/wildwood_art.py` and laid out by `tools/generate_wildwood.py`. No third-party images, sampled game assets, fonts or generated image service are used.
+
+## Inventory and workshop interface
+
+`pack/assets/items.png`, `portrait.png` and `workshop_floor.png` are original CAT KINGDOM pixel art authored by `pack/tools/generate_pack_art.py`.
+
+The Cyrillic UI font `pack/assets/Tiny5-Regular.ttf` is Tiny5 by The Tiny5 Project Authors (https://github.com/Gissio/font_tiny5), under SIL Open Font License 1.1. Full notice: `pack/assets/Tiny5-OFL.txt`; Windows ZIP distributions additionally include it at `LICENSES/pack/Tiny5-OFL.txt`.

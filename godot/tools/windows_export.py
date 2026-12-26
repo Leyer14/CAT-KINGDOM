@@ -140,15 +140,17 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
     executable = output / "CAT-KINGDOM.exe"
     licenses = output / "LICENSES"
     licenses.mkdir()
-    for source in sorted((PROJECT / "assets").rglob("*")):
-        relative = source.relative_to(PROJECT / "assets")
-        if any(relative.is_relative_to(Path("audio/music") / directory)
-               for directory in ("masters", "source")):
-            continue
-        if source.is_file() and (source.suffix.lower() == ".txt" or source.name == "ASSET_SOURCES.md"):
-            target = licenses / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+    for asset_root, prefix in ((PROJECT / "assets", Path()),
+                               (PROJECT / "pack/assets", Path("pack"))):
+        for source in sorted(asset_root.rglob("*")):
+            relative = source.relative_to(asset_root)
+            if any(relative.is_relative_to(Path("audio/music") / directory)
+                   for directory in ("masters", "source")):
+                continue
+            if source.is_file() and (source.suffix.lower() == ".txt" or source.name == "ASSET_SOURCES.md"):
+                target = licenses / prefix / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
     (output / "README-WINDOWS.txt").write_text(
         "CAT KINGDOM — development snapshot, not a finished release.\n"
         "Target: Windows 10/11 x64; OpenGL 3.3 compatible graphics driver.\n"

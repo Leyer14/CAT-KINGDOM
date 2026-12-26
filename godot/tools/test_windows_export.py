@@ -136,6 +136,9 @@ class WindowsExportTests(unittest.TestCase):
                 names = bundle.namelist()
                 self.assertIn("CAT-KINGDOM.exe", names)
                 self.assertTrue(any(name.startswith("LICENSES/") for name in names))
+                self.assertEqual(bundle.read("LICENSES/pack/Tiny5-OFL.txt"),
+                                 (export.PROJECT / "pack/assets/Tiny5-OFL.txt").read_bytes())
+                self.assertIn("LICENSES/pack/Tiny5-OFL.txt", json.loads(bundle.read("build-info.json"))["files"])
                 self.assertFalse(any(name.startswith("logs/") for name in names))
                 manifest = json.loads(bundle.read("build-info.json"))
                 self.assertFalse(manifest["linux_or_host_gameplay_suites_passed"])
