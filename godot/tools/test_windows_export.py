@@ -30,7 +30,7 @@ class WindowsExportTests(unittest.TestCase):
                                  ['hero/hero_test.gd', 'tests/av_test.gd', 'tests/farm_campaign_test.gd',
                                   'tests/farm_test.gd', 'tests/homestead_test.gd', 'tests/input_test.gd', 'tests/ruins_test.gd',
                                   'tests/smoke_test.gd', 'tests/world_test.gd',
-                                  'villagers/ledger_test.gd', 'villagers/package_test.gd',
+                                  'villagers/ledger_test.gd',
                                   'villagers/village_test.gd'])
                 (tests / 'world_test.gd').unlink()
                 with self.assertRaisesRegex(ValueError, 'world_test'):
