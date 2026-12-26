@@ -306,6 +306,9 @@ func refresh_context() -> void:
 	elif game.story_stage >= 3:
 		story = "Лес спасён. Исследуй королевство"
 	objective.text = dungeon.objective() if in_ruins else story
+	# A panel may have grown while fallback font metrics were warming up.
+	# Refit it to the actual one/two-line objective rather than retaining that height.
+	objective_card.reset_size()
 	var ready: bool = (not game.hunt_claimed and game.kills >= 5) or (not game.gather_claimed and game.wood_gathered_total >= 10) or (not game.rare_quest_claimed and game.crystals_gathered_total >= 3 and game.herbs_gathered_total >= 5)
 	journal_button.text = "Награда!  J" if ready else "Задания  J"
 	reward_button.disabled = not ready
