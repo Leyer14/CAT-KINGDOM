@@ -15,6 +15,8 @@ func check(ok: bool, text: String) -> void:
 		print("INPUT OK: " + text)
 
 func click(button: MouseButton, p: Vector2) -> void:
+	# Canvas positions are logical; injected events use physical window coordinates.
+	p = root.get_screen_transform() * p
 	var motion := InputEventMouseMotion.new()
 	motion.position = p
 	motion.global_position = p

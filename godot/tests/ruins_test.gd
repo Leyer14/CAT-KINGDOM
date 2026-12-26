@@ -142,12 +142,12 @@ func _run() -> void:
 	game.player.position = boss.position + Vector2(60, 0)
 	ruins.tick(game, 0.01)
 	ruins.tick(game, 1.2)
-	check(game.player.health == 77, "remaining inside slam radius deals declared damage")
+	check(game.player.health == 100 - maxi(1, 23 - game.player.armor), "remaining inside slam radius deals declared damage")
 	boss.cooldown = 0.0
 	ruins.tick(game, 0.01)
 	game.player.invulnerable_timer = 1.0
 	ruins.tick(game, 1.2)
-	check(game.player.health == 77, "dodge invulnerability protects against guardian attack")
+	check(game.player.health == 100 - maxi(1, 23 - game.player.armor), "dodge invulnerability protects against guardian attack")
 	game.player.invulnerable_timer = 0
 	defeat(boss)
 	check("ancient_guardian" in ruins.defeated and not game.boss_defeated, "guardian death is persistent; story waits for relic retrieval")
@@ -163,11 +163,11 @@ func _run() -> void:
 	ruins.hazard_cooldown = 0
 	game.player.health = 100
 	ruins.tick(game, 0)
-	check(game.player.health == 86, "active spike tile damages the player")
+	check(game.player.health == 100 - maxi(1, 14 - game.player.armor), "active spike tile damages the player")
 	ruins.hazard_cooldown = 0
 	game.player.invulnerable_timer = 1
 	ruins.tick(game, 0)
-	check(game.player.health == 86, "dodge also protects against spikes")
+	check(game.player.health == 100 - maxi(1, 14 - game.player.armor), "dodge also protects against spikes")
 	game.player.invulnerable_timer = 0
 	game._damage_player(1000, "test death")
 	check(game.player.in_dungeon and ruins.current_room == 0 and game.player.health == 60, "dungeon death respawns safely at vestibule checkpoint")

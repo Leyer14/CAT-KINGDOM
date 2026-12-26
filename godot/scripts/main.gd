@@ -30,8 +30,25 @@ var stone_gathered_total := 0
 var berries := 0
 var coins := 0
 var kills := 0
-var xp := 0
-var weapon_level := 1
+var arsenal := preload("res://scripts/arsenal.gd").new()
+var combat: KingdomCombat
+var _restoring_progression := false
+var xp: int = 0:
+	set(value):
+		var old_level := arsenal.level()
+		xp = maxi(0, value)
+		arsenal.total_xp = xp
+		if is_instance_valid(player):
+			_sync_progression(not _restoring_progression)
+			if not _restoring_progression and arsenal.level() > old_level and is_instance_valid(toast_label):
+				_show_toast("Новый уровень %d! Здоровье, сила и защита выросли" % arsenal.level())
+var weapon_level: int = 1:
+	get:
+		return int(arsenal.ranks[arsenal.active_id])
+	set(value):
+		arsenal.ranks[arsenal.active_id] = clampi(value, 1, arsenal.MAX_RANK)
+		if is_instance_valid(player):
+			_sync_progression(false)
 var hunt_claimed := false
 var gather_claimed := false
 var crystals_gathered_total := 0
@@ -64,6 +81,15 @@ func _ready() -> void:
 	player.attacked.connect(_on_attack)
 	player.gather_requested.connect(_on_gather_requested)
 	add_child(player)
+	combat = preload("res://scripts/combat.gd").new()
+	combat.name = "Combat"
+	combat.game = self
+	add_child(combat)
+	var arsenal_visuals := preload("res://scripts/arsenal_visuals.gd").new()
+	arsenal_visuals.name = "ArsenalVisuals"
+	arsenal_visuals.game = self
+	add_child(arsenal_visuals)
+	_sync_progression(false)
 	_create_trader()
 	_setup_audio()
 	_build_hud()
@@ -136,7 +162,8 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	stack.add_child(pause_button)
 	var help := Label.new()
-	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · R ягода · Esc пауза"
+	help.text = "WASD · F / ЛКМ удар · E / ПКМ сбор · Space рывок · R ягода · 1–4 оружие · U улучшить · Esc пауза"
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 9)
 	help.add_theme_color_override("font_color", Color("#cbd9c5"))
 	stack.add_child(help)
@@ -151,6 +178,10 @@ func _build_hud() -> void:
 	layer.add_child(mini_map)
 	_build_pause_menu(layer)
 	_build_ruins_hud(layer)
+	var arsenal_status := preload("res://scripts/arsenal_status.gd").new()
+	arsenal_status.name = "ArsenalStatus"
+	arsenal_status.game = self
+	layer.add_child(arsenal_status)
 func _build_ruins_hud(layer: CanvasLayer) -> void:
 	ruins_panel = PanelContainer.new()
 	ruins_panel.position = Vector2(14, 14)
@@ -362,7 +393,9 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			var aim := player.get_local_mouse_position()
+			# Aim from this click's viewport position, not a later OS pointer sample.
+			# This is stable with stretched windows, event injection and rapid input.
+			var aim: Vector2 = player.get_global_transform_with_canvas().affine_inverse() * event.position
 			if aim.length() > 0.5:
 				player.facing = aim.normalized()
 			player.do_attack()
@@ -371,7 +404,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if get_tree().paused and event.physical_keycode != KEY_ESCAPE:
+		return
 	match event.physical_keycode:
+		KEY_1:
+			equip_weapon("sword")
+		KEY_2:
+			equip_weapon("axe")
+		KEY_3:
+			equip_weapon("bow")
+		KEY_4:
+			equip_weapon("staff")
 		KEY_F5:
 			_save_game()
 			_show_toast("Игра сохранена · F9 загрузить")
@@ -412,42 +455,36 @@ func _update_clock() -> void:
 	world.modulate = Color.WHITE if player.in_dungeon else tint
 func _on_attack() -> void:
 	_play_sfx("knifeSlice.ogg")
-	var target_index := -1
-	var best_distance := 76.0
-	for i in range(world.enemies.size()):
-		var enemy: Dictionary = world.enemies[i]
-		if not enemy.alive:
-			continue
-		var offset: Vector2 = enemy.position - player.position
-		var distance := offset.length()
-		if distance < best_distance and world.clear_terrain_between(player.position, enemy.position) and (distance == 0.0 or player.facing.dot(offset.normalized()) > 0.05):
-			target_index = i
-			best_distance = distance
-	if target_index >= 0:
-		var enemy: Dictionary = world.enemies[target_index]
-		enemy.hp -= 28 + (weapon_level - 1) * 8
-		_play_sfx("impactPunch_medium_000.ogg", true)
-		if enemy.hp <= 0:
-			enemy.alive = false
-			enemy.respawn = 24.0
-			kills += 1
-			var xp_reward := 100 if enemy.kind == "boss" else 18
-			var coin_reward := 25 if enemy.kind == "boss" else (4 if enemy.kind == "slime" else 7)
-			if enemy.kind == "boss" and not enemy.get("ruins", false):
-				boss_defeated = true
-			if enemy.get("ruins", false):
-				world.ruins.enemy_defeated(enemy)
-			xp += xp_reward
-			coins += coin_reward
-			_show_toast("Страж повержен! Забери Сердце леса с пьедестала" if enemy.get("ruins", false) and enemy.kind == "boss" else ("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты"))
-		else:
-			_show_toast("Попадание!")
-		world.creatures.hurt(enemy)
-		world.queue_redraw()
-		_save_game()
-	else:
-		_show_toast("Удар в воздух")
+	combat.attack(arsenal.stats())
 	_update_hud()
+
+func equip_weapon(id: String) -> bool:
+	if get_tree().paused or not arsenal.definitions.has(id):
+		return false
+	arsenal.active_id = id
+	_sync_progression(false)
+	_show_toast("%s · ранг %d" % [arsenal.stats().name, weapon_level])
+	_update_hud()
+	_save_game()
+	return true
+
+func award_xp(amount: int) -> void:
+	xp += maxi(0, amount)
+
+func _sync_progression(grant_growth: bool = false) -> void:
+	var stats: Dictionary = arsenal.hero_stats()
+	var extra_health := maxi(0, int(stats.max_health) - player.max_health)
+	var extra_stamina := maxf(0.0, float(stats.max_stamina) - player.max_stamina)
+	player.max_health = int(stats.max_health)
+	player.max_stamina = float(stats.max_stamina)
+	player.armor = int(stats.armor) + player.equipment_armor_bonus
+	player.critical_chance = float(arsenal.stats().crit)
+	player.attack_profile = arsenal.stats()
+	if grant_growth:
+		player.health += extra_health
+		player.stamina += extra_stamina
+	player.health = clampi(player.health, 0, player.max_health)
+	player.stamina = clampf(player.stamina, 0.0, player.max_stamina)
 func _on_gather_requested() -> void:
 	if player.in_dungeon:
 		world.ruins.interact(self)
@@ -460,7 +497,7 @@ func _on_gather_requested() -> void:
 	for structure in world.structures:
 		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
 			player.heal(30)
-			player.stamina = player.MAX_STAMINA
+			player.stamina = player.max_stamina
 			player.stamina_changed.emit(player.stamina)
 			_show_toast("У костра ты восстановил силы")
 			_save_game()
@@ -550,7 +587,7 @@ func eat_berry() -> void:
 	if berries <= 0:
 		_show_toast("У тебя нет ягод")
 		return
-	if player.health >= player.MAX_HEALTH:
+	if player.health >= player.max_health:
 		_show_toast("Здоровье уже полное")
 		return
 	berries -= 1
@@ -572,17 +609,21 @@ func build_campfire() -> void:
 	_update_hud()
 	_save_game()
 func upgrade_weapon() -> void:
-	if weapon_level >= 3:
-		_show_toast("Меч уже улучшен до максимума")
+	if get_tree().paused:
 		return
-	if wood < 8 or stone < 6:
-		_show_toast("Улучшение требует 8 дерева и 6 камня")
+	var cost: Dictionary = arsenal.upgrade_cost()
+	if cost.is_empty():
+		_show_toast("Оружие уже максимального ранга")
 		return
-	wood -= 8
-	stone -= 6
-	_play_sfx("metalClick.ogg")
+	if wood < cost.wood or stone < cost.stone or coins < cost.coins:
+		_show_toast("Нужно: %d дерева, %d камня, %d монет [U]" % [cost.wood, cost.stone, cost.coins])
+		return
+	wood -= int(cost.wood)
+	stone -= int(cost.stone)
+	coins -= int(cost.coins)
 	weapon_level += 1
-	_show_toast("Меч улучшен до уровня %d" % weapon_level)
+	_play_sfx("metalClick.ogg")
+	_show_toast("%s улучшен: ранг %d" % [arsenal.stats().name, weapon_level])
 	_update_hud()
 	_save_game()
 func _claim_quests() -> void:
@@ -629,6 +670,7 @@ func _update_enemies(delta: float) -> void:
 		if dungeon_enemy and enemy.kind == "boss":
 			continue
 		enemy.av_cooldown = maxf(0.0, float(enemy.av_cooldown)-delta)
+		enemy.arsenal_slow_time = maxf(0.0, float(enemy.get("arsenal_slow_time", 0.0)) - delta)
 		var offset: Vector2 = player.position-enemy.position
 		var distance := offset.length()
 		if enemy.av_anim == "attack":
@@ -651,7 +693,7 @@ func _update_enemies(delta: float) -> void:
 			enemy.av_aim = offset.normalized() if distance > 0.0 else Vector2.RIGHT
 		elif distance < 240.0 and distance > 44.0:
 			world.creatures.pose(enemy, "move")
-			world.move_enemy(enemy, offset.normalized() * 38.0 * delta)
+			world.move_enemy(enemy, offset.normalized() * 38.0 * delta * (1.0 - float(enemy.get("arsenal_slow", 0.0)) if enemy.arsenal_slow_time > 0.0 else 1.0))
 		else:
 			world.creatures.pose(enemy, "idle")
 
@@ -684,6 +726,7 @@ func _damage_player(amount: int, message: String) -> void:
 	player.take_damage(amount)
 	_show_toast(message)
 	if player.health <= 0:
+		combat.reset()
 		player.health = 60
 		player.invulnerable_timer = 2.0
 		player.dodge_timer = 0.0
@@ -717,7 +760,7 @@ func _update_ruins_hud() -> void:
 	if player.in_dungeon:
 		var dungeon := world.ruins
 		ruins_title.text = "ДРЕВНИЕ РУИНЫ  /  " + dungeon.TITLES[dungeon.current_room].to_upper()
-		ruins_status.text = "Здоровье %d/100   ·   Силы %d   ·   Ягоды %d [R]   ·   Монеты %d   ·   Ключи %d" % [player.health, int(player.stamina), berries, coins, dungeon.keys.size()]
+		ruins_status.text = "Здоровье %d/%d   ·   Силы %d   ·   Ягоды %d [R]   ·   Монеты %d   ·   Ключи %d" % [player.health, player.max_health, int(player.stamina), berries, coins, dungeon.keys.size()]
 		ruins_objective.text = dungeon.objective()
 		interaction_hint.text = dungeon.hint
 func _show_toast(message: String) -> void:
@@ -727,9 +770,9 @@ func _update_hud(_value = null) -> void:
 	_update_ruins_hud()
 	if not is_instance_valid(player) or not is_instance_valid(hp_label):
 		return
-	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
-	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
-	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · Монеты %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
+	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.max_health]
+	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.max_stamina)]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · Монеты %d" % [wood, stone, berries, coins]
 	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
 	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
 	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
@@ -739,6 +782,7 @@ func _save_game() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("player", "position", player.position)
 	cfg.set_value("player", "health", player.health)
+	cfg.set_value("player", "stamina", player.stamina)
 	cfg.set_value("player", "in_dungeon", player.in_dungeon)
 	cfg.set_value("inventory", "wood", wood)
 	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
@@ -748,7 +792,8 @@ func _save_game() -> void:
 	cfg.set_value("progress", "coins", coins)
 	cfg.set_value("progress", "kills", kills)
 	cfg.set_value("progress", "xp", xp)
-	cfg.set_value("progress", "weapon_level", weapon_level)
+	cfg.set_value("progress", "weapon_level", int(arsenal.ranks.sword))
+	cfg.set_value("arsenal", "state", arsenal.save_state())
 	cfg.set_value("progress", "hunt_claimed", hunt_claimed)
 	cfg.set_value("progress", "gather_claimed", gather_claimed)
 	cfg.set_value("progress", "crystals_gathered_total", crystals_gathered_total)
@@ -778,8 +823,19 @@ func _load_game() -> void:
 	berries = int(cfg.get_value("inventory", "berries", 0))
 	coins = int(cfg.get_value("progress", "coins", 0))
 	kills = int(cfg.get_value("progress", "kills", 0))
+	_restoring_progression = true
+	arsenal.restore(cfg.get_value("arsenal", "state", {}), int(cfg.get_value("progress", "weapon_level", 1)))
 	xp = int(cfg.get_value("progress", "xp", 0))
-	weapon_level = int(cfg.get_value("progress", "weapon_level", 1))
+	_sync_progression(false)
+	player.health = clampi(int(cfg.get_value("player", "health", player.max_health)), 1, player.max_health)
+	player.stamina = clampf(float(cfg.get_value("player", "stamina", player.max_stamina)), 0.0, player.max_stamina)
+	_restoring_progression = false
+	combat.reset()
+	player.attack_timer = 0.0
+	player.pose_timer = 0.0
+	player.dodge_timer = 0.0
+	player.dodge_cooldown = 0.0
+	player.invulnerable_timer = 0.0
 	hunt_claimed = bool(cfg.get_value("progress", "hunt_claimed", false))
 	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
 	crystals_gathered_total = int(cfg.get_value("progress", "crystals_gathered_total", 0))
@@ -812,6 +868,8 @@ func _load_game() -> void:
 	# Saved inventory/progression survives; transient poses cannot land stale hits.
 	for enemy in world.enemies:
 		world.creatures.reset(enemy)
+		enemy.erase("arsenal_slow_time")
+		enemy.erase("arsenal_slow")
 		enemy.erase("mode")
 		enemy.erase("windup")
 		enemy.erase("cooldown")

@@ -7,6 +7,13 @@ signal gather_requested
 const SPEED := 190.0
 const MAX_HEALTH := 100
 const MAX_STAMINA := 100.0
+var max_health := MAX_HEALTH
+var max_stamina := MAX_STAMINA
+var equipment_armor_bonus := 0
+var armor := 0
+var critical_chance := 0.05
+var attack_profile: Dictionary = {}
+var pose_timer := 0.0
 var health := MAX_HEALTH
 var stamina := MAX_STAMINA
 var facing := Vector2.DOWN
@@ -99,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		var touch: Vector2 = controls.get_move_vector()
 		if touch.length() > 0.12:
 			direction = touch
-	if direction.length() > 0.12:
+	if direction.length() > 0.12 and pose_timer <= 0.0:
 		facing = direction.normalized()
 		walk_phase += delta * (18.0 if dodge_timer > 0.0 else 11.0)
 	if dodge_timer > 0.0:
@@ -116,7 +123,8 @@ func _physics_process(delta: float) -> void:
 		position.x = clampf(position.x, 20, 3180)
 		position.y = clampf(position.y, 20, 3180)
 	attack_timer = maxf(0.0, attack_timer - delta)
-	stamina = minf(MAX_STAMINA, stamina + delta * 7.0)
+	pose_timer = maxf(0.0, pose_timer - delta)
+	stamina = minf(max_stamina, stamina + delta * 7.0)
 	_update_cat_animation(direction)
 	queue_redraw()
 func sync_camera_bounds() -> void:
@@ -128,15 +136,17 @@ func _update_cat_animation(direction: Vector2) -> void:
 	if hero_sprite == null:
 		return
 	var index := _direction_index(facing)
-	if attack_timer > 0.0:
+	if pose_timer > 0.0:
 		var attack_name := "attack_%d" % index
 		if hero_sprite.sprite_frames.has_animation(attack_name) and not String(hero_sprite.animation).begins_with("attack_"):
 			hero_sprite.play(attack_name)
 	elif direction.length() > 0.12:
+		hero_sprite.speed_scale = 1.0
 		var walk_name := "walk_%d" % index
 		if hero_sprite.sprite_frames.has_animation(walk_name) and hero_sprite.animation != walk_name:
 			hero_sprite.play(walk_name)
 	else:
+		hero_sprite.speed_scale = 1.0
 		if hero_sprite.animation != "idle":
 			hero_sprite.play("idle")
 func do_dodge() -> void:
@@ -151,15 +161,18 @@ func do_dodge() -> void:
 	stamina_changed.emit(stamina)
 	queue_redraw()
 func do_attack() -> void:
-	if attack_timer > 0.0 or stamina < 12.0:
+	if get_tree().paused or attack_timer > 0.0 or dodge_timer > 0.0 or stamina < float(attack_profile.get("stamina", 12.0)):
 		return
-	attack_timer = 0.42
-	stamina -= 12.0
+	attack_timer = float(attack_profile.get("cooldown", 0.42))
+	pose_timer = float(attack_profile.get("duration", 0.28))
+	stamina -= float(attack_profile.get("stamina", 12.0))
 	stamina_changed.emit(stamina)
 	attacked.emit()
 	if hero_sprite != null:
 		var attack_name := "attack_%d" % _direction_index(facing)
 		if hero_sprite.sprite_frames.has_animation(attack_name):
+			hero_sprite.stop()
+			hero_sprite.speed_scale = 4.0 / (14.0 * maxf(0.1, pose_timer))
 			hero_sprite.play(attack_name)
 	queue_redraw()
 func gather() -> void:
@@ -169,10 +182,10 @@ func gather() -> void:
 	stamina_changed.emit(stamina)
 	gather_requested.emit()
 func take_damage(amount: int) -> void:
-	health = maxi(0, health - amount)
+	health = maxi(0, health - maxi(1, amount - armor))
 	health_changed.emit(health)
 func heal(amount: int) -> void:
-	health = mini(MAX_HEALTH, health + amount)
+	health = mini(max_health, health + amount)
 	health_changed.emit(health)
 func _draw() -> void:
 	draw_circle(Vector2(0, 11), 13, Color("#263b2b88"))

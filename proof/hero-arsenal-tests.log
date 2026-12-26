@@ -1,0 +1,22 @@
+CAT KINGDOM hero arsenal / Godot 4.4.1 GL / Linux + rendered Xvfb
+Windows native execution not performed in gameplay worker
+=== arsenal_test ===
+CAT KINGDOM ARSENAL: 74 checks, 0 failed
+=== av_test ===
+CAT KINGDOM AV: 148 checks, 0 failed
+=== input_test ===
+CAT KINGDOM INPUT: 0 failed
+=== ruins_test ===
+CAT KINGDOM RUINS: 60 checks passed
+=== smoke_test ===
+CAT KINGDOM: all gameplay smoke tests passed
+=== world_test ===
+CAT KINGDOM: world tests finished, 0 failed
+=== rendered GL ===
+CAT KINGDOM ARSENAL: 74 checks, 0 failed
+=== Python export-tool unit tests ===
+Ran 11 tests in 0.024s
+
+OK
+=== Full running keyboard walkthrough ===
+KEYBOARD WALKTHROUGH PASSED: {"berries":12,"coins":236,"dungeon":{"bronze":true,"defeated":["hall_sentinel","archive_sentinel","forge_left","forge_right","ancient_guardian"],"forge":true,"keys":[],"opened":["supply","secret_cache","root_crystal","root_herb","key","forge_cache","ore","relic"],"puzzle":true,"room":0,"rune_step":3,"secret":true,"version":1,"victory":true,"visited":[0,5,1,2,3,4]},"health":130,"input_actions":53,"movement_frames":4395,"movement_input":"InputEventKey WASD","music_context":"forest"}
