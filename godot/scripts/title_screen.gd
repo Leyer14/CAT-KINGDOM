@@ -57,7 +57,7 @@ func _ready() -> void:
 	_add_button(stack, "НОВАЯ ИГРА", _new_game)
 	_add_button(stack, "НАСТРОЙКИ", _open_settings)
 	var exit_button := _make_button("ВЫХОД")
-	exit_button.pressed.connect(func(): game._exit_game())
+	exit_button.pressed.connect(_exit_game)
 	stack.add_child(exit_button)
 	var footer := Label.new()
 	footer.text = "WASD — движение  ·  ЛКМ — атака  ·  ПКМ — сбор  ·  E — взаимодействие"
@@ -87,6 +87,9 @@ func _make_button(text: String) -> Button:
 	button.add_theme_stylebox_override("pressed", _button_style(Color("#795c3c")))
 	button.add_theme_stylebox_override("disabled", _button_style(Color("#202f2b")))
 	return button
+
+func _exit_game() -> void:
+	game._exit_game()
 
 func _continue() -> void:
 	game._continue_game()
