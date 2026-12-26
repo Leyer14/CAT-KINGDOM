@@ -43,7 +43,8 @@ jobs:
       - name: Import, parse, run gameplay suites, launch checks and export
         shell: pwsh
         run: |
-          python godot/tools/windows_export.py build --godot godot --clean
+          $godotExe = Join-Path $env:USERPROFILE "godot/Godot_v4.4.1-stable_win64.exe"
+          python godot/tools/windows_export.py build --godot $godotExe --clean
 
       - name: Upload Windows game executable and packaged distribution
         uses: actions/upload-artifact@v4
