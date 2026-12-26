@@ -113,6 +113,16 @@ func _run() -> void:
 	bog.tick(game,1.3)
 	check(game.player.health==health, "dodge invulnerability avoids ring impact")
 	game.player.invulnerable_timer=0
+	game.player.health=1
+	bog.cancel_attacks()
+	bog.cooldown=0
+	bog.attack_index=0
+	bog.tick(game,0.01)
+	bog.tick(game,1.3)
+	check(bog.current_room==0 and game.player.health==60 and bog.attack_name=="" and bog.pulses.is_empty() and bog.recovery==0, "lethal telegraphed impact respawns safely without recreating a cancelled threat")
+	bog.enter(game,2)
+	game.player.health=health
+	game.player.invulnerable_timer=0
 	# Seeds lock the original target; moving after warning is meaningful.
 	bog.cancel_attacks()
 	bog.cooldown=0

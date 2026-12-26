@@ -52,7 +52,7 @@ HOME="$(mktemp -d)" xvfb-run -a "$G" --audio-driver Dummy \
   --script bog/tests/bog_keyboard_proof.gd -- /tmp/bog-proof
 ```
 
-Acceptance test: 50 checks, including all 2,400 cells checked against real
+Acceptance test: 51 checks, including all 2,400 cells checked against real
 physics, WASD/dodge, partial progress reload, normal weapon attacks, each
 warning/damage/safe region, unique reward, replay protection and old ruins.
 
