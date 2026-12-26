@@ -424,23 +424,40 @@ func tick(game: Node, delta: float) -> void:
 	queue_redraw()
 
 func _tick_guardian(game: Node, enemy: Dictionary, delta: float) -> void:
-	var distance: float = enemy.position.distance_to(game.player.position)
+	var art = game.world.creatures
+	art.prepare(enemy)
+	var offset: Vector2 = game.player.position-enemy.position
+	var distance := offset.length()
 	if enemy.get("mode", "") == "slam":
-		enemy.windup = float(enemy.windup) - delta
+		enemy.windup = float(enemy.windup)-delta
+		var warning := float(enemy.get("windup_duration", 1.05))
+		enemy.av_time = art.hit_time(enemy)*(1.0-clampf(float(enemy.windup)/warning, 0.0, 1.0))
 		if enemy.windup <= 0.0:
+			enemy.av_hit_done = true
 			if distance < 116 and game.player.invulnerable_timer <= 0.0:
 				game._damage_player(23, "Удар стража! Уходи из круга или используй рывок")
 			enemy.mode = ""
 			enemy.cooldown = 2.5 if enemy.hp > enemy.max_hp / 2 else 1.5
 			game.world.queue_redraw()
 	elif distance < 290:
-		enemy.cooldown = float(enemy.get("cooldown", 1.0)) - delta
+		enemy.cooldown = float(enemy.get("cooldown", 1.0))-delta
 		if enemy.cooldown <= 0.0:
+			art.face(enemy, offset)
 			enemy.mode = "slam"
 			enemy.windup = 1.05 if enemy.hp > enemy.max_hp / 2 else 0.75
+			enemy.windup_duration = enemy.windup
+			art.pose(enemy, "attack", true)
+		elif enemy.av_anim in ["attack", "hurt"] and not art.finished(enemy):
+			pass
 		elif distance > 62:
-			game.world.move_enemy(enemy, (game.player.position-enemy.position).normalized() * delta * (45 if enemy.hp > enemy.max_hp / 2 else 65))
+			art.face(enemy, offset)
+			art.pose(enemy, "move")
+			game.world.move_enemy(enemy, offset.normalized()*delta*(45 if enemy.hp > enemy.max_hp/2 else 65))
+		else:
+			art.pose(enemy, "idle")
 		game.world.queue_redraw()
+	elif enemy.get("mode", "") != "slam":
+		art.pose(enemy, "idle")
 
 func objective() -> String:
 	if victory_claimed:
@@ -512,10 +529,3 @@ func _draw() -> void:
 				if obj.id == "rest":
 					sprite = 6 + int(clock * 4.0) % 2
 				_prop(sprite, point(id, obj.cell))
-	# Telegraphs are VFX, not geometry standing in for environmental art.
-	var game := get_tree().get_first_node_in_group("game_root")
-	if game != null and game.player != null and game.player.in_dungeon:
-		for enemy in game.world.enemies:
-			if enemy.get("room", -1) == current_room and enemy.alive and enemy.get("mode", "") == "slam":
-				draw_arc(enemy.position, 112, 0, TAU, 48, Color("#e1ad66"), 3.0)
-				draw_arc(enemy.position, 106 * (1.0-clampf(float(enemy.windup), 0, 1)), 0, TAU, 32, Color("#d65e57aa"), 2.0)

@@ -12,7 +12,7 @@ var map_loaded := false
 var dungeon_loaded := false
 var atlas_tile_set: TileSet
 var original_atlas: Texture2D
-var animation_time := 0.0
+var creatures := preload("res://scripts/creature_art.gd").new()
 const FOREST_SIZE := 3200.0
 const VILLAGE_SPAWN := Vector2(760, 850)
 const BIOME_IDS: Array[String] = ["frost_grove", "ember_marsh"]
@@ -38,6 +38,11 @@ func _ready() -> void:
 	spawn_point = walk_grid.nearest_reachable(VILLAGE_SPAWN)
 	_generate_world_entities()
 	settle_entities()
+	var tells := Node2D.new()
+	tells.set_script(preload("res://scripts/creature_tells.gd"))
+	tells.name = "CreatureTells"
+	tells.z_index = 4
+	add_child(tells)
 func _build_biomes() -> void:
 	for biome_id in BIOME_IDS:
 		var biome := KingdomBiome.create(biome_id)
@@ -240,8 +245,6 @@ func refresh_resources() -> void:
 func _inside_clearing(p: Vector2) -> bool:
 	return Rect2(250, 180, 850, 850).has_point(p)
 func _process(delta: float) -> void:
-	animation_time += delta
-	var changed := false
 	var resources_changed := false
 	for node in resources:
 		if not node.alive:
@@ -251,17 +254,17 @@ func _process(delta: float) -> void:
 				node.amount = 3 if node.kind == "tree" else 2
 				resources_changed = true
 	for enemy in enemies:
-		enemy.hit_flash = maxf(0.0, float(enemy.get("hit_flash", 0.0)) - delta)
+		creatures.tick(enemy, delta)
 		if not enemy.alive and not enemy.get("ruins", false):
 			enemy.respawn -= delta
 			if enemy.respawn <= 0.0:
 				enemy.alive = true
 				enemy.hp = enemy.max_hp
-				changed = true
+				creatures.reset(enemy)
 	if resources_changed:
 		refresh_resources()
-	elif changed:
-		queue_redraw()
+	# Authored animation frames advance even when no entity is moving.
+	queue_redraw()
 
 func _draw() -> void:
 	_draw_portal(FOREST_PORTAL)
@@ -271,8 +274,7 @@ func _draw() -> void:
 		if node.alive:
 			_draw_resource(node)
 	for enemy in enemies:
-		if enemy.alive:
-			_draw_enemy(enemy)
+		_draw_enemy(enemy)
 func _draw_portal(p: Vector2) -> void:
 	draw_circle(p, 38, Color(0.42, 0.22, 0.78, 0.18))
 	draw_arc(p, 30, 0.0, TAU, 48, Color("#a88be8"), 4.0)
@@ -299,22 +301,6 @@ func _draw_resource(node: Dictionary) -> void:
 	var region := Rect2(Vector2(RESOURCE_COLUMNS[node.kind], row) * RESOURCE_SPRITE, RESOURCE_SPRITE)
 	draw_texture_rect_region(resource_atlas, Rect2(node.position - Vector2(32, 82), RESOURCE_SPRITE * 2.0), region)
 func _draw_enemy(enemy: Dictionary) -> void:
-	var p: Vector2 = enemy.position
-	p.y += sin(animation_time * 3.2 + p.x * 0.01) * (3.0 if enemy.kind == "boss" else 1.8)
-	draw_circle(p + Vector2(0, 12), 22 if enemy.kind == "boss" else 16, Color("#1b2b2588"))
-	var regions := {"slime": Vector2(0, 128), "wolf": Vector2(64, 128), "boar": Vector2(128, 128), "wraith": Vector2(192, 128), "boss": Vector2(256, 128)}
-	if original_atlas != null and regions.has(enemy.kind):
-		var sprite_size := Vector2(76, 76) if enemy.kind == "boss" else Vector2(64, 64)
-		var tint := Color("#ffb2a1") if float(enemy.get("hit_flash", 0.0)) > 0.0 else Color.WHITE
-		draw_texture_rect_region(original_atlas, Rect2(p - Vector2(sprite_size.x * 0.5, sprite_size.y * 0.72), sprite_size), Rect2(regions[enemy.kind], Vector2(64, 64)), tint)
-	else:
-		var c := Color("#8bd66d") if enemy.kind == "slime" else (Color("#9a6948") if enemy.kind == "boar" else Color("#8796a8"))
-		draw_circle(p + Vector2(0, 5), 15, Color("#263b2b88"))
-		draw_circle(p, 14, c)
-		draw_rect(Rect2(p.x - 8, p.y - 4, 4, 4), Color("#22252a"))
-		draw_rect(Rect2(p.x + 4, p.y - 4, 4, 4), Color("#22252a"))
-	if enemy.hp < enemy.max_hp:
-		draw_rect(Rect2(p.x - 15, p.y - 23, 30, 4), Color("#2a302b"))
-		draw_rect(Rect2(p.x - 15, p.y - 23, 30.0 * float(enemy.hp) / float(enemy.max_hp), 4), Color("#e45d5d"))
+	creatures.draw(self, enemy)
 func get_spawn_point() -> Vector2:
 	return spawn_point

@@ -5,6 +5,7 @@ var game: Node
 var actions := 0
 var walked_frames := 0
 var output_dir := "user://ruins_proof"
+var held_keys: Dictionary = {}
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -38,16 +39,18 @@ func key(code: Key) -> void:
 	await create_timer(0.09).timeout
 
 func move_input(v: Vector2) -> void:
-	for action in ["move_up", "move_down", "move_left", "move_right"]:
-		Input.action_release(action)
-	if v.x > 0.2:
-		Input.action_press("move_right", minf(1, v.x))
-	elif v.x < -0.2:
-		Input.action_press("move_left", minf(1, -v.x))
-	if v.y > 0.2:
-		Input.action_press("move_down", minf(1, v.y))
-	elif v.y < -0.2:
-		Input.action_press("move_up", minf(1, -v.y))
+	# Use mapped keyboard events for movement too, not action-state shortcuts.
+	var desired := {KEY_D: v.x > 0.2, KEY_A: v.x < -0.2, KEY_S: v.y > 0.2, KEY_W: v.y < -0.2}
+	for code in desired:
+		var down: bool = desired[code]
+		if down == bool(held_keys.get(code, false)):
+			continue
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.keycode = code
+		event.pressed = down
+		Input.parse_input_event(event)
+		held_keys[code] = down
 
 func walk(room: int, cell: Vector2i) -> bool:
 	if not ensure(game.player.in_dungeon and game.world.ruins.current_room == room, "navigate room %d to %s" % [room, cell]):
@@ -92,7 +95,7 @@ func use(room: int, cell: Vector2i) -> bool:
 func capture(title: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_root().get_texture().get_image().save_png(output_dir.path_join("play-" + title + ".png"))
-	print("CAPTURE ", output_dir.path_join("play-" + title + ".png"))
+	print("CAPTURE ", output_dir.path_join("play-" + title + ".png"), " music=", game.music.context)
 
 func find_enemy(id: String) -> Dictionary:
 	for enemy in game.world.enemies:
@@ -241,7 +244,7 @@ func run() -> void:
 		return
 	if not ensure(not game.player.in_dungeon and game.player.position.x < 3200, "completed run returns safely to forest"):
 		return
-	var result := {"input_actions": actions, "movement_frames": walked_frames, "health": game.player.health, "coins": game.coins, "berries": game.berries, "dungeon": game.world.ruins.save_state()}
+	var result := {"input_actions": actions, "movement_frames": walked_frames, "health": game.player.health, "coins": game.coins, "berries": game.berries, "music_context": game.music.context, "movement_input": "InputEventKey WASD", "dungeon": game.world.ruins.save_state()}
 	var file := FileAccess.open(output_dir.path_join("keyboard-walkthrough.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(result, "\t"))
 	file.close()

@@ -65,3 +65,37 @@ Run `godot --headless --script res://tests/ruins_test.gd` in addition to the two
 `tests/input_test.gd` sends real mouse-button and R-key events through Godot's input dispatcher. It guards against an invisible full-screen UI layer intercepting desktop clicks. Run it alongside the other suites.
 
 `godot --path godot --audio-driver Dummy --script res://tools/keyboard_walkthrough.gd -- /absolute/proof/directory` runs a fresh, fully active six-room playthrough via ordinary keyboard events and movement inputs, including all five fights, the secret annex, rune puzzle, F5/F9 save/load and return to the forest. Use a real GL display (or `xvfb-run -a` on Linux), **not** `--headless`. Only the initial position outside the forest portal is a fixture; subsequent motion, interactions, combat, healing and dodge use controls. It captures genuine game frames and a final JSON state; it does not alter health, enemy HP, inventory or progress flags to pass. This is not a substitute for native Windows playtesting.
+
+
+## Интеграция звука и существ (feat/kingdom-av)
+
+База руин сохранена: c932b2e. Ассеты перенесены **только по ассетным путям**
+из feat/creature-art (0a06a27) и feat/kingdom-music (11c2382), без merge
+и без замены gameplay-кода из старых оснований этих веток.
+
+- `scripts/creature_art.gd` читает JSON каждой из пяти существующих пород:
+  размер ячейки, ground-anchor, масштаб 2, FPS, цикличность и hit_frame.
+  Idle/move/attack/hurt/death показываются без прежнего sine-bob и tint.
+  Разворот отражает всю систему координат относительно опоры.
+- Обычные враги предупреждают замахом и янтарной дугой. Урон приходит один
+  раз на объявленном кадре, не при касании. От удара можно отойти или
+  уклониться. Круг Стража радиусом 116 px рисуется над спрайтом; длинный
+  замах синхронизирован с ударной позой. Здоровье Стража вынесено в отдельный
+  нижний HUD, чтобы высокий силуэт и верхняя панель его не закрывали.
+- `scripts/music.gd`: два потоковых Ogg-плеера, отдельная шина Music,
+  перекрёстное затухание 1.6 s. Приоритет: живой близкий босс → руины →
+  ночная улица → деревня / лес. Повторный выбор не перезапускает петлю,
+  быстрый разворот перехода сохраняет курсоры. Пауза останавливает курсоры
+  и переход, сохранённый переключатель звука управляет также музыкой.
+- При загрузке сохраняется мир/прогресс, но сбрасываются временные позы
+  и замахи: сохранённый удар не может нанести «старый» урон.
+
+Дополнительная регрессия: `godot --headless --path godot --script
+res://tests/av_test.gd` из корня репозитория. Она проверяет реальные границы
+Ogg-петель, переходы/паузу/mute/load, все анимационные состояния и моменты
+урона. `tools/keyboard_walkthrough.gd` проходит руины через InputEventKey
+(WASD/E/F/Space/R/F5/F9), без телепортов или выдачи предметов после
+начального fixture у портала; сохраняет игровые кадры и JSON результата.
+Это автоматизированные клавиатурные события в настоящем Godot-процессе,
+не ручная приёмка на физическом Windows-ПК. Linux/Xvfb, headless и
+успешная сборка не заменяют нативную Windows-проверку или финальную приёмку игры.

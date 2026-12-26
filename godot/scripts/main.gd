@@ -9,6 +9,9 @@ var world: KingdomWorld
 var trader: AnimatedSprite2D
 var sfx_player: AudioStreamPlayer
 var impact_player: AudioStreamPlayer
+var music: KingdomMusic
+var boss_status: Label
+var boss_health: ProgressBar
 var footstep_timer := 0.0
 var hp_label: Label
 var stamina_label: Label
@@ -65,6 +68,7 @@ func _ready() -> void:
 	_setup_audio()
 	_build_hud()
 	_load_game()
+	_update_music()
 	_update_hud()
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -169,6 +173,30 @@ func _build_ruins_hud(layer: CanvasLayer) -> void:
 	ruins_objective = Label.new()
 	ruins_objective.add_theme_font_size_override("font_size", 12)
 	stack.add_child(ruins_objective)
+	boss_status = Label.new()
+	boss_status.name = "GuardianStatus"
+	boss_status.position = Vector2(260, 441)
+	boss_status.size = Vector2(440, 26)
+	boss_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_status.add_theme_font_size_override("font_size", 15)
+	boss_status.add_theme_color_override("font_color", Color("#ffe2ac"))
+	boss_status.add_theme_color_override("font_shadow_color", Color("#101a25"))
+	boss_status.add_theme_constant_override("shadow_outline_size", 4)
+	layer.add_child(boss_status)
+	boss_health = ProgressBar.new()
+	boss_health.name = "GuardianHealth"
+	boss_health.position = Vector2(300, 470)
+	boss_health.size = Vector2(360, 10)
+	boss_health.show_percentage = false
+	var health_back := StyleBoxFlat.new()
+	health_back.bg_color = Color("#202a35")
+	health_back.border_color = Color("#d8b988")
+	health_back.set_border_width_all(1)
+	boss_health.add_theme_stylebox_override("background", health_back)
+	var health_fill := StyleBoxFlat.new()
+	health_fill.bg_color = Color("#d67b60")
+	boss_health.add_theme_stylebox_override("fill", health_fill)
+	layer.add_child(boss_health)
 	interaction_hint = Label.new()
 	interaction_hint.position = Vector2(150, 494)
 	interaction_hint.size = Vector2(660, 34)
@@ -185,6 +213,9 @@ func _build_ruins_hud(layer: CanvasLayer) -> void:
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.add_theme_font_size_override("font_size", 17)
 func _setup_audio() -> void:
+	music = preload("res://scripts/music.gd").new()
+	music.name = "MusicDirector"
+	add_child(music)
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.volume_db = -9.0
 	add_child(sfx_player)
@@ -274,9 +305,13 @@ func _toggle_pause() -> void:
 	pause_panel.visible = should_pause
 	if virtual_controls != null:
 		virtual_controls.visible = not should_pause
+	music.set_paused(should_pause)
+	sfx_player.stream_paused = should_pause
+	impact_player.stream_paused = should_pause
 	get_tree().paused = should_pause
 func _toggle_sound() -> void:
 	sound_enabled = not sound_enabled
+	_apply_audio_settings()
 	sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	_save_game()
 func _save_from_pause() -> void:
@@ -323,6 +358,7 @@ func _process(delta: float) -> void:
 	_update_footsteps(delta)
 	_update_region()
 	_update_clock()
+	_update_music()
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -389,7 +425,6 @@ func _on_attack() -> void:
 			best_distance = distance
 	if target_index >= 0:
 		var enemy: Dictionary = world.enemies[target_index]
-		enemy.hit_flash = 0.18
 		enemy.hp -= 28 + (weapon_level - 1) * 8
 		_play_sfx("impactPunch_medium_000.ogg", true)
 		if enemy.hp <= 0:
@@ -407,6 +442,7 @@ func _on_attack() -> void:
 			_show_toast("Страж повержен! Забери Сердце леса с пьедестала" if enemy.get("ruins", false) and enemy.kind == "boss" else ("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты"))
 		else:
 			_show_toast("Попадание!")
+		world.creatures.hurt(enemy)
 		world.queue_redraw()
 		_save_game()
 	else:
@@ -580,22 +616,68 @@ func _update_enemies(delta: float) -> void:
 	for enemy in world.enemies:
 		if not enemy.alive:
 			continue
+		world.creatures.prepare(enemy)
 		var dungeon_enemy: bool = enemy.get("ruins", false)
-		if dungeon_enemy != player.in_dungeon:
+		if dungeon_enemy != player.in_dungeon or (dungeon_enemy and enemy.get("room", -1) != world.ruins.current_room):
+			# Returning to a room must never trigger an unseen, completed swing.
+			enemy.erase("mode")
+			world.creatures.pose(enemy, "idle")
+			enemy.av_cooldown = 0.25
+			if enemy.kind == "boss":
+				enemy.cooldown = 1.0
 			continue
-		if dungeon_enemy and (enemy.get("room", -1) != world.ruins.current_room or enemy.kind == "boss"):
+		if dungeon_enemy and enemy.kind == "boss":
 			continue
-		var offset: Vector2 = player.position - enemy.position
+		enemy.av_cooldown = maxf(0.0, float(enemy.av_cooldown)-delta)
+		var offset: Vector2 = player.position-enemy.position
 		var distance := offset.length()
-		if distance < 240.0 and distance > 34.0:
+		if enemy.av_anim == "attack":
+			if not enemy.av_hit_done and float(enemy.av_time) >= world.creatures.hit_time(enemy):
+				enemy.av_hit_done = true
+				var aim: Vector2 = enemy.get("av_aim", Vector2.RIGHT)
+				if distance < 72.0 and (distance < 1.0 or aim.dot(offset.normalized()) > 0.25) and world.clear_terrain_between(enemy.position, player.position):
+					if enemy_hit_cooldown <= 0.0 and player.invulnerable_timer <= 0.0:
+						enemy_hit_cooldown = 0.65
+						_damage_player(15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7), "Враг ранил тебя! Следи за замахом")
+			if world.creatures.finished(enemy):
+				world.creatures.pose(enemy, "idle")
+				enemy.av_cooldown = 0.7
+			continue
+		if enemy.av_anim == "hurt" and not world.creatures.finished(enemy):
+			continue
+		world.creatures.face(enemy, offset)
+		if distance <= 54.0 and enemy.av_cooldown <= 0.0 and world.clear_terrain_between(enemy.position, player.position):
+			world.creatures.pose(enemy, "attack")
+			enemy.av_aim = offset.normalized() if distance > 0.0 else Vector2.RIGHT
+		elif distance < 240.0 and distance > 44.0:
+			world.creatures.pose(enemy, "move")
 			world.move_enemy(enemy, offset.normalized() * 38.0 * delta)
-			world.queue_redraw()
-		elif distance <= 34.0 and enemy_hit_cooldown <= 0.0:
-			if player.invulnerable_timer > 0.0:
-				continue
-			enemy_hit_cooldown = 1.1
-			var damage := 15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7)
-			_damage_player(damage, "Враг ранил тебя!")
+		else:
+			world.creatures.pose(enemy, "idle")
+
+func music_context() -> String:
+	for enemy in world.enemies:
+		if enemy.alive and enemy.kind == "boss" and enemy.get("ruins", false) == player.in_dungeon:
+			if (not player.in_dungeon or enemy.get("room", -1) == world.ruins.current_room) and enemy.position.distance_to(player.position) < 340:
+				return "boss"
+	if player.in_dungeon:
+		return "ruins"
+	var hour := int(game_minutes / 60.0) % 24
+	if hour >= 20 or hour < 5:
+		return "night"
+	return "village" if Rect2(250, 180, 850, 850).has_point(player.position) else "forest"
+
+func _update_music() -> void:
+	if music != null:
+		music.request(music_context())
+
+func _apply_audio_settings() -> void:
+	if music != null:
+		music.set_enabled(sound_enabled)
+	if not sound_enabled:
+		sfx_player.stop()
+		impact_player.stop()
+
 func _damage_player(amount: int, message: String) -> void:
 	if player.invulnerable_timer > 0.0:
 		return
@@ -616,6 +698,19 @@ func _damage_player(amount: int, message: String) -> void:
 func _update_ruins_hud() -> void:
 	if ruins_panel == null:
 		return
+	var guardian: Dictionary = {}
+	if player.in_dungeon:
+		for enemy in world.enemies:
+			if enemy.kind == "boss" and enemy.alive and enemy.get("room", -1) == world.ruins.current_room:
+				guardian = enemy
+	boss_status.visible = not guardian.is_empty()
+	boss_health.visible = boss_status.visible
+	if not guardian.is_empty():
+		boss_health.max_value = guardian.max_hp
+		boss_health.value = guardian.hp
+		boss_status.text = "ДРЕВНИЙ СТРАЖ  ·  %d / %d" % [guardian.hp, guardian.max_hp]
+		if guardian.get("mode", "") == "slam":
+			boss_status.text = "УДАР ПО КРУГУ  ·  УЙДИ ИЛИ РЫВОК [SPACE]"
 	overworld_panel.visible = not player.in_dungeon
 	ruins_panel.visible = player.in_dungeon
 	interaction_hint.visible = player.in_dungeon
@@ -693,6 +788,7 @@ func _load_game() -> void:
 	story_stage = int(cfg.get_value("progress", "story_stage", 0))
 	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
 	sound_enabled = bool(cfg.get_value("progress", "sound_enabled", true))
+	_apply_audio_settings()
 	if sound_button != null:
 		sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
 	game_day = int(cfg.get_value("progress", "game_day", 1))
@@ -713,6 +809,12 @@ func _load_game() -> void:
 		if enemy.position.x >= 3200 and not enemy.get("ruins", false):
 			world.enemies.remove_at(index)
 	world.ruins.ensure_enemies(world)
+	# Saved inventory/progression survives; transient poses cannot land stale hits.
+	for enemy in world.enemies:
+		world.creatures.reset(enemy)
+		enemy.erase("mode")
+		enemy.erase("windup")
+		enemy.erase("cooldown")
 	world.settle_entities()
 	player.dungeon_bounds = world.ruins.bounds(world.ruins.current_room)
 	if player.in_dungeon:
@@ -721,3 +823,4 @@ func _load_game() -> void:
 		player.position = world.walk_grid.nearest_reachable(player.position if player.position.x < 3200 else world.get_spawn_point())
 	player.sync_camera_bounds()
 	player.camera.reset_smoothing()
+	_update_music()

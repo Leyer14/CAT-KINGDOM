@@ -71,3 +71,12 @@ The sources and license claims below were checked against their author pages. Th
 ## Ancient Ruins — original CAT KINGDOM art
 
 `assets/ruins/ancient_tiles.png`, `ancient_props.png`, `ancient_mosaics.png` and `torch_glow.png` are original pixel art/effects authored for CAT KINGDOM. Source: deterministic pixel painters in `tools/generate_ruins.py`; no third-party images, sampled game assets, external fonts or generated image service are used. Tiles are 16×16 pixels; props are 48×64 cells. The dungeon room layouts, lunar inscription/puzzle and encounter progression are original. Existing Kenney/skristi attribution above remains unchanged.
+
+
+## Original creature animation and music integration
+- Original five-creature sprite sheets, JSON timing/anchor metadata and
+  reproducible generators: `assets/enemies/README.md`, `tools/generate_enemies.py`.
+  Source branch feat/creature-art at 0a06a27; no third-party artwork.
+- Original synthesized score, looping Oggs, FLAC masters, MIDI/JSON scores,
+  generator and technical verification: `assets/audio/music/README.md`.
+  Source branch feat/kingdom-music at 11c2382; no third-party melodies or samples.
