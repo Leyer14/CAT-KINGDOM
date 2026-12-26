@@ -80,3 +80,8 @@ The sources and license claims below were checked against their author pages. Th
 - Original synthesized score, looping Oggs, FLAC masters, MIDI/JSON scores,
   generator and technical verification: `assets/audio/music/README.md`.
   Source branch feat/kingdom-music at 11c2382; no third-party melodies or samples.
+
+
+## Starting village and Wildwood — original CAT KINGDOM art
+
+`assets/biomes/wildwood.png` and `wildwood.json` are original pixel art and level design: terrain, buildings, trees, props and animation frames are drawn by the deterministic painters in `tools/wildwood_art.py` and laid out by `tools/generate_wildwood.py`. No third-party images, sampled game assets, fonts or generated image service are used.

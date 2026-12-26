@@ -99,3 +99,9 @@ Ogg-петель, переходы/паузу/mute/load, все анимацио
 Это автоматизированные клавиатурные события в настоящем Godot-процессе,
 не ручная приёмка на физическом Windows-ПК. Linux/Xvfb, headless и
 успешная сборка не заменяют нативную Windows-проверку или финальную приёмку игры.
+
+## Starting village and Wildwood map
+
+`scripts/wildwood.gd` builds the village and the forest around both biomes from `assets/biomes/wildwood.png` and `wildwood.json`. The art and layout are original; edit `tools/wildwood_art.py` (painters) and `tools/generate_wildwood.py` (tileset, layout, collision), then run `python3 tools/generate_wildwood.py`. `--check` compares the committed files, `--preview map.png` draws the whole map, `--walk` tints blocked half tiles. Named places are in `points`, lamps and windows in `lights`; `set_night(0..1)` controls their glow. The hero spawn, the trader and the ruins portal keep their coordinates.
+
+Run `godot --headless --script res://tests/wildwood_test.gd`: it builds the map next to both biomes and checks routes, grid against physics, and real hero movement across bridges, stairs, ledges, water and houses.
