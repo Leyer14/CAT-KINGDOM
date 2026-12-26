@@ -13,6 +13,20 @@ import windows_export as export
 
 
 class WindowsExportTests(unittest.TestCase):
+    def test_new_gameplay_suites_are_included_and_required_ones_cannot_disappear(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tests = Path(folder) / 'tests'
+            tests.mkdir()
+            for name in ['smoke', 'world', 'ruins', 'input', 'av']:
+                (tests / f'{name}_test.gd').touch()
+            (tests / 'fixtures.gd').touch()
+            with patch.object(export, 'PROJECT', Path(folder)):
+                self.assertEqual(export.gameplay_suites(),
+                                 ['av_test', 'input_test', 'ruins_test', 'smoke_test', 'world_test'])
+                (tests / 'world_test.gd').unlink()
+                with self.assertRaisesRegex(ValueError, 'world_test'):
+                    export.gameplay_suites()
+
     def test_accepts_amd64_embedded_pack(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "game.exe"

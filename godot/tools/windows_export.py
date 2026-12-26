@@ -184,6 +184,14 @@ def package(output: Path, mode: str, verification: dict, tested: bool) -> Path:
     return archive
 
 
+def gameplay_suites() -> list[str]:
+    suites = sorted(path.stem for path in (PROJECT / 'tests').glob('*_test.gd'))
+    missing = {'smoke_test', 'world_test', 'ruins_test', 'input_test'}.difference(suites)
+    if missing:
+        raise ValueError('Missing required suites: ' + ', '.join(sorted(missing)))
+    return suites
+
+
 def build(args: argparse.Namespace) -> None:
     output = args.output.resolve() / args.mode
     # Never silently delete or package a stale EXE from a previous failed build.
@@ -209,7 +217,7 @@ def build(args: argparse.Namespace) -> None:
             for script in sorted((PROJECT / "scripts").glob("*.gd")):
                 run([*base, "--check-only", "--script", "res://scripts/" + script.name],
                     logs / ("parse-" + script.stem + ".log"), env)
-            for suite in ("smoke_test", "world_test", "ruins_test", "input_test"):
+            for suite in gameplay_suites():
                 run([*base, "--script", f"res://tests/{suite}.gd"], logs / f"{suite}.log", env)
             run([*base, "--quit-after", "120"], logs / "launch.log", env)
     exe = output / "CAT-KINGDOM.exe"
