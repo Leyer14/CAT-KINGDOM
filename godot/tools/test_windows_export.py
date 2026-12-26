@@ -114,7 +114,7 @@ class WindowsExportTests(unittest.TestCase):
                 self.assertIn(["fake", "--headless", "--path", str(project),
                                "--script", "res://tools/launch_check.gd",
                                "--", mode], commands)
-            self.assertFalse(any("--quit-after" in cmd for cmd in commands))
+            self.assertFalse(any("--quit-after" in cmd for cmd in commands if "launch_check.gd" in cmd))
             self.assertTrue(any("res://tests/smoke_test.gd" in cmd for cmd in commands))
             self.assertTrue(any(cmd[-4:] == ["--headless", "--quit-after", "120"] for cmd in commands))
 
