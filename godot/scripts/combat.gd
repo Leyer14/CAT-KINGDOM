@@ -41,19 +41,29 @@ func attack(profile: Dictionary) -> void:
 func _melee(state: Dictionary) -> void:
 	var candidates: Array[Dictionary] = []
 	var stats: Dictionary = state.stats
+	var direction: Vector2 = state.direction.normalized()
+	# Creature bodies have width: evaluate contact at their near edge, not at
+	# the invisible centre point used by the old narrow hit test.
+	var half_arc := minf(2.15, float(stats.arc) + 0.45)
+	var minimum_dot := cos(half_arc)
 	for enemy in game.world.enemies:
 		if not valid_enemy(enemy, int(state.room)):
 			continue
 		var offset: Vector2 = enemy.position - state.position
-		if offset.length() > stats.reach:
+		var distance := offset.length()
+		var body_radius := 30.0 if enemy.kind == "boss" else 19.0
+		if distance - body_radius > float(stats.reach):
 			continue
-		if offset.length() > 0.1 and state.direction.dot(offset.normalized()) < cos(float(stats.arc)):
+		if distance > 0.1 and direction.dot(offset / distance) < minimum_dot:
 			continue
-		if game.world.clear_terrain_between(state.position, enemy.position):
+		var contact_point := enemy.position - offset.normalized() * minf(body_radius * 0.65, distance) if distance > 0.1 else enemy.position
+		if game.world.clear_terrain_between(state.position, contact_point):
 			candidates.append(enemy)
-	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return state.position.distance_squared_to(a.position) < state.position.distance_squared_to(b.position))
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return state.position.distance_squared_to(a.position) < state.position.distance_squared_to(b.position)
+	)
 	for index in range(mini(candidates.size(), int(stats.targets))):
-		hit_enemy(candidates[index], stats, state.direction)
+		hit_enemy(candidates[index], stats, direction)
 	if not candidates.is_empty():
 		game._save_game()
 
