@@ -748,8 +748,6 @@ func _on_gather_requested(target_position: Vector2 = Vector2.ZERO) -> void:
 		var player_distance := player.position.distance_to(resource_point)
 		if player_distance > 112.0:
 			continue
-		if not world.clear_terrain_between(player.position, resource_point):
-			continue
 		var score := player_distance
 		if target_position != Vector2.ZERO:
 			var cursor_distance := target_position.distance_to(node.position)
