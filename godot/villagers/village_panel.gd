@@ -14,6 +14,7 @@ var _status: Label
 var close_button: Button
 var buttons: Dictionary = {}
 var _window: PanelContainer
+var _scroll: ScrollContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -83,6 +84,9 @@ func _ready() -> void:
 	topics.add_child(_button("О деревне и дорогах", _topic.bind("rumor")))
 	stack.add_child(topics)
 	var scroll := ScrollContainer.new()
+	_scroll = scroll
+	scroll.name = "VillageScroll"
+	scroll.follow_focus = true
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	stack.add_child(scroll)
@@ -148,8 +152,15 @@ func _perform(command: String) -> void:
 	var result: Dictionary = village.perform(selected, command)
 	notice = result.message
 	refresh()
+	# Newly rebuilt controls have no final position until container layout runs.
+	# Focusing immediately would scroll to their temporary (0,0), then hide them.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not visible:
+		return
 	if buttons.has(command) and not buttons[command].disabled:
 		buttons[command].grab_focus()
+		_scroll.ensure_control_visible(buttons[command])
 	else:
 		close_button.grab_focus()
 

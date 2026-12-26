@@ -92,12 +92,16 @@ func run() -> void:
 	check(village.interact() and paused and village.panel.visible, "E seam opens nearby resident dialogue and pauses game")
 	await process_frame
 	check(village.panel.get_viewport_rect().encloses(village.panel._window.get_global_rect()), "conversation window fits the logical canvas without clipped controls")
+	check(village.panel.find_child("VillageScroll", true, false).follow_focus, "scrolling journal follows keyboard focus")
 	var result: Dictionary = village.perform("borey", "accept")
 	check(result.ok, "real dialogue accepts personal quest")
 	var before_xp: int = game.xp
 	var before_gold: int = game.coins
 	result = village.perform("borey", "claim")
 	check(result.ok and game.xp == before_xp + 18 and game.coins == before_gold + 32, "real dialogue pays exactly one authoritative reward")
+	var before_ore: int = game.pack.count("ore")
+	await village.panel._perform("service")
+	check(game.pack.count("ore") == before_ore + 2 and village.panel.get_viewport_rect().encloses(village.panel.buttons.service.get_global_rect()), "rebuilt dialogue scrolls its focused service control into view")
 	village.perform("borey", "daily_accept")
 	village.perform("borey", "daily_claim")
 	var expected: Dictionary = village.ledger.snapshot()

@@ -155,6 +155,7 @@ func run() -> void:
 	before_gold = game.coins
 	await choose("service")
 	check(game.pack.count("ore") == ore + 2 and game.coins == before_gold - 8, "normal smith service turns gathered materials into usable ore")
+	check(game.village.panel.get_viewport_rect().encloses(game.village.panel.buttons.service.get_global_rect()), "keyboard-focused service remains visible on screen")
 	await capture("after-smith-service")
 	await key(KEY_ESCAPE)
 	if not await talk("leya"):
