@@ -234,6 +234,7 @@ def build(args: argparse.Namespace) -> None:
                 run([*base, "--script", "res://tools/launch_check.gd", "--", exit_mode], logs / f"launch-{exit_mode}.log", env)
     exe = output / "CAT-KINGDOM.exe"
     run([*base, "--export-" + args.mode, PRESET, str(exe)], logs / "export.log")
+    run([str(exe), "--headless", "--quit-after", "120"], logs / "exported-launch.log")
     verification = inspect_exe(exe)
     package(output, args.mode, verification, not args.skip_tests)
 
