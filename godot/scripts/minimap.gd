@@ -1,5 +1,6 @@
 extends Control
 class_name KingdomMiniMap
+const VillageCatalog = preload("res://villagers/catalog.gd")
 func _ready() -> void:
 	custom_minimum_size = Vector2(180, 122)
 	anchor_left = 1.0
@@ -28,8 +29,9 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#10251fdd"), true)
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#d9c18c"), false, 2.0)
-	var map_rect := Rect2(8, 20, size.x - 16, size.y - 28)
+	var map_rect := Rect2(8, 20, size.x - 16, size.y - 38)
 	if game.player.in_dungeon:
+		map_rect = Rect2(8, 20, size.x - 16, size.y - 28)
 		draw_string(get_theme_default_font(), Vector2(8, 14), "ДРЕВНИЕ РУИНЫ", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#e6d3aa"))
 		var slots := [Vector2(0, 0), Vector2(1, 0), Vector2(2, 0), Vector2(1, 1), Vector2(2, 1), Vector2(0, 1)]
 		var dungeon: KingdomRuins = game.world.ruins
@@ -69,7 +71,45 @@ func _draw() -> void:
 		for enemy in game.world.enemies:
 			if enemy.alive and not enemy.get("ruins", false):
 				draw_circle(_forest_point(enemy.position, map_rect), 2, Color("#e36c60"))
+		_draw_resident_markers(game, map_rect)
 		var player_point := _forest_point(game.player.position, map_rect)
 		draw_circle(player_point, 4, Color("#83e4db"))
+		_draw_resident_legend()
 func _forest_point(world_position: Vector2, map_rect: Rect2) -> Vector2:
 	return Vector2(map_rect.position.x + world_position.x / 3200.0 * map_rect.size.x, map_rect.position.y + world_position.y / 3200.0 * map_rect.size.y)
+
+
+## Public residents are shown on the overworld map in the same colors as their name tags.
+func resident_marker_data(game) -> Array[Dictionary]:
+	var markers: Array[Dictionary] = []
+	if game == null or game.player == null or game.player.in_dungeon or game.village == null:
+		return markers
+	for id in VillageCatalog.IDS:
+		if not game.village.residents.has(id):
+			continue
+		var resident: Node2D = game.village.residents[id]
+		if not is_instance_valid(resident) or not resident.visible:
+			continue
+		var person: Dictionary = VillageCatalog.PEOPLE[id]
+		markers.append({"id": id, "position": resident.position, "color": Color(person.color)})
+	return markers
+
+func _draw_resident_markers(game, map_rect: Rect2) -> void:
+	for marker: Dictionary in resident_marker_data(game):
+		var point: Vector2 = _forest_point(marker.position, map_rect)
+		draw_circle(point, 2.5, Color("#10251f"))
+		draw_circle(point, 1.6, marker.color)
+
+func _draw_resident_legend() -> void:
+	var font := get_theme_default_font()
+	if font == null:
+		return
+	draw_string(font, Vector2(8, size.y - 4), "ЖИТЕЛИ", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("#b9c8b7"))
+	for index in range(VillageCatalog.IDS.size()):
+		var id: String = VillageCatalog.IDS[index]
+		var person: Dictionary = VillageCatalog.PEOPLE[id]
+		var tint := Color(person.color)
+		var point := Vector2(48 + index * 23, size.y - 7)
+		draw_circle(point, 2.5, Color("#10251f"))
+		draw_circle(point, 1.6, tint)
+		draw_string(font, point + Vector2(4, 3), str(person.name).substr(0, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 7, tint)

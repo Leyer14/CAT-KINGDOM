@@ -1,6 +1,6 @@
 # CAT KINGDOM — native Godot rebuild
 
-This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView game remains untouched on the main branch; this project is developed on the godot-rebuild branch.
+This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView game remains untouched on `main`; the active Windows x64 development line is `feat/village-life`.
 
 ## Current playable foundation
 
@@ -12,7 +12,8 @@ This is the parallel native rebuild of CAT KINGDOM. The legacy Android WebView g
 - Original CAT KINGDOM SVG atlas used for slimes, wolves, boars, wraiths, the forest guardian boss, trees, herbs and campfire art.
 - Kenney CC0 audio: footsteps, sword swing, chopping, impacts, metal and coin sounds.
 - Desktop keyboard and mouse controls, six-room dungeon minimap and pause/save/exit menu. Current target: Windows 10/11 x64 only. Legacy touch scripts are retained but are not part of current acceptance.
-- Combat, dodge invulnerability, enemy pursuit/respawn and hit flashes, forest guardian boss, resource gathering/regeneration, berry healing, village trader, campfire building/healing, weapon upgrades, hunt/gathering quests, a short story finale, day/night tint, sound toggle and persistent saves.
+- Combat, dodge invulnerability, enemy pursuit/respawn and hit flashes, forest guardian boss, resource gathering/regeneration, berry healing, village trader, campfire building/healing, weapon upgrades, hunt/gathering quests, farming, three original villagers with daily schedules, personal stories, daily commissions and services, a resident journal, day/night tint, sound toggle and persistent saves.
+- The overworld minimap shows the live positions of Borey, Leya and Sova using the same identity colors as their in-world name tags; the dungeon minimap remains focused on room navigation.
 - In-game credits dialog and asset/license ledger at assets/ASSET_SOURCES.md.
 
 ## Open in Godot
@@ -30,7 +31,7 @@ Windows x64 export, prerequisites, verification commands and packaging are docum
 - Current world has a forest village, two biomes and the six-room Ancient Ruins dungeon. The rest of the full game campaign is not complete.
 - Village and biome obstacles share collision and walkability data. Enemy pursuit slides along terrain, respects harvestable solid nodes and cannot enter the village sanctuary; it does not yet perform long-range pathfinding.
 - Frost Grove and Ember Marsh use original 16px tilesets, animated waterways and bridges. The shrines and arches are landmarks, not quest encounters yet.
-- Enemy AI and boss attack patterns need expansion; NPC dialogue and the current story arc are intentionally short and need more content.
+- Enemy AI and boss attack patterns need expansion. The three villagers have working schedules, pathfinding, dialogue, daily tasks and persistent progression, but their night-time home destinations are still outdoor points: enterable house interiors and longer story arcs remain future work.
 - Windows 10/11 x64 is the current target. Automated Linux GL checks do not establish native Windows hardware compatibility. Android/APK delivery is out of scope.
 
 ## Biome maintenance
