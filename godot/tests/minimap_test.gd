@@ -68,7 +68,16 @@ func run() -> void:
 	map.queue_redraw()
 	await process_frame
 	map.queue_free()
+	# Release streaming music before destroying the game scene, then let the
+	# audio thread drain just like the other integration suites.
+	for voice in game.music.voices:
+		voice.stop()
+		voice.stream = null
+	game.music.streams.clear()
+	OS.delay_msec(100)
 	game.queue_free()
 	await process_frame
+	await create_timer(0.3).timeout
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(game.save_path))
 	print("MINIMAP TEST: %d checks; %d failures" % [checks, failures])
 	quit(1 if failures else 0)
