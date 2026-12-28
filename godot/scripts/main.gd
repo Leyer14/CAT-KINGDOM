@@ -1,0 +1,609 @@
+extends Node2D
+const WorldScript = preload("res://scripts/world.gd")
+const PlayerScript = preload("res://scripts/player.gd")
+const ControlsScript = preload("res://scripts/virtual_controls.gd")
+const MiniMapScript = preload("res://scripts/minimap.gd")
+const SAVE_PATH := "user://cat_kingdom.save"
+var player: KingdomPlayer
+var world: KingdomWorld
+var trader: AnimatedSprite2D
+var sfx_player: AudioStreamPlayer
+var impact_player: AudioStreamPlayer
+var footstep_timer := 0.0
+var hp_label: Label
+var stamina_label: Label
+var resource_label: Label
+var quest_label: Label
+var clock_label: Label
+var toast_label: Label
+var pause_panel: PanelContainer
+var virtual_controls: Control
+var sound_button: Button
+var sound_enabled := true
+var wood := 0
+var wood_gathered_total := 0
+var stone := 0
+var stone_gathered_total := 0
+var berries := 0
+var coins := 0
+var kills := 0
+var xp := 0
+var weapon_level := 1
+var hunt_claimed := false
+var gather_claimed := false
+var crystals_gathered_total := 0
+var herbs_gathered_total := 0
+var rare_quest_claimed := false
+var story_stage := 0
+var boss_defeated := false
+var game_day := 1
+var game_minutes := 480.0
+var toast_time := 0.0
+var enemy_hit_cooldown := 0.0
+func _ready() -> void:
+	add_to_group("game_root")
+	world = WorldScript.new()
+	world.name = "World"
+	add_child(world)
+	player = PlayerScript.new()
+	player.name = "Player"
+	player.add_to_group("player")
+	player.position = world.get_spawn_point()
+	player.health_changed.connect(_update_hud)
+	player.stamina_changed.connect(_update_hud)
+	player.attacked.connect(_on_attack)
+	player.gather_requested.connect(_on_gather_requested)
+	add_child(player)
+	_create_trader()
+	_setup_audio()
+	_build_hud()
+	_load_game()
+	_update_hud()
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "HUD"
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	var panel := PanelContainer.new()
+	panel.position = Vector2(14, 14)
+	panel.custom_minimum_size = Vector2(290, 190)
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 3)
+	panel.add_child(stack)
+	var title := Label.new()
+	title.text = "CAT KINGDOM  ·  WILDWOOD"
+	title.add_theme_color_override("font_color", Color("#f3d69a"))
+	title.add_theme_font_size_override("font_size", 15)
+	stack.add_child(title)
+	clock_label = Label.new()
+	stack.add_child(clock_label)
+	hp_label = Label.new()
+	stack.add_child(hp_label)
+	stamina_label = Label.new()
+	stack.add_child(stamina_label)
+	resource_label = Label.new()
+	resource_label.add_theme_font_size_override("font_size", 11)
+	stack.add_child(resource_label)
+	quest_label = Label.new()
+	quest_label.add_theme_font_size_override("font_size", 11)
+	quest_label.add_theme_color_override("font_color", Color("#e6d9ac"))
+	quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(quest_label)
+	var quest_button := Button.new()
+	quest_button.text = "ЗАБРАТЬ НАГРАДЫ ЗАДАНИЙ"
+	quest_button.custom_minimum_size = Vector2(0, 30)
+	quest_button.add_theme_font_size_override("font_size", 11)
+	quest_button.add_theme_stylebox_override("normal", _button_style(Color("#8c6840")))
+	quest_button.pressed.connect(_claim_quests)
+	stack.add_child(quest_button)
+	var eat_button := Button.new()
+	eat_button.text = "СЪЕСТЬ ЯГОДУ  ·  +25 HP"
+	eat_button.custom_minimum_size = Vector2(0, 28)
+	eat_button.add_theme_font_size_override("font_size", 10)
+	eat_button.add_theme_stylebox_override("normal", _button_style(Color("#527448")))
+	eat_button.pressed.connect(eat_berry)
+	stack.add_child(eat_button)
+	var credits_button := Button.new()
+	credits_button.text = "АВТОРЫ И ЛИЦЕНЗИИ"
+	credits_button.custom_minimum_size = Vector2(0, 26)
+	credits_button.add_theme_font_size_override("font_size", 9)
+	credits_button.add_theme_stylebox_override("normal", _button_style(Color("#425a62")))
+	var credits_dialog := AcceptDialog.new()
+	credits_dialog.title = "Авторы и лицензии"
+	credits_dialog.dialog_text = "CAT KINGDOM — оригинальный проект.\n\nКот и анимации: skristi, Gray Cat Asset Pack, CC BY 4.0.\nhttps://opengameart.org/content/gray-cat-asset-pack\n\nТайлы, окружение и звуки: Kenney, CC0 1.0.\nhttps://kenney.nl\n\nОригинальные враги и предметы: CAT KINGDOM."
+	layer.add_child(credits_dialog)
+	credits_button.pressed.connect(credits_dialog.popup_centered)
+	stack.add_child(credits_button)
+	var pause_button := Button.new()
+	pause_button.text = "Ⅱ  ПАУЗА"
+	pause_button.custom_minimum_size = Vector2(0, 26)
+	pause_button.add_theme_font_size_override("font_size", 9)
+	pause_button.add_theme_stylebox_override("normal", _button_style(Color("#6b5147")))
+	pause_button.pressed.connect(_toggle_pause)
+	stack.add_child(pause_button)
+	var help := Label.new()
+	help.text = "WASD / джойстик · F атака · E сбор · Space рывок · Esc пауза · B костёр · U меч"
+	help.add_theme_font_size_override("font_size", 9)
+	help.add_theme_color_override("font_color", Color("#cbd9c5"))
+	stack.add_child(help)
+	toast_label = Label.new()
+	toast_label.position = Vector2(320, 24)
+	toast_label.add_theme_font_size_override("font_size", 20)
+	toast_label.add_theme_color_override("font_color", Color("#fff0b8"))
+	layer.add_child(toast_label)
+	virtual_controls = ControlsScript.new()
+	virtual_controls.name = "VirtualControls"
+	layer.add_child(virtual_controls)
+	var mini_map := MiniMapScript.new()
+	mini_map.name = "MiniMap"
+	layer.add_child(mini_map)
+	_build_pause_menu(layer)
+func _setup_audio() -> void:
+	sfx_player = AudioStreamPlayer.new()
+	sfx_player.volume_db = -9.0
+	add_child(sfx_player)
+	impact_player = AudioStreamPlayer.new()
+	impact_player.volume_db = -7.0
+	add_child(impact_player)
+func _play_sfx(file_name: String, impact: bool = false) -> void:
+	if not sound_enabled:
+		return
+	var stream := load("res://assets/audio/kenney/" + file_name) as AudioStream
+	if stream == null:
+		return
+	var channel := impact_player if impact else sfx_player
+	channel.stream = stream
+	channel.play()
+func _update_footsteps(delta: float) -> void:
+	if player.velocity.length() < 12.0:
+		footstep_timer = 0.0
+		return
+	footstep_timer -= delta
+	if footstep_timer <= 0.0:
+		footstep_timer = 0.34
+		if not sfx_player.playing:
+			_play_sfx("footstep_grass_00%d.ogg" % randi_range(0, 1))
+func _create_trader() -> void:
+	trader = AnimatedSprite2D.new()
+	trader.name = "TraderMars"
+	trader.sprite_frames = player.hero_sprite.sprite_frames if player.hero_sprite != null else null
+	trader.position = Vector2(920, 900)
+	trader.scale = Vector2(0.82, 0.82)
+	trader.modulate = Color("#e8bf83")
+	trader.z_index = 1
+	if trader.sprite_frames != null:
+		trader.play("idle")
+	add_child(trader)
+	var name_tag := Label.new()
+	name_tag.text = "МАРС · ТОРГОВЕЦ"
+	name_tag.position = trader.position + Vector2(-50, -42)
+	name_tag.add_theme_font_size_override("font_size", 10)
+	name_tag.add_theme_color_override("font_color", Color("#ffe4a3"))
+	add_child(name_tag)
+func _build_pause_menu(layer: CanvasLayer) -> void:
+	pause_panel = PanelContainer.new()
+	pause_panel.name = "PauseMenu"
+	pause_panel.anchor_left = 0.5
+	pause_panel.anchor_right = 0.5
+	pause_panel.anchor_top = 0.5
+	pause_panel.anchor_bottom = 0.5
+	pause_panel.offset_left = -160
+	pause_panel.offset_right = 160
+	pause_panel.offset_top = -140
+	pause_panel.offset_bottom = 140
+	pause_panel.add_theme_stylebox_override("panel", _panel_style())
+	pause_panel.visible = false
+	layer.add_child(pause_panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 10)
+	pause_panel.add_child(stack)
+	var title := Label.new()
+	title.text = "ПАУЗА"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color("#f3d69a"))
+	title.add_theme_font_size_override("font_size", 22)
+	stack.add_child(title)
+	var resume := Button.new()
+	resume.text = "ПРОДОЛЖИТЬ"
+	resume.custom_minimum_size = Vector2(260, 42)
+	resume.pressed.connect(_toggle_pause)
+	stack.add_child(resume)
+	var save_button := Button.new()
+	save_button.text = "СОХРАНИТЬ ИГРУ"
+	save_button.custom_minimum_size = Vector2(260, 42)
+	save_button.pressed.connect(_save_from_pause)
+	stack.add_child(save_button)
+	sound_button = Button.new()
+	sound_button.text = "ЗВУК: ВКЛ"
+	sound_button.custom_minimum_size = Vector2(260, 42)
+	sound_button.pressed.connect(_toggle_sound)
+	stack.add_child(sound_button)
+	var exit_button := Button.new()
+	exit_button.text = "ВЫЙТИ ИЗ ИГРЫ"
+	exit_button.custom_minimum_size = Vector2(260, 42)
+	exit_button.pressed.connect(_exit_game)
+	stack.add_child(exit_button)
+func _toggle_pause() -> void:
+	var should_pause := not get_tree().paused
+	pause_panel.visible = should_pause
+	if virtual_controls != null:
+		virtual_controls.visible = not should_pause
+	get_tree().paused = should_pause
+func _toggle_sound() -> void:
+	sound_enabled = not sound_enabled
+	sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
+	_save_game()
+func _save_from_pause() -> void:
+	_save_game()
+	_show_toast("Игра сохранена")
+	_toggle_pause()
+func _exit_game() -> void:
+	get_tree().paused = false
+	get_tree().quit()
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#18372fe8")
+	style.border_color = Color("#d9c18c")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(7)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
+func _button_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = Color("#e3c88e")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	return style
+func _process(delta: float) -> void:
+	toast_time = maxf(0.0, toast_time - delta)
+	if toast_time == 0.0:
+		toast_label.text = ""
+	enemy_hit_cooldown = maxf(0.0, enemy_hit_cooldown - delta)
+	game_minutes += delta * 2.0
+	if game_minutes >= 1440.0:
+		game_minutes -= 1440.0
+		game_day += 1
+	if Input.is_action_just_pressed("attack"):
+		player.do_attack()
+	if Input.is_action_just_pressed("interact"):
+		player.gather()
+	_update_enemies(delta)
+	_update_footsteps(delta)
+	_update_clock()
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.physical_keycode:
+		KEY_ESCAPE:
+			_toggle_pause()
+		KEY_B:
+			build_campfire()
+		KEY_U:
+			upgrade_weapon()
+		KEY_Q:
+			_claim_quests()
+func _update_clock() -> void:
+	if not is_instance_valid(clock_label):
+		return
+	var total_minutes := int(game_minutes)
+	var hour := int(total_minutes / 60) % 24
+	var minute := total_minutes % 60
+	var sun := "☀" if hour >= 6 and hour < 19 else "☾"
+	clock_label.text = "%s День %d  ·  %02d:%02d" % [sun, game_day, hour, minute]
+	var tint := Color("#ffffff")
+	if hour >= 20 or hour < 5:
+		tint = Color("#8794c4")
+	elif hour >= 18:
+		tint = Color("#e9b18a")
+	world.modulate = tint
+func _on_attack() -> void:
+	_play_sfx("knifeSlice.ogg")
+	var target_index := -1
+	var best_distance := 76.0
+	for i in range(world.enemies.size()):
+		var enemy: Dictionary = world.enemies[i]
+		if not enemy.alive:
+			continue
+		var offset: Vector2 = enemy.position - player.position
+		var distance := offset.length()
+		if distance < best_distance and (distance == 0.0 or player.facing.dot(offset.normalized()) > 0.05):
+			target_index = i
+			best_distance = distance
+	if target_index >= 0:
+		var enemy: Dictionary = world.enemies[target_index]
+		enemy.hit_flash = 0.18
+		enemy.hp -= 28 + (weapon_level - 1) * 8
+		_play_sfx("impactPunch_medium_000.ogg", true)
+		if enemy.hp <= 0:
+			enemy.alive = false
+			enemy.respawn = 24.0
+			kills += 1
+			var xp_reward := 100 if enemy.kind == "boss" else 18
+			var coin_reward := 25 if enemy.kind == "boss" else (4 if enemy.kind == "slime" else 7)
+			if enemy.kind == "boss":
+				boss_defeated = true
+			xp += xp_reward
+			coins += coin_reward
+			_show_toast("Лесной страж повержен! +100 опыта" if enemy.kind == "boss" else "Победа! +18 опыта и монеты")
+		else:
+			_show_toast("Попадание!")
+		world.queue_redraw()
+		_save_game()
+	else:
+		_show_toast("Удар в воздух")
+	_update_hud()
+func _on_gather_requested() -> void:
+	var portal_position: Vector2 = world.FOREST_PORTAL if not player.in_dungeon else world.DUNGEON_PORTAL
+	if player.position.distance_to(portal_position) < 110.0:
+		if not player.in_dungeon:
+			player.in_dungeon = true
+			player.position = world.DUNGEON_PORTAL + Vector2(90, 0)
+			_show_toast("Ты вошёл в древние руины. Лесной страж где-то здесь!")
+		else:
+			player.in_dungeon = false
+			player.position = world.FOREST_PORTAL + Vector2(-70, 0)
+			_show_toast("Ты вернулся в лесную деревню")
+		_save_game()
+		return
+	for structure in world.structures:
+		if structure.kind == "campfire" and player.position.distance_to(structure.position) < 54.0:
+			player.heal(30)
+			player.stamina = player.MAX_STAMINA
+			player.stamina_changed.emit(player.stamina)
+			_show_toast("У костра ты восстановил силы")
+			_save_game()
+			return
+	if trader != null and player.position.distance_to(trader.position) < 76.0:
+		if story_stage == 0:
+			story_stage = 1
+			_show_toast("Марс: лесу грозит беда. Собери 10 дерева и 5 камня!")
+			_update_hud()
+			_save_game()
+			return
+		if story_stage == 1:
+			if wood_gathered_total >= 10 and stone_gathered_total >= 5:
+				story_stage = 2
+				_show_toast("Марс: отлично! Найди Лесного стража в древних руинах.")
+			else:
+				_show_toast("Марс: нужно ещё дерево и камень. Не сдавайся!")
+			_update_hud()
+			_save_game()
+			return
+		if story_stage == 2 and boss_defeated:
+			story_stage = 3
+			_show_toast("Марс: ты спас лес! Теперь это королевство котов.")
+			_update_hud()
+			_save_game()
+			return
+		if berries > 0:
+			var sold := berries
+			coins += sold * 4
+			berries = 0
+			_show_toast("Марс купил ягоды: +%d монет" % (sold * 4))
+			_play_sfx("handleCoins.ogg")
+			_update_hud()
+			_save_game()
+		else:
+			_show_toast("Марс: ягоды куплю по 4 монеты. Лесной страж ждёт на востоке!")
+		return
+	var target_index := -1
+	var best_distance := 64.0
+	for i in range(world.resources.size()):
+		var node: Dictionary = world.resources[i]
+		if not node.alive:
+			continue
+		var distance: float = player.position.distance_to(node.position)
+		if distance < best_distance:
+			best_distance = distance
+			target_index = i
+	if target_index < 0:
+		_show_toast("Подойди ближе к дереву, камню или кусту")
+		return
+	var node: Dictionary = world.resources[target_index]
+	node.amount -= 1
+	match node.kind:
+		"tree":
+			wood += 1
+			_play_sfx("chop.ogg")
+			wood_gathered_total += 1
+			_show_toast("Получено: древесина")
+		"rock":
+			stone += 1
+			stone_gathered_total += 1
+			_play_sfx("metalClick.ogg")
+			_show_toast("Получен: камень")
+		"berry":
+			berries += 1
+			_play_sfx("handleCoins.ogg")
+			_show_toast("Получены: ягоды")
+		"herb":
+			berries += 1
+			herbs_gathered_total += 1
+			xp += 3
+			_play_sfx("handleCoins.ogg")
+			_show_toast("Собрана целебная трава: +3 опыта")
+		"crystal":
+			crystals_gathered_total += 1
+			coins += 6
+			xp += 8
+			_play_sfx("metalClick.ogg")
+			_show_toast("Редкий кристалл: +6 монет и 8 опыта")
+	if node.amount <= 0:
+		node.alive = false
+		node.respawn = 90.0
+	world.queue_redraw()
+	_update_hud()
+	_save_game()
+func eat_berry() -> void:
+	if berries <= 0:
+		_show_toast("У тебя нет ягод")
+		return
+	if player.health >= player.MAX_HEALTH:
+		_show_toast("Здоровье уже полное")
+		return
+	berries -= 1
+	_play_sfx("handleCoins.ogg")
+	player.heal(25)
+	_show_toast("Съедена ягода: +25 здоровья")
+	_update_hud()
+	_save_game()
+func build_campfire() -> void:
+	if wood < 5 or stone < 3:
+		_show_toast("Для костра нужно 5 дерева и 3 камня")
+		return
+	wood -= 5
+	stone -= 3
+	_play_sfx("chop.ogg")
+	world.structures.append({"kind": "campfire", "position": player.position - player.facing * 48.0})
+	world.queue_redraw()
+	_show_toast("Костёр построен! Подойди к нему и нажми E")
+	_update_hud()
+	_save_game()
+func upgrade_weapon() -> void:
+	if weapon_level >= 3:
+		_show_toast("Меч уже улучшен до максимума")
+		return
+	if wood < 8 or stone < 6:
+		_show_toast("Улучшение требует 8 дерева и 6 камня")
+		return
+	wood -= 8
+	stone -= 6
+	_play_sfx("metalClick.ogg")
+	weapon_level += 1
+	_show_toast("Меч улучшен до уровня %d" % weapon_level)
+	_update_hud()
+	_save_game()
+func _claim_quests() -> void:
+	var reward_count := 0
+	var coins_awarded := 0
+	if kills >= 5 and not hunt_claimed:
+		hunt_claimed = true
+		coins += 35
+		xp += 40
+		coins_awarded += 35
+		reward_count += 1
+	if wood_gathered_total >= 10 and not gather_claimed:
+		gather_claimed = true
+		coins += 25
+		xp += 30
+		coins_awarded += 25
+		reward_count += 1
+	if crystals_gathered_total >= 3 and herbs_gathered_total >= 5 and not rare_quest_claimed:
+		rare_quest_claimed = true
+		coins += 80
+		xp += 120
+		coins_awarded += 80
+		reward_count += 1
+	if reward_count > 0:
+		_show_toast("Награды получены! +%d монет" % coins_awarded)
+	else:
+		_show_toast("Задания: 5 побед и 10 древесины")
+	_update_hud()
+	_save_game()
+func _update_enemies(delta: float) -> void:
+	for enemy in world.enemies:
+		if not enemy.alive:
+			continue
+		var offset: Vector2 = player.position - enemy.position
+		var distance := offset.length()
+		if distance < 240.0 and distance > 34.0:
+			enemy.position += offset.normalized() * 38.0 * delta
+			world.queue_redraw()
+		elif distance <= 34.0 and enemy_hit_cooldown <= 0.0:
+			if player.invulnerable_timer > 0.0:
+				continue
+			enemy_hit_cooldown = 1.1
+			var damage := 15 if enemy.kind == "boss" else (9 if enemy.kind == "wraith" else 7)
+			player.take_damage(damage)
+			_show_toast("Лесной страж наносит тяжёлый удар!" if enemy.kind == "boss" else "Враг ранил тебя!")
+			if player.health <= 0:
+				player.health = 60
+				player.health_changed.emit(player.health)
+				player.position = world.get_spawn_point()
+				coins = maxi(0, coins - 10)
+				_show_toast("Ты потерял сознание. -10 монет")
+			_save_game()
+func _show_toast(message: String) -> void:
+	toast_label.text = message
+	toast_time = 1.7
+func _update_hud(_value = null) -> void:
+	if not is_instance_valid(player) or not is_instance_valid(hp_label):
+		return
+	hp_label.text = "❤ Здоровье: %d / %d" % [player.health, player.MAX_HEALTH]
+	stamina_label.text = "⚡ Выносливость: %d / %d" % [roundi(player.stamina), roundi(player.MAX_STAMINA)]
+	resource_label.text = "Дерево %d · Камень %d · Ягоды %d · 🪙 %d · Меч %d" % [wood, stone, berries, coins, weapon_level]
+	var hunt_status := "✓" if hunt_claimed else "%d/5" % kills
+	var wood_status := "✓" if gather_claimed else "%d/10" % wood_gathered_total
+	var rare_status := "✓" if rare_quest_claimed else "%d/3 крист. · %d/5 трав" % [crystals_gathered_total, herbs_gathered_total]
+	var story_text := "Поговори с Марсом у деревни" if story_stage == 0 else ("Собери дерево %d/10 и камень %d/5" % [wood_gathered_total, stone_gathered_total] if story_stage == 1 else ("Найди Лесного стража в древних руинах" if story_stage == 2 else "Лес спасён! Исследуй королевство"))
+	quest_label.text = "СЮЖЕТ: %s\nОхота %s  ·  Древесина %s\nРедкие находки: %s" % [story_text, hunt_status, wood_status, rare_status]
+func _save_game() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("player", "position", player.position)
+	cfg.set_value("player", "health", player.health)
+	cfg.set_value("player", "in_dungeon", player.in_dungeon)
+	cfg.set_value("inventory", "wood", wood)
+	cfg.set_value("inventory", "wood_gathered_total", wood_gathered_total)
+	cfg.set_value("inventory", "stone", stone)
+	cfg.set_value("inventory", "stone_gathered_total", stone_gathered_total)
+	cfg.set_value("inventory", "berries", berries)
+	cfg.set_value("progress", "coins", coins)
+	cfg.set_value("progress", "kills", kills)
+	cfg.set_value("progress", "xp", xp)
+	cfg.set_value("progress", "weapon_level", weapon_level)
+	cfg.set_value("progress", "hunt_claimed", hunt_claimed)
+	cfg.set_value("progress", "gather_claimed", gather_claimed)
+	cfg.set_value("progress", "crystals_gathered_total", crystals_gathered_total)
+	cfg.set_value("progress", "herbs_gathered_total", herbs_gathered_total)
+	cfg.set_value("progress", "rare_quest_claimed", rare_quest_claimed)
+	cfg.set_value("progress", "story_stage", story_stage)
+	cfg.set_value("progress", "boss_defeated", boss_defeated)
+	cfg.set_value("progress", "sound_enabled", sound_enabled)
+	cfg.set_value("progress", "game_day", game_day)
+	cfg.set_value("progress", "game_minutes", game_minutes)
+	cfg.set_value("world", "structures", world.structures)
+	cfg.set_value("world", "resources", world.resources)
+	cfg.set_value("world", "enemies", world.enemies)
+	cfg.save(SAVE_PATH)
+func _load_game() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	player.position = cfg.get_value("player", "position", player.position)
+	player.health = int(cfg.get_value("player", "health", 100))
+	player.in_dungeon = bool(cfg.get_value("player", "in_dungeon", false))
+	wood = int(cfg.get_value("inventory", "wood", 0))
+	wood_gathered_total = int(cfg.get_value("inventory", "wood_gathered_total", wood))
+	stone = int(cfg.get_value("inventory", "stone", 0))
+	stone_gathered_total = int(cfg.get_value("inventory", "stone_gathered_total", stone))
+	berries = int(cfg.get_value("inventory", "berries", 0))
+	coins = int(cfg.get_value("progress", "coins", 0))
+	kills = int(cfg.get_value("progress", "kills", 0))
+	xp = int(cfg.get_value("progress", "xp", 0))
+	weapon_level = int(cfg.get_value("progress", "weapon_level", 1))
+	hunt_claimed = bool(cfg.get_value("progress", "hunt_claimed", false))
+	gather_claimed = bool(cfg.get_value("progress", "gather_claimed", false))
+	crystals_gathered_total = int(cfg.get_value("progress", "crystals_gathered_total", 0))
+	herbs_gathered_total = int(cfg.get_value("progress", "herbs_gathered_total", 0))
+	rare_quest_claimed = bool(cfg.get_value("progress", "rare_quest_claimed", false))
+	story_stage = int(cfg.get_value("progress", "story_stage", 0))
+	boss_defeated = bool(cfg.get_value("progress", "boss_defeated", false))
+	sound_enabled = bool(cfg.get_value("progress", "sound_enabled", true))
+	if sound_button != null:
+		sound_button.text = "ЗВУК: ВКЛ" if sound_enabled else "ЗВУК: ВЫКЛ"
+	game_day = int(cfg.get_value("progress", "game_day", 1))
+	game_minutes = float(cfg.get_value("progress", "game_minutes", 480.0))
+	for key in ["structures", "resources", "enemies"]:
+		var saved: Array = cfg.get_value("world", key, [])
+		var target: Array = world.structures if key == "structures" else (world.resources if key == "resources" else world.enemies)
+		target.clear()
+		for entry in saved:
+			if entry is Dictionary:
+				target.append(entry)
+	world.queue_redraw()

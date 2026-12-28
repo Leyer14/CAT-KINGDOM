@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" shape-rendering="crispEdges">
+<rect width="512" height="512" rx="72" fill="#18372d"/>
+<rect x="18" y="18" width="476" height="476" rx="58" fill="#315c40" stroke="#e6c98a" stroke-width="12"/>
+<path d="M44 344Q256 230 468 344V454H44Z" fill="#244a35"/>
+<path d="M74 356L130 294L176 342L238 268L306 342L366 286L438 356V442H74Z" fill="#3f7047"/>
+<path d="M152 132L132 62L218 105L294 105L380 62L360 132L390 190L370 294L322 350H190L142 294L122 190Z" fill="#292a29" stroke="#171e1b" stroke-width="12"/>
+<path d="M164 142L150 90L216 126L296 126L362 90L348 142L372 194L354 284L314 328H198L158 284L140 194Z" fill="#d98743"/>
+<path d="M165 142L152 100L204 128L193 169Z" fill="#f3bd72"/>
+<path d="M347 142L360 100L308 128L319 169Z" fill="#f3bd72"/>
+<path d="M177 196Q208 168 238 196L230 235H180Z" fill="#f5d69f"/>
+<path d="M274 196Q304 168 335 196L332 235H282Z" fill="#f5d69f"/>
+<path d="M190 202H222V234H190Z" fill="#25252a"/>
+<path d="M290 202H322V234H290Z" fill="#25252a"/>
+<rect x="198" y="207" width="9" height="10" fill="#fff3d4"/>
+<rect x="298" y="207" width="9" height="10" fill="#fff3d4"/>
+<path d="M232 254L256 267L280 254L270 281H242Z" fill="#f5e4c9"/>
+<path d="M243 255H269L256 268Z" fill="#bd6672"/>
+<path d="M214 286Q256 312 298 286" fill="none" stroke="#613b31" stroke-width="9"/>
+<path d="M174 316Q256 354 338 316L356 388H156Z" fill="#2c4d3b" stroke="#1b2b24" stroke-width="10"/>
+<path d="M170 325Q256 363 342 325L330 356Q256 384 182 356Z" fill="#6b9b58"/>
+<path d="M208 339L226 360L216 405L174 392Z" fill="#a75b36"/>
+<path d="M304 339L286 360L296 405L338 392Z" fill="#a75b36"/>
+<path d="M207 93L221 34L256 65L291 34L305 93L256 82Z" fill="#e9c36f" stroke="#73522c" stroke-width="9"/>
+<path d="M222 79L256 52L290 79" fill="none" stroke="#fff0b2" stroke-width="7"/>
+<path d="M249 69L256 57L263 69L256 77Z" fill="#70c8b0"/>
+<circle cx="256" cy="414" r="20" fill="#e7c98a"/>
+<path d="M256 399L262 409L274 411L265 420L267 433L256 427L245 433L247 420L238 411L250 409Z" fill="#315c40"/>
+</svg>
